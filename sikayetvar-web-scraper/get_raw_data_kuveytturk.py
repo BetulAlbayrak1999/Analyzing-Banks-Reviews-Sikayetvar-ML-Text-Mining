@@ -1,28 +1,42 @@
 """
-kuveytturk_2026_scraper.py
+get_raw_data_kuveytturk.py
 ==========================
-Kuveyt Türk 2026 - tum 15 kolon.
+Kuveyt Türk 2026 - Sikayetvar scraper (2026 site tasarimina uyumlu).
 
-Duzeltmeler:
-  1) 403 sorunu: paralel thread KALDIRILDI, sirayla + delay ile cekiliyor
-     (paralel = site botu taniyor = 403 = bos veri)
-  2) satisfaction: genis selector + metin tarama eklendi
-  3) Bos satirlar: title veya url yoksa kart atiliyor (silinmis/gizli sikayet)
+Neden yeniden yazildi:
+  Sikayetvar 2026'da Next.js tabanli yeni tasarima gecti. Eski selector'lar
+  (article.card-v2, data-id, span.username, div.time ...) artik yok, bu yuzden
+  eski kod "Kart bulunamadi — son sayfa." diyip 0 sikayetle bitiyordu.
 
-Strateji:
-  - 3 endpoint x 200 sayfa = tum 2026 kapsami
-  - Liste + detay ayni geciste, sirayla
-  - Her 10 sayfada otomatik kayit (kesinti korumasi)
-  - Kaldigi yerden devam eder (seen_ids)
+Yeni yontem:
+  - Liste sayfasi : <article data-ga-element="Complaint_Card"> kartlari
+                    + sayfaya gomulu Next.js verisinden (self.__next_f.push)
+                    href -> complaintId eslemesi
+  - Detay sayfasi : sayfaya gomulu "pageDetail" JSON objesi — tum alanlar
+                    (tam metin, cozum durumu, yildiz, goruntulenme, destek,
+                    marka cevaplari, hashtag'ler ...) dogrudan buradan okunur.
+                    Yedek olarak JSON-LD (schema.org) kullanilir.
+
+Kapsam stratejisi:
+  Site her liste icin en fazla 200 sayfa (24 x 200 = 4800 sikayet) gosterir;
+  201. sayfa sessizce 1. sayfaya yonlendirilir. Ana liste bu yuzden yalnizca
+  ~Nisan 2026'ya kadar iner. Tum 2026'yi kapsamak icin:
+    1) Ana liste            /SLUG
+    2) Cozulmus liste       /SLUG?resolved=true
+    3) Her kategori listesi /SLUG/<kategori>  (kredi-karti, hesap, eft, ...)
+  Tum listeler yeniden eskiye siralidir; DATE_START'tan eski sayfaya
+  gelinince o liste biter. Duplicate'ler complaintId ile ayiklanir.
+  Not: sortOrder=asc ve resolved=false parametreleri site tarafindan
+  artik yok sayiliyor, bu yuzden kaldirildi.
 
 Kurulum:  pip install requests beautifulsoup4 pandas openpyxl
-Calistir: python kuveytturk_2026_scraper.py
-Cikti:    kuveytturk_2026.xlsx  +  kuveytturk_2026.csv
-Sure:     ~2-3 saat (sirayla cekme, guvenli)
+Calistir: python get_raw_data_kuveytturk.py
+Cikti:    kuveyt-turk_2026_new.xlsx  +  kuveyt-turk_2026_new.csv
+Kaldigi yerden devam eder (CSV'deki id'ler tekrar cekilmez).
 """
 
-import re, time, random, logging, os, copy, json
-from datetime import datetime, date
+import re, time, random, logging, os, json, base64
+from datetime import datetime, date, timezone, timedelta
 from dataclasses import dataclass, asdict
 from typing import Optional
 
@@ -35,62 +49,44 @@ import pandas as pd
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ═══════════════════════════════════════════════════════════════
-# BANKA DEGISTIRMEk ICIN SADECE BU BOLUMU DUZENLE
+# BANKA DEGISTIRMEK ICIN SADECE BU BOLUMU DUZENLE
 # ═══════════════════════════════════════════════════════════════
 #
 # Ornek bankalar:
-#   Kuveyt Türk    → slug="kuveyt-turk"
 #   Kuveyt Turk  → slug="kuveyt-turk"
-#   Garanti      → slug="garanti-bankasi"
+#   Garanti      → slug="garanti-bbva"
 #   Ziraat       → slug="ziraat-bankasi"
-#   Is Bankasi   → slug="turkiye-is-bankasi"
-#   Yapi Kredi   → slug="yapi-kredi"
-#   Akbank       → slug="akbank"
-#   Halkbank     → slug="halkbank"
-#   Denizbank    → slug="denizbank"
+#   Is Bankasi   → slug="is-bankasi"
+#   Vakifbank    → slug="vakifbank"
 #
-# Slug bulmak icin: sikayetvar.com'da bankayı arayip URL'e bak
+# Slug bulmak icin: sikayetvar.com'da bankayi arayip URL'e bak
 # Ornek: sikayetvar.com/kuveyt-turk → slug = "kuveyt-turk"
 #
-OPERATOR   = "Kuveyt Türk"          # ← Banka adi (Excel'de gorunur)
-SLUG       = "kuveyt-turk"          # ← URL slug (sikayetvar.com/SLUG)
+OPERATOR   = "Kuveyt Türk"      # ← Banka adi (Excel'de gorunur)
+SLUG       = "kuveyt-turk"      # ← URL slug (sikayetvar.com/SLUG)
 BASE_URL   = "https://www.sikayetvar.com"
-DATE_START = date(2026,  1,  1)   # ← Baslangic tarihi
-DATE_END   = date(2026, 4, 30)   # ← Bitis tarihi
+DATE_START = date(2026, 1, 1)   # ← Baslangic tarihi
+DATE_END   = date(2026, 8, 31)  # ← Bitis tarihi
 
 # Cikti dosya adlari — SLUG degistirince bunlar da degisir
-OUTPUT_EXCEL = f"{SLUG}_{DATE_START.year}.xlsx"
-OUTPUT_CSV   = f"{SLUG}_{DATE_START.year}.csv"
+OUTPUT_EXCEL = f"{SLUG}_{DATE_START.year}_new.xlsx"
+OUTPUT_CSV   = f"{SLUG}_{DATE_START.year}_new.csv"
 # ═══════════════════════════════════════════════════════════════
 
-# Kapsam stratejisi:
-#
-#   resolved=true   → Cozulmus sikayetler   (tum yil)
-#   resolved=false  → Cozulmemis sikayetler (tum yil)
-#
-# Bu iki endpoint birlikte tum sikayetleri kapsar — hic biri atlanmaz.
-# Her biri kendi 1-200 sayfa havuzuna sahip.
-# seen_ids seti ile duplicate'ler otomatik temizlenir.
-#
-# Ek endpointler: resolved=true/false 200 sayfa sinirini asarsa
-# (yani 4800'den fazla cozulmus veya cozulmemis sikayet varsa)
-# asagidaki yedek endpointler devreye girer.
-ENDPOINTS = [
-    ("resolved_true",  "resolved=true"),
-    ("resolved_false", "resolved=false"),
-    # Yedek: resolved ile yakalanamamis sikayetler icin
-    ("date_asc",       "sortField=date&sortOrder=asc"),
-    ("date_desc",      "sortField=date&sortOrder=desc"),
+# Sabit listeler; kategori listeleri calisma aninda marka sayfasindan eklenir.
+BASE_ENDPOINTS = [
+    ("tum",           f"/{SLUG}"),
+    ("resolved_true", f"/{SLUG}?resolved=true"),
 ]
+INCLUDE_COLLECTIONS = True
 
-MAX_PAGES        = 200
-PAGE_DELAY_MIN   = 2.0
-PAGE_DELAY_MAX   = 3.5
-# Duzeltme 1: Paralel KALDIRILDI — sirayla, her detay icin ayri delay
-DETAIL_DELAY_MIN = 1.2
-DETAIL_DELAY_MAX = 2.2
-MAX_RETRIES      = 3
-SAVE_EVERY_N     = 10
+MAX_PAGES        = 200     # Site limiti: 200 sayfa / liste
+PAGE_DELAY_MIN   = 1.5
+PAGE_DELAY_MAX   = 3.0
+DETAIL_DELAY_MIN = 1.0
+DETAIL_DELAY_MAX = 2.0
+MAX_RETRIES      = 4
+SAVE_EVERY_N     = 10      # Her N liste sayfasinda detay cek + kaydet
 
 HEADERS = {
     "User-Agent": (
@@ -100,7 +96,7 @@ HEADERS = {
     ),
     "Accept-Language": "tr-TR,tr;q=0.9",
     "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
-    "Referer": f"https://www.sikayetvar.com/{SLUG}",
+    "Referer": f"{BASE_URL}/{SLUG}",
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -115,32 +111,61 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Veri modeli — 15 kolon
+# Veri modeli — ilk 15 kolon eski format ile ayni (analiz kodlari icin),
+# sonrakiler sitenin sundugu ek bilgiler.
 # ─────────────────────────────────────────────────────────────────────────────
 
 @dataclass
 class Complaint:
+    # --- Eski 15 kolon ---
     operator:            str = OPERATOR
     id:                  str = ""
-    date:                str = ""
-    date_raw:            str = ""
+    date:                str = ""   # YYYY-MM-DD (sikayet yazilma tarihi)
+    date_raw:            str = ""   # Sitedeki metin, orn. "22 Eylül 2026 14:02"
     username:            str = ""
     title:               str = ""
     full_text:           str = ""
-    company_reply:       str = ""
-    is_resolved:         str = ""
-    satisfaction:        str = ""
+    company_reply:       str = ""   # Marka cevaplari, " ||| " ile ayrilmis
+    is_resolved:         str = ""   # Çözüldü / Çözülmedi
+    satisfaction:        str = ""   # "N/5" (kullanicinin verdigi yildiz)
     description_preview: str = ""
-    keywords:            str = ""
+    keywords:            str = ""   # Hashtag'ler, " | " ile ayrilmis
     view_count:          str = ""
     upvote_count:        str = ""
     url:                 str = ""
+    # --- Ek kolonlar ---
+    datetime_created:    str = ""   # Sikayet gonderim zamani (ISO, UTC)
+    datetime_published:  str = ""   # Yayinlanma zamani (ISO, UTC)
+    datetime_modified:   str = ""
+    resolve_status_code: str = ""   # Ham kod: 1=Çözüldü, 3=kullanici çözülmedi dedi, 4=beklemede
+    stage:               str = ""
+    star:                str = ""   # 1-5
+    satisfaction_score:  str = ""   # 0-100
+    resolution_type:     str = ""   # Anket: nasil cozuldu (orn. "Para-ücret iade edildi")
+    thanked:             str = ""
+    answered:            str = ""   # Marka cevap verdi mi
+    company_reply_count: str = ""
+    company_reply_dates: str = ""
+    member_followups:    str = ""   # Kullanicinin sonradan ekledigi mesajlar
+    comment_count:       str = ""
+    comments:            str = ""   # Diger uyelerin yorumlari
+    unique_view_count:   str = ""
+    collection:          str = ""   # Kategori (orn. "Kredi Kartı")
+    brand_tags:          str = ""   # Urun etiketleri (orn. "mobil bankacılık")
+    category_main:       str = ""
+    category_sub:        str = ""
+    member_id:           str = ""
+    member_city:         str = ""
+    has_photo:           str = ""
+    has_video:           str = ""
+    has_doc:             str = ""
+    attachment_count:    str = ""
+    hidden:              str = ""
+    no_indexed:          str = ""
+    removed:             str = ""   # Kullanici sikayeti yayindan kaldirdi
+    source_listing:      str = ""   # Hangi listeden bulundu
 
-COLUMNS = [
-    "operator", "id", "date", "date_raw", "username", "title",
-    "full_text", "company_reply", "is_resolved", "satisfaction",
-    "description_preview", "keywords", "view_count", "upvote_count", "url",
-]
+COLUMNS = list(Complaint.__dataclass_fields__.keys())
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Tarih parse
@@ -152,23 +177,31 @@ MONTHS = {
     "Ağustos": 8, "Agustos": 8, "Eylül": 9, "Eylul": 9,
     "Ekim": 10, "Kasım": 11, "Kasim": 11, "Aralık": 12, "Aralik": 12,
 }
+DATE_RE = re.compile(
+    r"\b(\d{1,2})\s+(" + "|".join(MONTHS) + r")(?:\s+(\d{4}))?(?:\s+\d{1,2}:\d{2})?"
+)
 
 def parse_date(raw: str) -> Optional[date]:
-    raw = re.sub(r"\s+", " ", raw.strip())
-    m = re.match(
-        r"^(\d{1,2})\s+(\S+?)(?:\s+(\d{4}))?(?:\s+\d{1,2}:\d{2})?$", raw
-    )
+    m = DATE_RE.search(re.sub(r"\s+", " ", raw or ""))
     if not m:
         return None
-    day  = int(m.group(1))
-    mon  = MONTHS.get(m.group(2))
     year = int(m.group(3)) if m.group(3) else datetime.now().year
-    if not mon:
-        return None
     try:
-        return date(year, mon, day)
+        return date(year, MONTHS[m.group(2)], int(m.group(1)))
     except ValueError:
         return None
+
+def parse_iso(ts: str) -> Optional[datetime]:
+    """'2026-09-22 11:02:51.000+0000' → datetime"""
+    if not ts:
+        return None
+    try:
+        return datetime.strptime(ts, "%Y-%m-%d %H:%M:%S.%f%z")
+    except ValueError:
+        try:
+            return datetime.fromisoformat(ts)
+        except ValueError:
+            return None
 
 def in_window(d: Optional[date]) -> bool:
     return d is not None and DATE_START <= d <= DATE_END
@@ -178,485 +211,515 @@ def in_window(d: Optional[date]) -> bool:
 # ─────────────────────────────────────────────────────────────────────────────
 
 def fetch(session: requests.Session, url: str,
-          referer: str = "") -> Optional[BeautifulSoup]:
-    hdrs = {}
-    if referer:
-        hdrs["Referer"] = referer
+          referer: str = "") -> Optional[requests.Response]:
+    hdrs = {"Referer": referer} if referer else {}
     for attempt in range(1, MAX_RETRIES + 1):
         try:
-            r = session.get(url, timeout=25, headers=hdrs)
-            if r.status_code == 403:
-                log.warning(f"  403 — {url} (deneme {attempt}/{MAX_RETRIES})")
-                time.sleep(10 * attempt)   # 403'te uzun bekle
+            r = session.get(url, timeout=30, headers=hdrs)
+            if r.status_code in (403, 429):
+                wait = 20 * attempt
+                log.warning(f"  {r.status_code} — {url} (deneme {attempt}/{MAX_RETRIES}, {wait}s bekleniyor)")
+                time.sleep(wait)
                 continue
+            if r.status_code == 404:
+                return r
             r.raise_for_status()
-            return BeautifulSoup(r.text, "html.parser")
+            return r
         except requests.RequestException as e:
             log.warning(f"  Hata deneme {attempt}/{MAX_RETRIES}: {e}")
             time.sleep(5 * attempt)
     return None
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Next.js gomulu verisi (self.__next_f.push([...]))
+# ─────────────────────────────────────────────────────────────────────────────
+
+NEXT_PUSH_RE = re.compile(r"^\s*self\.__next_f\.push\((\[.*\])\)\s*;?\s*$", re.S)
+
+def next_flight(soup: BeautifulSoup) -> str:
+    parts = []
+    for sc in soup.find_all("script"):
+        m = NEXT_PUSH_RE.match(sc.string or "")
+        if not m:
+            continue
+        try:
+            arr = json.loads(m.group(1))
+        except json.JSONDecodeError:
+            continue
+        if len(arr) > 1 and isinstance(arr[1], str):
+            parts.append(arr[1])
+    return "".join(parts)
+
+def resolve_ref(flight: str, value):
+    """Uzun metinler '$70' gibi referansla ayri bir 'T' parcasinda durur:
+    '\\n70:T73d,<metin>' — 0x73d = metnin UTF-8 bayt uzunlugu."""
+    if not isinstance(value, str):
+        return value
+    m = re.fullmatch(r"\$([0-9a-f]+)", value)
+    if not m:
+        return value
+    head = re.search(rf"(?:^|\n){m.group(1)}:T([0-9a-f]+),", flight)
+    if not head:
+        return value
+    raw = flight[head.end():].encode("utf-8")[: int(head.group(1), 16)]
+    return raw.decode("utf-8", errors="ignore")
+
+def extract_json_after(text: str, key: str):
+    """text icinde '"key":' sonrasindaki JSON degerini dondurur."""
+    i = text.find(f'"{key}":')
+    if i < 0:
+        return None
+    try:
+        return json.JSONDecoder().raw_decode(text, i + len(key) + 3)[0]
+    except json.JSONDecodeError:
+        return None
+
+# Liste kartlarindaki baslik bileseni: {"title":..,"href":..,"encodedHref":..,"noIndexed":..,"complaintId":N}
+CARD_LINK_RE = re.compile(
+    r'"title":("(?:[^"\\]|\\.)*"),'
+    r'(?:"href":"([^"]*)",)?'
+    r'"encodedHref":(?:"\$undefined"|"([A-Za-z0-9_\-=]*)"),'
+    r'"noIndexed":(true|false),"complaintId":(\d+)'
+)
+
+def card_links(flight: str) -> tuple[dict, dict]:
+    """href -> (id, noIndexed) ve title -> (id, href, noIndexed) eslemeleri."""
+    by_href, by_title = {}, {}
+    for m in CARD_LINK_RE.finditer(flight):
+        title = json.loads(m.group(1))
+        href  = m.group(2) or ""
+        if href.startswith("$"):        # "$undefined" — indekslenmeyen sikayetler
+            href = ""
+        if not href and m.group(3):     # gercek link base64 olarak encodedHref'te
+            enc = m.group(3)
+            try:
+                href = base64.urlsafe_b64decode(enc + "=" * (-len(enc) % 4)).decode("utf-8")
+            except Exception:
+                href = ""
+        cid, noidx = m.group(5), m.group(4)
+        if href:
+            by_href[href] = (cid, noidx)
+        by_title[title] = (cid, href, noidx)
+    return by_href, by_title
+
+def brand_collections(soup: BeautifulSoup) -> list[tuple[str, str, int]]:
+    """Marka sayfasindaki kategori listesi: (ad, url, sikayet sayisi)."""
+    cols = extract_json_after(next_flight(soup), "collections") or []
+    out = []
+    for c in cols:
+        try:
+            out.append((c["detail"]["name"], c["detail"]["url"],
+                        int(c.get("stats", {}).get("complaintCount") or 0)))
+        except (KeyError, TypeError):
+            continue
+    return out
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Liste sayfasi parse
-# Duzeltme 3: title veya url yoksa kart atiliyor
 # ─────────────────────────────────────────────────────────────────────────────
 
 def parse_list_page(soup: BeautifulSoup) -> list[Complaint]:
+    by_href, by_title = card_links(next_flight(soup))
     complaints = []
-    n_skipped  = 0
 
-    for card in soup.find_all("article", class_="card-v2"):
+    for card in soup.find_all("article", attrs={"data-ga-element": "Complaint_Card"}):
         c = Complaint()
         try:
-            c.id           = card.get("data-id", "")
-            c.upvote_count = card.get("data-upvoter-count", "0")
+            h = card.find(["h2", "h3"])
+            href = ""
+            if h:
+                c.title = h.get_text(" ", strip=True)
+                a = h.find("a", href=True)
+                if a and a["href"].startswith("/"):
+                    href = a["href"]
+            if href in by_href:
+                c.id, noidx = by_href[href]
+                c.no_indexed = noidx
+            elif c.title in by_title:
+                c.id, href2, c.no_indexed = by_title[c.title]
+                href = href or href2
+            if href:
+                c.url = (BASE_URL + href) if href.startswith("/") else href
 
-            a = card.select_one("h2.complaint-title a, h3.complaint-title a")
-            if a:
-                c.title = a.get_text(strip=True)
-                href    = a.get("href", "")
-                c.url   = (BASE_URL + href) if href.startswith("/") else href
-
-            uname = card.select_one("span.username")
-            if uname:
-                c.username = uname.get_text(strip=True)
-
-            td = card.select_one("div.time")
-            if td:
-                c.date_raw = td.get_text(strip=True)
-                d = parse_date(c.date_raw)
+            header = card.find("header")
+            if header:
+                uname = header.select_one("span[aria-label].font-bold, span.font-bold")
+                if uname:
+                    c.username = uname.get_text(strip=True)
+                mlink = header.find("a", href=re.compile(r"^/uye/"))
+                if mlink:
+                    m = re.search(r"-(\d+)$", mlink["href"])
+                    c.member_id = m.group(1) if m else ""
+                # Tarih: aria-label tam tarih icerir ("22 Eylül 2026 14:02");
+                # eski sikayetlerde duz metin olarak yaziyor.
+                ts = header.select_one("span[aria-label][role=button]")
+                raw = ts["aria-label"] if ts else ""
+                if not parse_date(raw):
+                    for sp in header.find_all("span"):
+                        if not sp.find("span") and parse_date(sp.get_text(" ", strip=True)):
+                            raw = sp.get_text(" ", strip=True)
+                            break
+                c.date_raw = raw
+                d = parse_date(raw)
                 c.date = str(d) if d else ""
+                vc = header.find("use", href="#ic-view-2")
+                if vc:
+                    num = vc.find_parent("span").find("span")
+                    if num:
+                        c.view_count = re.sub(r"[^\d]", "", num.get_text())
 
-            desc = card.select_one(
-                "p.complaint-description, a.complaint-description"
-            )
+            desc = card.select_one("div.selection-share p")
             if desc:
-                c.description_preview = desc.get_text(strip=True)
+                for dots in desc.select("span.font-bold"):
+                    dots.decompose()
+                c.description_preview = desc.get_text("", strip=True)
 
-            kws = card.select("div.keyword-container a")
-            c.keywords = " | ".join(kw.get_text(strip=True) for kw in kws)
+            c.collection = " | ".join(
+                a.get_text("", strip=True).lstrip("#").strip()
+                for a in card.select('a[data-ga-element="Collection_Name_Button"]')
+            )
 
-            vc = card.select_one("span.js-view-count")
-            if vc:
-                c.view_count = vc.get_text(strip=True)
+            if card.select_one('[data-ga-element="Complaint_Card_Solved"]'):
+                c.is_resolved = "Çözüldü"
+            stars = card.select_one('[data-ga-element="Result_Stars"]')
+            if stars:
+                m = re.search(r"\b([1-5])\b", stars.get_text(" ", strip=True))
+                if m:
+                    c.star = m.group(1)
+                    c.satisfaction = f"{m.group(1)}"
 
-            # Talep 1: title/url bos olsa bile kaydet — hic bir sey atma
-            # Bos satirlari logla ama dahil et
-            if not c.title or not c.url:
-                n_skipped += 1
-                log.debug(f"  Bos kart (silinmis/gizli): id={c.id}  username={c.username}")
+            if "yayından kaldırdı" in card.get_text(" ", strip=True):
+                c.removed = "True"
+            if not c.id:
+                # Yayindan kaldirilmis kartlarin id'si yok — tekrar eklenmemesi icin sentetik id
+                c.id = f"removed:{c.member_id or c.username}:{c.date_raw}"
 
             complaints.append(c)
-
         except Exception as e:
             log.debug(f"Kart parse hatasi: {e}")
 
-    if n_skipped:
-        log.info(f"    ({n_skipped} bos/gizli kart iceriyor — yine de kaydediliyor)")
-
     return complaints
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Detay sayfasi parse — tum 15 kolon
+# Detay sayfasi parse — pageDetail JSON (+ JSON-LD yedek)
 # ─────────────────────────────────────────────────────────────────────────────
 
-SKIP_ANCESTORS = [
-    "nav", "menu", "footer", "sidebar", "related",
-    "similar", "collection", "suggestion", "breadcrumb",
-]
+RESOLVED_CODE = 1
+TR_TZ = timezone(timedelta(hours=3))   # Site tarihleri Istanbul saatinde
 
-def _first_text(soup: BeautifulSoup, selectors: list[str]) -> str:
-    """Verilen selector listesinden ilk dolu metni dondurur."""
-    for sel in selectors:
-        el = soup.select_one(sel)
-        if el:
-            txt = el.get_text(strip=True)
-            if txt:
-                return txt
-    return ""
+def _s(v) -> str:
+    return "" if v is None else str(v)
 
-def parse_detail(soup: BeautifulSoup, c: Complaint) -> None:
-    try:
-        # ── 7. full_text ──────────────────────────────────────────────────
-        section = soup.select_one("article section")
-        if section:
-            sec = copy.copy(section)
-            for sel in [
-                "div.keyword-container", "div.attached-field",
-                "div.share-buttons", "div.advertisement",
-                "div.similar-complaints", "div.related",
-            ]:
-                for el in sec.select(sel):
-                    el.decompose()
-            c.full_text = sec.get_text(separator="\n", strip=True)
+def _iso(ts: str) -> str:
+    dt = parse_iso(ts)
+    return dt.isoformat() if dt else _s(ts)
 
-        if not c.full_text:
-            c.full_text = _first_text(soup, [
-                "div.complaint-detail-description",
-                "div[class*='complaint-text']",
-                "div.js-complaint-detail",
-                "div.complaint-content",
-            ])
+def parse_detail(soup: BeautifulSoup, c: Complaint) -> bool:
+    """Detay sayfasindan tum alanlari doldurur. Basariliysa True."""
+    flight = next_flight(soup)
+    pd_obj = extract_json_after(flight, "pageDetail")
+    data = None
+    if isinstance(pd_obj, dict):
+        comps = pd_obj.get("complaints") or []
+        data = next((x for x in comps if _s(x.get("id")) == c.id), comps[0] if comps else None)
 
-        # ── 8. company_reply ──────────────────────────────────────────────
-        # Diagnose: div.company-name ve a.icomoon-reply marka adi iceriyor
-        # Gercek cevap metni: icomoon-reply'in SONRAKI sibling elementi
-        # veya bir ust parent icindeki p/div metni
-        reply_texts = []
+    if data:
+        content = data.get("content") or {}
+        member  = data.get("member") or {}
+        c.id        = _s(data.get("id")) or c.id
+        c.title     = resolve_ref(flight, content.get("title")) or c.title
+        c.full_text = (resolve_ref(flight, content.get("body")) or "").strip()
+        c.username  = member.get("shortName") or c.username
+        c.member_id = _s(member.get("id")) or c.member_id
+        city = member.get("city")
+        c.member_city = _s(city.get("name") if isinstance(city, dict) else city)
 
-        # 1) icomoon-reply linkini bul → parent container → icerik metni
-        for reply_link in soup.select("a.icomoon-reply"):
-            container = reply_link.find_parent(
-                "div", class_=lambda x: x and any(
-                    k in " ".join(x) for k in ["complaint-answer","brand","reply","answer"]
-                )
-            )
-            if container:
-                ct = copy.copy(container)
-                # Marka adi, header, butonlari kaldir
-                for rm in ct.find_all(["h2","h3","header","button","time",
-                                        "div.company-name","span.company-name-text"]):
-                    rm.decompose()
-                txt = ct.get_text(separator=" ", strip=True)
-                # Marka adini temizle
-                txt = re.sub(r"^VakıfBank\s*", "", txt).strip()
-                if len(txt) > 30:
-                    reply_texts.append(txt)
+        created = parse_iso(data.get("deliveryTime", ""))
+        c.datetime_created   = _iso(data.get("deliveryTime", ""))
+        c.datetime_published = _iso(data.get("publicationTime", ""))
+        c.datetime_modified  = _iso(data.get("modifiedTime", ""))
+        if created:
+            # Site tarihleri Istanbul saatinde gosterir (UTC+3)
+            c.date = str(created.astimezone(TR_TZ).date())
 
-        # 2) Bilinen selector'lar
-        if not reply_texts:
-            for sel in [
-                "div.brand-reply-content",
-                "div.complaint-answer-content",
-                "div[class*='brand-answer']",
-                "div[class*='reply-content']",
-                "div[class*='answer-content']",
-                "div[class*='complaint-answer']",
-            ]:
-                for el in soup.select(sel):
-                    el_c = copy.copy(el)
-                    for rm in el_c.find_all(["header","h2","h3","time","button"]):
-                        rm.decompose()
-                    txt = el_c.get_text(separator=" ", strip=True)
-                    if len(txt) > 30:
-                        reply_texts.append(txt)
+        rs = data.get("resolveStatus")
+        c.resolve_status_code = _s(rs)
+        c.is_resolved = "Çözüldü" if rs == RESOLVED_CODE else "Çözülmedi"
+        c.stage = _s(data.get("stage"))
+        star = data.get("star")
+        c.star = _s(star)
+        c.satisfaction = star
+        c.satisfaction_score = _s(data.get("satisfactionScore"))
+        c.resolution_type = _s((data.get("survey") or {}).get("resolutionType"))
+        c.thanked  = _s(data.get("thanked"))
+        c.answered = _s(data.get("answered"))
 
-        c.company_reply = " ||| ".join(dict.fromkeys(reply_texts))
+        msgs = data.get("messages") or []
+        brand_msgs  = [m for m in msgs if m.get("from") != "member"]
+        member_msgs = [m for m in msgs if m.get("from") == "member"]
+        msg_text = lambda m: (resolve_ref(flight, m.get("message")) or "").strip()
+        c.company_reply = " ||| ".join(t for t in map(msg_text, brand_msgs) if t)
+        c.company_reply_count = str(len(brand_msgs))
+        c.company_reply_dates = " | ".join(_iso(m.get("createTime", "")) for m in brand_msgs)
+        c.member_followups = " ||| ".join(t for t in map(msg_text, member_msgs) if t)
 
-        # ── 9. is_resolved ────────────────────────────────────────────────
-        # Diagnose: "Çözüldü"/"Çözülmedi" metni JS ile render ediliyor
-        # Requests ile HTML'de bulunmuyor — alternatif yontemler:
-        is_resolved = ""
+        comments = data.get("comments") or []
+        c.comment_count = _s(data.get("commentCount"))
+        c.comments = " ||| ".join(
+            _s(resolve_ref(flight, x.get("message") or x.get("text") or x.get("content"))).strip()
+            for x in comments if isinstance(x, dict))
 
-        # 1) Bilinen badge selector'lar
-        is_resolved = _first_text(soup, [
-            "span.complaint-status",
-            "div.status-badge",
-            "span[class*='resolved']",
-            "div[class*='solution-badge']",
-            "div[class*='complaint-state'] span",
-            "span[class*='status-label']",
-            "div[class*='is-resolved']",
-            "div[class*='solved']",
-        ])
+        c.keywords = " | ".join(
+            h.get("name", "") for h in (data.get("hashtags") or []) if h.get("name"))
+        c.brand_tags = " | ".join(
+            t.get("name", "") for t in (data.get("brandTags") or []) if t.get("name"))
+        c.collection = _s((data.get("collection") or {}).get("name")) or c.collection
+        cat = data.get("category") or {}
+        c.category_main = _s((cat.get("main") or {}).get("name"))
+        c.category_sub  = _s((cat.get("sub") or {}).get("name"))
 
-        # 2) JSON-LD schema.org verisi
-        if not is_resolved:
-            for script in soup.find_all("script", type="application/ld+json"):
-                try:
-                    data = json.loads(script.string or "")
-                    if isinstance(data, dict):
-                        val = (data.get("resolved") or data.get("isResolved")
-                               or data.get("isSolved"))
-                        if val is True:
-                            is_resolved = "Çözüldü"
-                            break
-                        elif val is False:
-                            is_resolved = "Çözülmedi"
-                            break
-                except Exception:
-                    pass
+        c.view_count        = _s(data.get("viewCount")) or c.view_count
+        c.unique_view_count = _s(data.get("uniqueViewCount"))
+        c.upvote_count      = _s(data.get("upvoteCount"))
+        c.has_photo = _s(data.get("hasPhoto"))
+        c.has_video = _s(data.get("hasVideo"))
+        c.has_doc   = _s(data.get("hasDoc"))
+        c.attachment_count = str(len(data.get("attachments") or []))
+        c.hidden     = _s(data.get("hidden"))
+        c.no_indexed = _s(data.get("noIndexed"))
+        return True
 
-        # 3) data-resolved / data-solved attribute (article veya main elementinde)
-        if not is_resolved:
-            for el in soup.find_all(True, attrs={"data-resolved": True}):
-                val = el.get("data-resolved", "")
-                if val in ("true", "1"):
-                    is_resolved = "Çözüldü"
-                elif val in ("false", "0"):
-                    is_resolved = "Çözülmedi"
-                break
-            if not is_resolved:
-                for el in soup.find_all(True, attrs={"data-is-resolved": True}):
-                    val = el.get("data-is-resolved", "")
-                    is_resolved = "Çözüldü" if val in ("true","1") else "Çözülmedi"
-                    break
-
-        # 4) Tum sayfa metninde genis tarama (JS oncesi render edilen kisimlar)
-        if not is_resolved:
-            page_text = soup.get_text()
-            if "Çözüldü" in page_text:
-                is_resolved = "Çözüldü"
-            elif "Çözülmedi" in page_text:
-                is_resolved = "Çözülmedi"
-
-        # 5) resolved=true endpoint'inden geldiyse (c.url icinde resolved var)
-        # Bu bilgi scrape() fonksiyonundan tasinir — bos birak, endpoint'ten doldurulur
-        c.is_resolved = is_resolved  # bos kalabilir — endpoint bilgisi dogrulama icin kullanilir
-
-        # ── 10. satisfaction ──────────────────────────────────────────────
-        # Diagnose dogrulandı: <div class='rating stars js-tooltip'> text='1'
-        # text degeri = yildiz sayisi (1-5), direkt aliyoruz
-        sat = ""
-
-        # 1) Ana selector: div.rating.stars — text degeri yildiz sayisi
-        rating_div = soup.find(
-            "div",
-            class_=lambda x: x and "rating" in x and "stars" in x
-        )
-        if rating_div:
-            txt = rating_div.get_text(strip=True)
-            # Sadece rakam iceriyorsa al (1-5)
-            if txt and re.match(r"^[1-5]$", txt):
-                sat = txt + "/5"
-
-        # 2) star-wrapper'lardaki background-size: 100% = dolu yildiz
-        if not sat and rating_div:
-            filled = 0
-            for sw in rating_div.select("div.star-wrapper"):
-                style = sw.get("style", "")
-                if "100% 100%" in style or "100%" in style.split(":")[1] if ":" in style else False:
-                    filled += 1
-            if filled > 0:
-                sat = f"{filled}/5"
-
-        # 3) Fallback: diger selector'lar
-        if not sat:
-            sat = _first_text(soup, [
-                "div.satisfaction-rate",
-                "span[class*='satisfaction']",
-                "div[class*='user-satisfaction']",
-            ])
-
-        c.satisfaction = sat
-
-        # ── 12. keywords (detay sayfasindan daha tam) ─────────────────────
-        kw_els = soup.select("div.keyword-container a")
-        if kw_els:
-            c.keywords = " | ".join(dict.fromkeys(
-                el.get_text(strip=True) for el in kw_els
-                if el.get_text(strip=True)
-            ))
-
-        # ── 13-14. view + upvote ──────────────────────────────────────────
-        vc = soup.select_one("span.js-view-count, span.view-count")
-        if vc:
-            c.view_count = re.sub(r"[^\d]", "", vc.get_text())
-
-        up = soup.select_one(
-            "button.upvote-btn span, span.upvote-count, "
-            "button[class*='upvote'] span, div[class*='upvote'] span"
-        )
-        if up:
-            c.upvote_count = re.sub(r"[^\d]", "", up.get_text())
-
-    except Exception as e:
-        log.debug(f"Detay parse hatasi ({c.url}): {e}")
+    # Yedek: JSON-LD (schema.org DiscussionForumPosting)
+    for sc in soup.find_all("script", type="application/ld+json"):
+        try:
+            ld = json.loads(sc.string or "")
+        except json.JSONDecodeError:
+            continue
+        post = ld.get("mainEntity") if isinstance(ld, dict) else None
+        if not isinstance(post, dict) or post.get("@type") != "DiscussionForumPosting":
+            continue
+        c.title = post.get("headline") or c.title
+        cmts = post.get("comment") or []
+        if cmts:
+            c.full_text = (cmts[0].get("text") or "").strip()
+        c.keywords = " | ".join(k.strip() for k in (post.get("keywords") or "").split(",") if k.strip())
+        c.datetime_created = _s(post.get("dateCreated"))
+        c.datetime_published = _s(post.get("datePublished"))
+        c.datetime_modified = _s(post.get("dateModified"))
+        if c.datetime_created[:10]:
+            c.date = c.datetime_created[:10]
+        vc = ld.get("interactionStatistic") or {}
+        if vc.get("userInteractionCount") is not None:
+            c.view_count = _s(vc.get("userInteractionCount"))
+        return True
+    return False
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Detay cekimi — sirayla (paralel degil)
-# Duzeltme 1: ThreadPoolExecutor KALDIRILDI
+# Detay cekimi — sirayla
 # ─────────────────────────────────────────────────────────────────────────────
 
-def enrich_sequential(
-    session: requests.Session,
-    complaints: list[Complaint],
-    list_url: str,
-) -> list[Complaint]:
-    """
-    Sirayla detay sayfasi ceker.
-    Her istek arasinda random delay — 403 riskini minimize eder.
-    """
+def enrich_sequential(session: requests.Session, complaints: list[Complaint],
+                      list_url: str) -> list[Complaint]:
     total = len(complaints)
     log.info(f"  → {total} sikayet icin detay cekiliyor (sirayla)...")
-
     for i, comp in enumerate(complaints, 1):
-        if not comp.url:
-            continue
-
-        soup = fetch(session, comp.url, referer=list_url)
-        if soup:
-            parse_detail(soup, comp)
-        else:
-            log.warning(f"    Detay alinamadi [{i}/{total}]: {comp.url}")
-
-        # Her 10 detayda bir ilerleme logu
-        if i % 10 == 0:
+        if comp.url.startswith("http"):
+            r = fetch(session, comp.url, referer=list_url)
+            if r is None or r.status_code == 404:
+                log.warning(f"    Detay alinamadi [{i}/{total}]: {comp.url}")
+            elif not parse_detail(BeautifulSoup(r.text, "html.parser"), comp):
+                log.warning(f"    Detay verisi bulunamadi [{i}/{total}]: {comp.url}")
+            time.sleep(random.uniform(DETAIL_DELAY_MIN, DETAIL_DELAY_MAX))
+        if not comp.is_resolved:
+            comp.is_resolved = "Çözülmedi"
+        if i % 25 == 0:
             log.info(f"    {i}/{total} detay tamamlandi")
-
-        time.sleep(random.uniform(DETAIL_DELAY_MIN, DETAIL_DELAY_MAX))
-
     return complaints
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Kaydetme — duplicate kontrollu, incremental, Excel + CSV
+# Kaydetme — CSV ana kaynak (kaldigi yerden devam icin), Excel kopyasi
 # ─────────────────────────────────────────────────────────────────────────────
 
+def load_existing() -> pd.DataFrame:
+    for path, reader in ((OUTPUT_CSV, lambda p: pd.read_csv(p, dtype=str, encoding="utf-8-sig", keep_default_na=False)),
+                         (OUTPUT_EXCEL, lambda p: pd.read_excel(p, dtype=str).fillna(""))):
+        if os.path.exists(path):
+            try:
+                return reader(path)
+            except Exception as e:
+                log.warning(f"  {path} okunamadi ({e})")
+    return pd.DataFrame(columns=COLUMNS)
+
 def save(complaints: list[Complaint], label: str = "") -> int:
-    if not complaints:
+    # Tarih penceresi disinda kalanlar (detay sayfasindaki kesin tarihe gore) atilir
+    rows = [c for c in complaints if in_window(parse_date_iso(c.date))]
+    if not rows:
+        log.info(f"    [Kaydet{label}] Yeni satir yok.")
         return 0
 
-    new_df = pd.DataFrame([asdict(c) for c in complaints], columns=COLUMNS)
+    new_df   = pd.DataFrame([asdict(c) for c in rows], columns=COLUMNS)
+    existing = load_existing()
+    if not existing.empty:
+        new_df = new_df[~new_df["id"].astype(str).isin(set(existing["id"].astype(str)))]
+    if new_df.empty:
+        log.info(f"    [Kaydet{label}] Yeni satir yok.")
+        return 0
 
-    if os.path.exists(OUTPUT_EXCEL):
-        try:
-            existing     = pd.read_excel(OUTPUT_EXCEL, dtype=str)
-            existing_ids = set(existing["id"].dropna().astype(str))
-            new_df = new_df[~new_df["id"].astype(str).isin(existing_ids)]
-            if new_df.empty:
-                log.info(f"    [Kaydet{label}] Yeni satir yok.")
-                return 0
-            combined = pd.concat([existing, new_df], ignore_index=True)
-        except Exception as e:
-            log.warning(f"    Okuma hatasi ({e}), yeniden olusturuluyor.")
-            combined = new_df
-    else:
-        combined = new_df
-
-    combined.sort_values("date", ascending=False, inplace=True)
+    combined = pd.concat([existing, new_df], ignore_index=True)
+    combined = combined.reindex(columns=COLUMNS + [c for c in combined.columns if c not in COLUMNS])
+    combined.sort_values(["date", "datetime_created"], ascending=False, inplace=True)
     combined.reset_index(drop=True, inplace=True)
-    combined.to_excel(OUTPUT_EXCEL, index=False, engine="openpyxl")
+
     combined.to_csv(OUTPUT_CSV, index=False, encoding="utf-8-sig")
-    added = len(new_df)
-    log.info(
-        f"    [Kaydet{label}] +{added} satir → "
-        f"toplam {len(combined)} | Excel + CSV"
-    )
-    return added
+    try:
+        combined.to_excel(OUTPUT_EXCEL, index=False, engine="openpyxl")
+    except Exception as e:
+        log.warning(f"    Excel yazilamadi ({e}) — CSV kaydedildi.")
+    log.info(f"    [Kaydet{label}] +{len(new_df)} satir → toplam {len(combined)} | CSV + Excel")
+    return len(new_df)
+
+def parse_date_iso(s: str) -> Optional[date]:
+    try:
+        return date.fromisoformat(s[:10])
+    except (TypeError, ValueError):
+        return None
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Ana scraping
 # ─────────────────────────────────────────────────────────────────────────────
 
-def scrape() -> None:
-    session     = requests.Session()
-    session.headers.update(HEADERS)
-    seen_ids: set[str] = set()
-    grand_total = 0
+def page_url(path: str, page: int) -> str:
+    if page == 1:
+        return BASE_URL + path
+    sep = "&" if "?" in path else "?"
+    return f"{BASE_URL}{path}{sep}page={page}"
 
-    # Kaldigi yerden devam
-    if os.path.exists(OUTPUT_EXCEL):
-        try:
-            ex = pd.read_excel(OUTPUT_EXCEL, dtype=str)
-            seen_ids.update(ex["id"].dropna().astype(str))
-            log.info(f"Mevcut dosyadan {len(seen_ids)} ID yuklendi (tekrar cekilmez).")
-        except Exception:
-            pass
+def scrape_listing(session, name, path, seen_ids) -> int:
+    log.info(f"\n{'='*60}")
+    log.info(f"Liste: {name}  |  {path}")
+    log.info(f"{'='*60}")
 
-    for ep_name, ep_param in ENDPOINTS:
-        log.info(f"\n{'='*60}")
-        log.info(f"Endpoint: {ep_name}  |  {ep_param}")
-        log.info(f"{'='*60}")
+    ep_total, added_total = 0, 0
+    pending: list[Complaint] = []
+    list_url = page_url(path, 1)
 
-        ep_total   = 0
-        pending: list[Complaint] = []
-        pages_done = 0
+    for page_num in range(1, MAX_PAGES + 1):
+        list_url = page_url(path, page_num)
+        r = fetch(session, list_url)
+        if r is None:
+            log.warning(f"  Sayfa {page_num} alinamadi, atlaniyor.")
+            continue
+        # 200. sayfadan sonra site 1. sayfaya yonlendiriyor
+        if page_num > 1 and "page=" not in r.url:
+            log.info(f"  Sayfa {page_num}: 1. sayfaya yonlendirildi — liste sonu.")
+            break
 
-        for page_num in range(1, MAX_PAGES + 1):
-            list_url = (
-                f"{BASE_URL}/{SLUG}?{ep_param}"
-                if page_num == 1
-                else f"{BASE_URL}/{SLUG}?{ep_param}&page={page_num}"
-            )
-            log.info(f"  Sayfa {page_num:>3}: {list_url}")
+        cards = parse_list_page(BeautifulSoup(r.text, "html.parser"))
+        if not cards:
+            log.info(f"  Sayfa {page_num}: kart yok — liste sonu.")
+            break
 
-            soup = fetch(session, list_url)
-            if not soup:
-                pages_done += 1
+        n_in = n_old = n_new = n_dup = 0
+        dated = [parse_date(c.date_raw) for c in cards]
+        for c, d in zip(cards, dated):
+            if d is None or d > DATE_END:
+                n_new += 1
                 continue
+            if d < DATE_START:
+                n_old += 1
+                continue
+            if c.id in seen_ids:
+                n_dup += 1
+                continue
+            seen_ids.add(c.id)
+            c.source_listing = name
+            pending.append(c)
+            n_in += 1
+            ep_total += 1
 
-            cards = parse_list_page(soup)
-            if not cards:
-                log.info("  Kart bulunamadi — son sayfa.")
-                break
+        known = [d for d in dated if d]
+        rng = f"{min(known)}..{max(known)}" if known else "?"
+        log.info(
+            f"  Sayfa {page_num:>3} [{rng}]: eklendi={n_in} dup={n_dup} "
+            f"yeni_disari={n_new} eski_disari={n_old} liste_toplam={ep_total}"
+        )
 
-            n_in = n_out = n_dup = 0
-            for c in cards:
-                d = parse_date(c.date_raw)
-                if in_window(d):
-                    if c.id not in seen_ids:
-                        seen_ids.add(c.id)
-                        # Endpoint'ten is_resolved bilgisini doldur
-                        if ep_name == "resolved_true" and not c.is_resolved:
-                            c.is_resolved = "Çözüldü"
-                        elif ep_name == "resolved_false" and not c.is_resolved:
-                            c.is_resolved = "Çözülmedi"
-                        pending.append(c)
-                        n_in += 1
-                        ep_total += 1
-                    else:
-                        n_dup += 1
-                else:
-                    n_out += 1
+        if page_num % SAVE_EVERY_N == 0 and pending:
+            added_total += save(enrich_sequential(session, pending, list_url), f" {name} S{page_num}")
+            pending = []
 
-            log.info(
-                f"           eklendi={n_in}  disari={n_out}  "
-                f"dup={n_dup}  ep_toplam={ep_total}  "
-                f"genel={grand_total + ep_total}"
-            )
+        # Liste yeniden eskiye sirali: sayfadaki en yeni sikayet bile
+        # DATE_START'tan eskiyse daha ileri gitmeye gerek yok.
+        if known and max(known) < DATE_START:
+            log.info("  Tarih araliginin disina cikildi — liste sonu.")
+            break
 
-            pages_done += 1
+        time.sleep(random.uniform(PAGE_DELAY_MIN, PAGE_DELAY_MAX))
+    else:
+        log.warning(f"  [{name}] {MAX_PAGES} sayfa limitine ulasildi — "
+                    f"daha eski sikayetler diger listelerden toplanacak.")
 
-            # Her SAVE_EVERY_N sayfada detay cek + kaydet
-            if pages_done % SAVE_EVERY_N == 0 and pending:
-                enriched    = enrich_sequential(session, pending, list_url)
-                added       = save(enriched, label=f" S{page_num}")
-                grand_total += added
-                pending.clear()
+    if pending:
+        added_total += save(enrich_sequential(session, pending, list_url), f" {name}-son")
 
-            time.sleep(random.uniform(PAGE_DELAY_MIN, PAGE_DELAY_MAX))
+    log.info(f"  [{name}] bitti: {ep_total} yeni sikayet bulundu, {added_total} kaydedildi.")
+    return added_total
 
-        # Endpoint bitti — kalanlar
-        if pending:
-            log.info(f"  [{ep_name}] kalan {len(pending)} sikayet isleniyor...")
-            enriched    = enrich_sequential(session, pending, list_url)
-            added       = save(enriched, label=f" {ep_name}-son")
-            grand_total += added
-            pending.clear()
+def scrape() -> None:
+    session = requests.Session()
+    session.headers.update(HEADERS)
 
-        log.info(f"  [{ep_name}] bitti: {ep_total} yeni sikayet.")
+    existing = load_existing()
+    seen_ids: set[str] = set(existing["id"].astype(str)) if not existing.empty else set()
+    if seen_ids:
+        log.info(f"Mevcut dosyadan {len(seen_ids)} ID yuklendi (tekrar cekilmez).")
+
+    endpoints = list(BASE_ENDPOINTS)
+    if INCLUDE_COLLECTIONS:
+        r = fetch(session, f"{BASE_URL}/{SLUG}")
+        cols = brand_collections(BeautifulSoup(r.text, "html.parser")) if r else []
+        log.info(f"{len(cols)} kategori listesi bulundu.")
+        endpoints += [(f"kategori:{n}", u) for n, u, _ in sorted(cols, key=lambda x: -x[2])]
+
+    grand_total = 0
+    for name, path in endpoints:
+        grand_total += scrape_listing(session, name, path, seen_ids)
 
     session.close()
+    report(grand_total)
 
-    # ── Ozet raporu ───────────────────────────────────────────────────────
+def report(grand_total: int) -> None:
     log.info("\n" + "=" * 60)
-    log.info(f"TAMAMLANDI — toplam {grand_total} yeni sikayet eklendi.")
+    log.info(f"TAMAMLANDI — bu calismada {grand_total} yeni sikayet eklendi.")
 
-    if os.path.exists(OUTPUT_EXCEL):
-        df = pd.read_excel(OUTPUT_EXCEL, dtype=str)
-        df["ym"] = df["date"].str[:7]
+    df = load_existing()
+    if df.empty:
+        return
+    df["ym"] = df["date"].str[:7]
 
-        log.info("\n--- Aylik Ozet ---")
-        for ym, grp in df.groupby("ym"):
-            log.info(f"  {ym}: {len(grp):>5} sikayet")
+    log.info("\n--- Aylik Ozet ---")
+    for ym, grp in df.groupby("ym"):
+        log.info(f"  {ym}: {len(grp):>5} sikayet")
 
-        missing = {f"2026-{m:02d}" for m in range(1, 13)} - set(df["ym"].unique())
-        if missing:
-            log.warning(f"  EKSIK AYLAR: {sorted(missing)}")
-        else:
-            log.info("  Tum 2026 aylari kapsandi!")
+    expected = set()
+    y, m = DATE_START.year, DATE_START.month
+    while (y, m) <= (DATE_END.year, DATE_END.month):
+        expected.add(f"{y}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    missing = expected - set(df["ym"].unique())
+    if missing:
+        log.warning(f"  EKSIK AYLAR: {sorted(missing)}")
+    else:
+        log.info("  Tarih araligindaki tum aylar kapsandi!")
 
-        log.info("\n--- Kolon Doluluk Orani ---")
-        for col in COLUMNS:
-            if col in df.columns:
-                filled = df[col].replace("", pd.NA).notna().sum()
-                pct    = filled / len(df) * 100
-                flag   = "" if pct > 80 else "  ← DUSUK"
-                log.info(f"  {col:<25}: %{pct:>5.1f}{flag}")
+    log.info("\n--- Kolon Doluluk Orani ---")
+    for col in COLUMNS:
+        if col in df.columns:
+            pct = (df[col].astype(str).str.strip() != "").mean() * 100
+            log.info(f"  {col:<22}: %{pct:>5.1f}")
 
-        log.info(f"\n  TOPLAM: {len(df)}")
-        log.info(f"  Cikti : {OUTPUT_EXCEL}  +  {OUTPUT_CSV}")
-
+    log.info(f"\n  TOPLAM: {len(df)}")
+    log.info(f"  Cikti : {OUTPUT_CSV}  +  {OUTPUT_EXCEL}")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Giris
@@ -664,10 +727,9 @@ def scrape() -> None:
 
 if __name__ == "__main__":
     log.info("=" * 60)
-    log.info("Kuveyt Türk 2026 Scraper — 15 Kolon | 5 Endpoint")
+    log.info(f"{OPERATOR} Scraper — {len(COLUMNS)} kolon | ana liste + cozulmus + kategoriler")
     log.info(f"Tarih  : {DATE_START}  →  {DATE_END}")
-    log.info(f"Cikti  : {OUTPUT_EXCEL}  +  {OUTPUT_CSV}")
-    log.info(f"Kayit  : Her {SAVE_EVERY_N} sayfada bir (Excel + CSV)")
-    log.info(f"Not    : Sirayla cekme — 403 riski minimize edildi")
+    log.info(f"Cikti  : {OUTPUT_CSV}  +  {OUTPUT_EXCEL}")
+    log.info(f"Kayit  : Her {SAVE_EVERY_N} sayfada bir")
     log.info("=" * 60)
     scrape()

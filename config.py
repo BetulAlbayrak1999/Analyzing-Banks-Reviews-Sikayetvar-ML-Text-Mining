@@ -5,9 +5,9 @@
 # VERİ DOSYALARI
 # ----------------------------------------------------------
 VERI_DOSYALARI = {
-    "VakifBank":   "data/raw/vakifbank_2026.csv",
-    "IsBank":      "data/raw/is-bankasi_2026.csv",
-    "KuveytTurk":  "data/raw/kuveyt-turk_2026.csv",
+    "VakifBank":   "data/raw/sikayetvar_vakifbank.csv",
+    "IsBank":      "data/raw/sikayetvar_isbank.csv",
+    "KuveytTurk":  "data/raw/sikayetvar_kuveyt_turk.csv",
 }
 
 # Grafik başlıklarında kullanılacak Türkçe adlar
