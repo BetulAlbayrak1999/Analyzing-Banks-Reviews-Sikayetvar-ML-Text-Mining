@@ -1,1234 +1,3345 @@
+# -*- coding: utf-8 -*-
+
 """
-=============================================================
-ADIM 3 (v2 — TAM İYİLEŞTİRİLMİŞ): TÜRKÇE METİN ÖN İŞLEME
-=============================================================
-Bankacılık Sektörü Müşteri Şikayet Analizi — 2026
-Kuveyt Türk | VakıfBank | İşBankası
+===============================================================================
+STEP 3 — SEMANTIC CONCEPT PREPARATION FOR TOPIC MODELING
+Keywords-Guided + Full-Text-Supported Controlled Concept Extraction
+===============================================================================
 
-TEMEL DÜZELTMELER (v1 → v2):
-  ✓ Stem bozukluğu tamamen çözüldü:
-      - "taraf","üzer","ediyor","şekil","dur","edilme","par" vb.
-        65+ bozuk form → ATILDI (stop-words'e eklendi)
-      - "par" → "para", "kredis" → "kredi", "sigortas" → "sigorta"
-        doğruya düzeltildi
-  ✓ Bankacılık anlam taşımayan genel kelimeler eklendi:
-      hizmet, bankacılık, banka, fark, son, aynı, yer, kez,
-      yaklaşık, gerektik, türk, maxim, tüketiç, ndan, yor ...
-  ✓ Stop-words STEM SONRASI da kontrol ediliyor (post-stem filtre)
-  ✓ full_text NULL → description_preview ile kurtarma (devam ediyor)
-  ✓ 776+ benzersiz stop-word + post-stem liste
+THESIS:
+Bankacılık Sektöründe Çevrimiçi Müşteri Şikayetlerinin Metin Madenciliği
+ve Makine Öğrenmesi Teknikleri ile İncelenmesi:
+Kuveyt Türk, VakıfBank ve İş Bankası Üzerine Karşılaştırmalı Bir Araştırma
 
-ÜRETİLEN ÇIKTILAR:
-  data/processed/veri_temiz.csv
-  data/processed/stop_word_etkinlik.csv
-  results/figures/10_onisleme_karsilastirma.png
-  results/figures/11_kelime_bulutu.png
-  results/figures/12_ngram_analizi.png
-  results/figures/13_kelime_uzunluk_dagilimi.png
-  results/figures/14_cozum_kelime_farki.png
-  results/figures/15_token_kalite_panel.png
-  results/figures/16_stop_word_etkinlik.png
+ANALYSIS PERIOD:
+01 January 2026 – 31 August 2026
 
-ÇALIŞTIRMA: python adim3_onisleme.py
-=============================================================
+===============================================================================
+1. PURPOSE OF STEP 3
+===============================================================================
+
+Step 3 does NOT fit the LDA model.
+
+Its purpose is to construct a cleaner, semantically meaningful document
+representation that will later be used by LDA in Step 4.
+
+The main methodological problem is that neither raw full_text nor raw keywords
+should be passed directly to LDA without careful preparation.
+
+For example, source keywords may contain:
+
+    talep
+    yapamıyorum
+    işlem
+    hesap
+    banka
+    çalışan
+    sonuç
+    kesinti
+    ödeme
+    faiz
+    ekstre
+    iptal edildi
+
+These expressions may be frequent, but frequency alone does not make them
+useful topic indicators.
+
+For this thesis, a useful topic concept should preferably describe a
+recognizable banking:
+
+    - product
+    - service
+    - transaction
+    - channel
+    - complaint/problem type
+
+Examples:
+
+    kredi_kartı
+    kart_aidatı
+    aidat_iadesi
+    kart_iptali
+    mobil_bankacılık
+    internet_bankacılığı
+    hesap_blokesi
+    atm_para_yatırma
+    atm_para_çekme
+    kredi_başvurusu
+    kredi_reddi
+    borç_yapılandırma
+    sigorta_iadesi
+    şüpheli_işlem
+
+===============================================================================
+2. DIFFERENCE BETWEEN full_text, keywords AND lda_concepts
+===============================================================================
+
+A) full_text
+-------------------------------------------------------------------------------
+
+full_text is the complete natural-language complaint written by the customer.
+
+Example:
+
+    "Kredi kartımdan 1000 TL yıllık üyelik ücreti kesildi.
+     Ücretin iadesini istiyorum."
+
+This contains valuable semantic information, but also contains many elements
+that should not independently define an LDA topic:
+
+    1000 TL
+    kesildi
+    istiyorum
+    ücret
+
+Therefore, full_text is treated as the PRIMARY TEXTUAL EVIDENCE, but the whole
+raw text is NOT directly passed to LDA in this methodology.
+
+
+B) keywords
+-------------------------------------------------------------------------------
+
+keywords are source/platform-provided descriptors associated with a complaint.
+
+Example:
+
+    kredi kartı
+    kesinti
+    talep
+    iade
+    ödeme
+
+These keywords are useful because they provide semantic hints.
+
+However, they are NOT automatically accepted as topic variables.
+
+For example:
+
+    talep
+    kesinti
+    ödeme
+
+are too broad when they appear alone.
+
+Therefore, keywords are used as a SECONDARY SEMANTIC GUIDE.
+
+
+C) lda_concepts
+-------------------------------------------------------------------------------
+
+lda_concepts is the final controlled semantic representation created in
+Step 3.
+
+For the example above:
+
+FULL TEXT:
+
+    "Kredi kartımdan 1000 TL yıllık üyelik ücreti kesildi.
+     Ücretin iadesini istiyorum."
+
+SOURCE KEYWORDS:
+
+    kredi kartı
+    kesinti
+    talep
+    iade
+
+FINAL LDA CONCEPTS:
+
+    kredi_kartı
+    kart_aidatı
+    aidat_iadesi
+
+Therefore:
+
+    full_text
+        = original textual evidence
+
+    keywords
+        = supporting source metadata
+
+    lda_concepts
+        = controlled topic-modeling representation
+
+Step 4 will use:
+
+    lda_concepts
+
+NOT:
+
+    raw full_text
+
+and NOT:
+
+    raw keywords
+
+===============================================================================
+3. WHY THIS APPROACH IS USED
+===============================================================================
+
+Turkish is morphologically rich.
+
+For example:
+
+    kart
+    kartı
+    kartım
+    kartımdan
+    kartıma
+
+and:
+
+    borç
+    borcu
+    borcum
+    borcumu
+    borcumun
+
+can represent the same underlying concept.
+
+Aggressive stemming can reduce this variation, but it can also damage
+interpretability.
+
+Because topic interpretation is especially important in this thesis,
+Step 3 uses CONTROLLED CONCEPT EXTRACTION rather than aggressive stemming.
+
+The goal is not merely to reduce words.
+
+The goal is to map linguistic expressions to interpretable banking concepts.
+
+===============================================================================
+4. GENERAL WORDS ARE NOT TOPICS
+===============================================================================
+
+The following types of expressions are NOT retained as standalone LDA
+concepts:
+
+    talep
+    yapamıyorum
+    işlem
+    hesap
+    banka
+    çalışan
+    sonuç
+    sorun
+
+and in this updated version:
+
+    kesinti
+    ödeme
+    faiz
+    ekstre
+    iptal edildi
+    iade
+
+These expressions may still contribute to the detection of a MORE SPECIFIC
+concept.
+
+For example:
+
+    "kart aidatı kesildi"
+        -> kart_aidatı
+
+    "aidat iadesi"
+        -> aidat_iadesi
+
+    "kart iptal edildi"
+        -> kart_iptali
+
+    "fatura ödeme"
+        -> fatura_ödemesi
+
+    "otomatik ödeme"
+        -> otomatik_ödeme
+
+    "kredi faiz oranı"
+        -> kredi_faizi
+
+Therefore:
+
+    "ödeme" alone      -> NOT retained
+    "otomatik ödeme"   -> retained
+
+    "faiz" alone       -> NOT retained
+    "kredi faizi"      -> retained
+
+    "iade" alone       -> NOT retained
+    "aidat iadesi"     -> retained
+
+===============================================================================
+5. MONEY AMOUNTS
+===============================================================================
+
+Specific monetary values do not define complaint topics.
+
+Examples:
+
+    1000 TL
+    250 TL
+    5.000 TL
+    1.500,50 TL
+
+are NOT retained as LDA concepts.
+
+The topic should describe what happened, not the exact amount.
+
+For example:
+
+    "Kredi kartımdan 1000 TL yıllık kart ücreti kesildi."
+
+should contribute:
+
+    kredi_kartı
+    kart_aidatı
+
+NOT:
+
+    1000_tl
+
+===============================================================================
+6. CONCEPT EXTRACTION PROCESS
+===============================================================================
+
+For every complaint:
+
+STEP A
+    Read original source keywords.
+
+STEP B
+    Remove generic / weak standalone source keywords.
+
+STEP C
+    Map meaningful keyword phrases to controlled banking concepts.
+
+STEP D
+    Search full_text for predefined meaningful banking expressions.
+
+STEP E
+    Convert different linguistic forms into one canonical concept.
+
+Example:
+
+    yıllık kart ücreti
+    yıllık üyelik ücreti
+    kredi kartı aidatı
+
+all become:
+
+    kart_aidatı
+
+STEP F
+    Combine concepts derived from keywords and full_text.
+
+STEP G
+    Remove duplicate concepts within the same complaint.
+
+STEP H
+    Require at least two meaningful concepts for the primary LDA dataset.
+
+===============================================================================
+7. IMPORTANT METHODOLOGICAL LIMITATION
+===============================================================================
+
+This is a controlled dictionary-based concept extraction method.
+
+Therefore, the researcher defines the semantic concept dictionary.
+
+This improves interpretability, but the dictionary must be:
+
+    - documented,
+    - consistently applied,
+    - audited,
+    - and not changed according to whether a complaint was resolved.
+
+Resolution status is NEVER used to determine which concepts are extracted.
+
+This prevents outcome-driven preprocessing.
+
+===============================================================================
+8. STEP 3 DOES NOT PERFORM
+===============================================================================
+
+Step 3 performs NO:
+
+    - LDA fitting
+    - topic-number selection
+    - coherence optimization
+    - hypothesis testing
+    - p-values
+    - TF-IDF fitting
+    - classification model fitting
+
+LDA belongs to Step 4.
+
+Machine learning belongs to Step 5.
+
+Inferential statistics belong to Step 6.
+
+===============================================================================
+INPUT
+===============================================================================
+
+results/step2/step2_analysis_dataset.csv
+
+===============================================================================
 """
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
-from matplotlib.patches import FancyBboxPatch, Patch
+
+# =============================================================================
+# 1. IMPORT LIBRARIES
+# =============================================================================
+
+from pathlib import Path
+from collections import Counter
+import json
+import re
+import unicodedata
+import warnings
+
 import numpy as np
 import pandas as pd
-import re, os, warnings, shutil
-from collections import Counter
+import matplotlib.pyplot as plt
 
 warnings.filterwarnings("ignore")
 
-plt.rcParams["font.family"]        = "DejaVu Sans"
-plt.rcParams["axes.unicode_minus"] = False
-plt.rcParams["figure.dpi"]         = 150
 
-try:
-    from snowballstemmer import TurkishStemmer
-    STEMMER_VAR = True
-except ImportError:
-    STEMMER_VAR = False
-    print("UYARI: pip install snowballstemmer")
+# =============================================================================
+# 2. CONFIGURATION
+# =============================================================================
 
-try:
-    from wordcloud import WordCloud
-    WORDCLOUD_VAR = True
-except ImportError:
-    WORDCLOUD_VAR = False
-    print("UYARI: pip install wordcloud")
-
-os.makedirs("data/processed",  exist_ok=True)
-os.makedirs("data/raw",        exist_ok=True)
-os.makedirs("results/figures", exist_ok=True)
-
-# ============================================================
-# SABITLER
-# ============================================================
-BANKA_SIRASI = ["VakifBank", "IsBank", "KuveytTurk"]
-BANKA_TR = {
-    "VakifBank":  "VakıfBank",
-    "IsBank":     "İşBankası",
-    "KuveytTurk": "Kuveyt Türk",
-}
-RENKLER = {
-    "VakifBank":  "#1565C0",
-    "IsBank":     "#C62828",
-    "KuveytTurk": "#2E7D32",
-}
-COZUM_RENK = {"Çözüldü": "#43A047", "Çözülmedi": "#E53935"}
-
-# ============================================================
-# 1. TÜRKÇE STOP WORDS (776+ kelime, 12 kategori)
-# ============================================================
-print("=" * 65)
-print("ADIM 3 (v2): TÜRKÇE METİN ÖN İŞLEME")
-print("=" * 65)
-print("\n[Stop words oluşturuluyor...]")
-
-ZAMIR = {
-    "ben","sen","o","biz","siz","onlar",
-    "benim","senin","onun","bizim","sizin","onların",
-    "bana","sana","ona","bize","size","onlara",
-    "beni","seni","onu","bizi","sizi","onları",
-    "bende","sende","onda","bizde","sizde","onlarda",
-    "benden","senden","ondan","bizden","sizden","onlardan",
-    "kendim","kendin","kendi","kendimiz","kendiniz","kendileri",
-    "bu","şu","bunlar","şunlar","bunun","şunun",
-    "burada","şurada","orada","buraya","şuraya","oraya",
-    "buradan","şuradan","oradan","burası","şurası","orası",
-    "hepsi","herkes","kimse","hiçkimse","bazıları",
-    "her","herhangi","hiçbir","tüm","bütün",
-    "kimi","kime","kimden","kimde",
-}
-
-BAGLAC = {
-    "ve","ile","ya","veya","yahut","ama","fakat","lakin",
-    "ancak","çünkü","zira","ki","da","de","dahi",
-    "hem","ne","bile","ise","mi","mı","mu","mü",
-    "oysa","oysaki","halbuki","üstelik","ayrıca",
-    "dolayısıyla","bu nedenle","bu yüzden",
-    "bununla birlikte","ne de","hem de","ya da",
-    "değil","değildir","yoktur",
-}
-
-EDAT = {
-    "için","gibi","kadar","göre","karşı","rağmen","üzere",
-    "doğru","dek","değin","başka","öte","öteki",
-    "içinde","dışında","üstünde","altında",
-    "önünde","arkasında","yanında","arasında","üzerinde",
-    "vasıtasıyla","aracılığıyla","sayesinde","nedeniyle",
-    "yüzünden","dolayı","itibaren","başlayarak",
-    "hakkında","konusunda","dair","tarafından","tarafınca",
-}
-
-ZARF = {
-    "çok","az","daha","en","hiç","bile","sadece","yalnız",
-    "yalnızca","nasıl","neden","niçin","nerede","nereye",
-    "nereden","ne","böyle","şöyle","öyle",
-    "artık","zaten","hep","her","hiçbir","bazı",
-    "birçok","birkaç","pek","oldukça","gayet","epey",
-    "hemen","şimdi","sonra","önce","henüz",
-    "maalesef","kesinlikle","tabii","elbette","mutlaka",
-    "gerçekten","hakikaten","aslında",
-    "bazen","nadiren","sürekli","devamlı",
-    "tam","tamamen","kısmen","tümüyle",
-    "yine","tekrar","yeniden",
-    "iyi","kötü","güzel","doğru","yanlış",
-    "büyük","küçük","uzun","kısa","fazla",
-    "hızlı","yavaş","kolay","zor",
-    # Bankacılık metninde anlamsız olan zarflar
-    "yaklaşık","aynı","son","fark","yer","kez",
-    "aynı","farklı","benzer","ilgili",
-}
-
-YARDIMCI_FIIL = {
-    "var","yok","olan","olarak","olduğu","olduğunu","olduğundan",
-    "olması","olmak","olmaktadır","olmuştur",
-    "olacak","olabilir","olsun","olmasına",
-    "oldu","olmuş","oluyor","olacağını","olma","olmadı",
-    "edilmiştir","edilmektedir","edilecek","edilmesi","edildi","edilme",
-    "yapılmıştır","yapılmaktadır","yapılacak","yapılması","yapıldı","yapılma",
-    "verilmiştir","verilmektedir","verilecek","verilmesi",
-    "alınmıştır","alınmaktadır","alınacak","alınması",
-    "söylenmektedir","belirtilmektedir","ifade edilmektedir",
-    "etmek","yapmak","vermek","almak","gelmek","gitmek",
-    "etmiş","yapmış","vermiş","almış","gelmiş","gitmiş",
-    "etti","yaptı","verdi","aldı","geldi","gitti",
-    "etmektedir","yapmaktadır","vermektedir","almaktadır",
-    "eder","yapar","verir","alır","gelir","gider",
-    "ediyor","istiyor","yapıyor","veriyor","alıyor","geliyor",
-    "ediyorum","istiyorum","yapıyorum","veriyorum",
-    "ettim","yaptım","verdim","aldım","geldim","gittim",
-    # Anlamsız stem sonuçları olan fiiller
-    "yap","sor","dur","kes","ver","gel","git","al","at","bul","kal",
-    "söyle","söyledi","söylüyor","istedi","istediğimde",
-    "ettik","istedik","gerektik","olduk","oldukça",
-}
-
-ZAMAN_SAYI = {
-    "gün","günü","günde","günden","günlük","günler","günlerce",
-    "bugün","dün","yarın",
-    "hafta","haftada","haftalar","haftadır",
-    "ay","ayda","aylık","aylar","aydır",
-    "yıl","yılda","yıllık","yıllar","yıldır",
-    "saat","saatte","saatler","saatlik",
-    "dakika","dakikada","dakikalar",
-    "tarih","tarihinde","tarihten","tarihli",
-    "ocak","şubat","mart","nisan","mayıs","haziran",
-    "temmuz","ağustos","eylül","ekim","kasım","aralık",
-    "pazartesi","salı","çarşamba","perşembe","cuma","cumartesi","pazar",
-    "sabah","öğlen","akşam","gece","gündüz",
-    "bir","iki","üç","dört","beş","altı","yedi",
-    "sekiz","dokuz","on","yirmi","otuz","kırk","elli",
-    "altmış","yetmiş","seksen","doksan","yüz","bin","milyon",
-    "kaç","kaçıncı","birinci","ikinci","üçüncü",
-}
-
-SIKAYET_PLATFORM = {
-    "sayın","merhaba","iyi günler","iyi akşamlar","iyi sabahlar",
-    "saygılarımla","saygılarımızla","saygılar","selamlar",
-    "teşekkürler","teşekkür","teşekkür ederim","teşekkür ederiz",
-    "iyi çalışmalar","kolay gelsin","başarılar",
-    "sevgiler","sevgi ve saygılarımla",
-    "devamını gör","devamını","şikayetvar","sikayetvar",
-    "devam","gör","görüntüle",
-    "şikayet","şikayetim","şikayetimiz","şikayetiniz",
-    "bilgilendirme","bildirim","görüş",
-    "talep","talebim","talebiniz","talebimiz",
-    "başvuru","başvurum","başvurunuz","başvuruda",
-    "inceleme","değerlendirme","değerlendirmeniz",
-    "geri bildirim","geri dönüş",
-    "bekliyorum","beklentim","beklentimiz","beklemekteyim",
-    "rica ederim","rica ediyorum","arz ederim",
-    "lütfen","acil","acilen","ivedilikle",
-    "sorunum","sorunumuz",
-    "mağduriyetim","mağduriyetimiz","mağduriyet",
-    "şikayet numarası","başvuru numarası",
-    "defalarca","birçok kez","tekrar tekrar",
-    "hâlâ","hala","henüz","bir türlü",
-    "rica","talep","ilgili",
-}
-
-BANKACILIK_GENEL = {
-    # Analitik değersiz müşteri/hizmet kavramları
-    "müşteri","müşterimiz","müşterilerimize","müşterisi","müşterinin",
-    "hizmet","hizmeti","hizmetlerimiz","hizmetlerimize","hizmetler",
-    "destek","yardım","yardımcı",
-    "iletişim","iletişim merkezi","çağrı merkezi",
-    "müşteri hizmetleri","müşteri temsilcisi","temsilci",
-    "telefon","hat","numara",
-    # Genel banka terimleri
-    "şube","şubesi","şubeye","şubede","şubeyi","şubesinden",
-    "genel müdürlük","genel müdürlüğü","genel müdür",
-    "açmak","kapatmak","iptal","iptal etmek","iptal edildi",
-    "güncelleme","güncellendi",
-    "süreç","süreçte","sürecinde","aşama",
-    # Analitik değeri düşük genel terimler
-    "bilgi","bilgi almak","bilgilendirme",
-    "işlem","işlemi","işlemim","işlemlerim","işlemler",
-    "bankacılık","banka","bankaları",
-    "finans","finansal",
-}
-
-BANKA_ISIMLERI = {
-    "vakıfbank","vakifbank","vakıf","vakif","vakıflar","tfkb",
-    "işbankası","isbank","isbankasi","iş bankası","is bankasi","işbank",
-    "kuveytturk","kuveyt türk","kuveyt turk","kuveyt","ktbank","kt",
-    "banka","bankası","bankamız","bankamızın","bankanın","bankanız",
-    "bankada","bankadan","bankaya","bankalar","babanın",
-    "türk","türkiye","türki",
-}
-
-WEB_DIJITAL = {
-    "tr","com","http","https","www","net","org",
-    "online","internet","dijital",
-    "app","web","site","portal","platform",
-    "mail","e-mail","email","eposta",
-    "sms","mesaj","bildirim","push",
-    "android","ios","iphone","samsung","huawei",
-    "şifre","parola","password","pin","kod",
-    "twitter","instagram","facebook","linkedin",
-}
-
-BANKACILIK_EK = {
-    # Çekimli formlar — stop edilmeden önceki halleri
-    "hesabım","hesabıma","hesabımdan","hesabımda",
-    "kartım","kartıma","kartımdan","kartımda","kartımı",
-    "param","paramı","paramdan","paramda",
-    "işlemim","işlemimi","işlemimde","işlemimden",
-    "başvurum","başvurumu","başvurumda","başvurumdan",
-    # Genel platform soru kalıpları
-    "neden","niçin","niye","nasıl","ne zaman","ne kadar",
-    "hangisi","hangi","kaçıncı",
-    # Analitik değersiz hitap
-    "efendim","beyefendi","hanımefendi","yetkili","yetkililer",
-    # Tekrar vurgu
-    "vs","vb","gibi","benzeri","türü",
-    "yani","demek","kısacası","özetle","sonuç olarak",
-    "evet","hayır","tamam","olur","tabi","tabii",
-    "peki","neyse","eh","hay hay",
-    # Fiil türevleri — stop edilmeli
-    "yapıyor","ediyor","istiyor","veriyor","alıyor","geliyor",
-    "bakıyor","söylüyor","arıyor","buluyor","getiriyor",
-    "kesiyor","geçiyor","giriyor","çıkıyor","dönüyor",
-    "yapıyorum","ediyorum","istiyorum","veriyorum",
-}
-
-SEKTOREL = {
-    "masraf","komisyon","vergi","kdv","bsmv",
-    "ekstre","dekont","makbuz","fiş","belge","evrak",
-    "sözleşme","anlaşma","protokol","şartname",
-    "bddk","tcmb","merkez bankası","hazine","spk",
-    "swift","iban","bic","vkn","tckn",
-    # Anlamsız bağlam kelimeleri
-    "hizmet","fark","son","aynı","yer","kez","kere",
-    "bazı","çeşitli","çeşit","tür","tip","türde",
-    "oluyor","olunuyor","yapılıyor","ediliyor","veriliyor",
-}
-
-TURKCE_STOP_WORDS = (
-    ZAMIR | BAGLAC | EDAT | ZARF | YARDIMCI_FIIL |
-    ZAMAN_SAYI | SIKAYET_PLATFORM | BANKACILIK_GENEL |
-    BANKA_ISIMLERI | WEB_DIJITAL | BANKACILIK_EK | SEKTOREL
+INPUT_FILE = Path(
+    "results/step2/step2_analysis_dataset.csv"
 )
-TURKCE_STOP_WORDS = {w.lower().strip() for w in TURKCE_STOP_WORDS if w.strip()}
 
-# Dosyadan ek stop words
-if os.path.exists("data/turkce_stop_words.txt"):
-    with open("data/turkce_stop_words.txt", encoding="utf-8") as f:
-        TURKCE_STOP_WORDS |= {line.strip().lower() for line in f if line.strip()}
+RESULTS_DIR = Path(
+    "results/step3"
+)
 
-os.makedirs("data", exist_ok=True)
-with open("data/turkce_stop_words_v3.txt", "w", encoding="utf-8") as f:
-    for w in sorted(TURKCE_STOP_WORDS):
-        f.write(w + "\n")
+CHARTS_DIR = RESULTS_DIR / "charts"
 
-# ============================================================
-# 2. POST-STEM STOP LIST (stem sonrası anlamsız formlar)
-# ============================================================
-# TurkishStemmer'ın ürettiği bozuk / anlamsız stem sonuçları.
-# Bunlar stop-words listesinde olmayabilir ama stem sonrası
-# gereksiz gürültü yaratır.
+RESULTS_DIR.mkdir(
+    parents=True,
+    exist_ok=True
+)
 
-POST_STEM_STOP = {
-    # Edat/bağlaç kaynaklı bozuk stemler
-    "taraf",    # tarafından → edat, anlamsız
-    "üzer",     # üzerinden → edat, anlamsız
-    "şekil",    # şekilde → bağlaç kalıbı, anlamsız
-    "dur",      # durumunda → anlamsız
-    "yor",      # fiil eki kalıntısı
-    "ndan",     # ek kalıntısı
-    "ait",      # aitlik → edat
-    "olduk",    # olduğunda → anlamsız
-    "olma",     # olmaktadır → anlamsız
-    "gerektik", # gerektiğinde → anlamsız
-    "yapılma",  # yapılmaktadır → anlamsız
-    "edilme",   # edilmektedir → anlamsız
-    "tan",      # ek kalıntısı
-    "ger",      # geriye → anlamsız
-    # Bankacılık ama analitik değersiz stem sonuçları
-    "türki",    # türkiye → coğrafi, anlamsız
-    "maxim",    # maximum kart → banka markası, analitik değersiz
-    "tüketiç",  # tüketici → genel, anlamsız burada
-    "hanes",    # hanesi → anlamsız
-    "kulla",    # kullanıyor → anlamsız eylem
-    "tarif",    # tarifesi → stop edilmeli
-    "kazandıra",# kazandıran tarife → marka/kampanya, analitik değersiz
-    "numaral",  # numaralı → sıfat, anlamsız
-    "topla",    # topladım → anlamsız eylem
-    "söyle",    # söylüyor → anlamsız eylem
-    "söyledi",  # anlamsız eylem
-    "istedi",   # anlamsız eylem
-    "ettik",    # anlamsız eylem
-    "istedik",  # anlamsız eylem
-    "katıl",    # katılıyor → bağlam bağımsız
-    "sağla",    # sağlıyor → bağlam bağımsız
-    "giderilme",# giderilmesi → anlamsız pasif
-    "iletiş",   # iletişim → stop edilmeli (genel terim)
-    "aradık",   # aradığımda → anlamsız
-    "aynı",     # sıfat — zaten stop
-    "gereks",   # gereksinim → anlamsız
-    "ricas",    # ricası → selamlama
-    "aida",     # aidata → stem bozukluğu
-    "sor",      # soruyor → anlamsız eylem
-    "kes",      # kesiyor → anlamsız eylem
-    "yap",      # yaptım → anlamsız eylem
-    "ver",      # verdi → anlamsız eylem
-    "gel",      # geldi → anlamsız eylem
-    "git",      # gitti → anlamsız eylem
-    "al",       # aldım → anlamsız eylem
-    "bul",      # buldum → anlamsız eylem
-    "kal",      # kaldı → anlamsız eylem
-    "gerek",    # gereksinim → anlamsız
-    "geç",      # geçiyor → anlamsız
-    "son",      # sonunda → zarf
-    "kez",      # kaç kez → sayı
-    "yer",      # yerinde → zarf
-    "fark",     # farklı → sıfat, anlamsız
-    "gor",      # görmek → anlamsız
-    "bil",      # bilmek → anlamsız
-    "gör",      # görmek → anlamsız
-    "bak",      # bakmak → anlamsız
-    "par",      # para → DÜZELTME aşağıda
-    "san",      # sanki → anlamsız
-    "uygulamas",# uygulaması → düzeltme aşağıda
-    "kredis",   # kredisi → düzeltme aşağıda
-    "sigortas", # sigortası → düzeltme aşağıda
-    "sigor",    # sigorta → düzeltme aşağıda
-    "bankacılık", # genel terim
-    "banka",    # genel terim
-    "hizmet",   # genel terim
-    "yaklaşık", # sayı zarfı
-    "ait",      # edat
-    "rica",     # selamlama
-    "topla",    # eylem
-    "türk",     # banka adı
-    "maxim",    # marka adı
-    "topladı",  # eylem
-}
-
-# ============================================================
-# 3. STEM DÜZELTME HARİTASI
-# ============================================================
-# Bozuk stem → anlamlı bankacılık terimi
-STEM_DUZELT = {
-    "par":        "para",       # para → par
-    "uygulamas":  "uygulama",   # uygulaması → uygulama
-    "kredis":     "kredi",      # kredisi → kredi
-    "sigortas":   "sigorta",    # sigortası → sigorta
-    "sigor":      "sigorta",    # sigorta → sigor
-    "ia":         "iade",       # iade → ia
-    "kar":        "kart",       # kart → kar  (dikkat: kredi kartı)
-    "öde":        "ödeme",      # ödeme → öde
-    "çöz":        "çözüm",      # çözüm → çöz
-    "blo":        "bloke",      # bloke → blo
-    "işle":       "işlem",      # işlem → işle
-    "hesab":      "hesap",      # hesap → hesab
-    "hav":        "havale",     # havale → hav
-    "tak":        "taksit",     # taksit → tak
-    "fat":        "fatura",     # fatura → fat
-    "lim":        "limit",      # limit → lim
-    "dov":        "döviz",      # döviz → dov
-    "prov":       "provizyon",  # provizyon → prov
-}
-
-# ============================================================
-# 4. TEMİZLEME FONKSİYONU
-# ============================================================
-if STEMMER_VAR:
-    stemmer = TurkishStemmer()
-
-stop_sayac = Counter()
+CHARTS_DIR.mkdir(
+    parents=True,
+    exist_ok=True
+)
 
 
-def turkce_temizle(metin: str, stem: bool = True,
-                   say_stop: bool = False) -> str:
-    """
-    Bankacılık şikayet metni için Türkçe NLP ön işleme.
-
-    SIRA (kritik):
-      1. None/NaN kontrolü
-      2. Küçük harfe çevir
-      3. URL / @mention / # prefix temizle
-      4. Bağımsız rakamları temizle
-      5. Noktalama temizle (Türkçe harflere dokunma)
-      6. Tokenize
-      7. PRE-STEM stop-word filtresi  ← STEM'DEN ÖNCE
-      8. Uzunluk filtresi > 2 karakter
-      9. TurkishStemmer
-     10. Stem düzeltme haritası (par→para, ia→iade vb.)
-     11. POST-STEM stop listesi  ← stem bozukluklarını temizler
-     12. Son uzunluk filtresi ≥ 3 karakter
-    """
-    global stop_sayac
-
-    if pd.isna(metin) or not isinstance(metin, str) or not metin.strip():
-        return ""
-
-    metin = metin.lower()
-    metin = re.sub(r"https?://\S+|www\.\S+", " ", metin)
-    metin = re.sub(r"@\w+", " ", metin)
-    metin = re.sub(r"#(?=\w)", " ", metin)
-    metin = re.sub(r"\b\d+\b", " ", metin)
-    metin = re.sub(r"[^\w\s]", " ", metin, flags=re.UNICODE)
-    metin = metin.replace("_", " ")
-    metin = re.sub(r"\s+", " ", metin).strip()
-
-    tokenlar = metin.split()
-
-    # Adım 7: PRE-STEM stop-word filtresi
-    temiz = []
-    for t in tokenlar:
-        if t in TURKCE_STOP_WORDS:
-            if say_stop:
-                stop_sayac[t] += 1
-        else:
-            temiz.append(t)
-    tokenlar = [t for t in temiz if len(t) > 2]
-
-    if not tokenlar:
-        return ""
-
-    if not stem or not STEMMER_VAR:
-        return " ".join(tokenlar)
-
-    # Adım 9-12: Stemming + düzeltme + post-stem filtre
-    sonuc = []
-    for t in tokenlar:
-        st = stemmer.stemWord(t)
-
-        # Adım 10: Stem düzeltme haritası
-        if st in STEM_DUZELT:
-            st = STEM_DUZELT[st]
-
-        # Adım 11: POST-STEM stop listesi
-        if st in POST_STEM_STOP:
-            if say_stop:
-                stop_sayac[st] += 1
-            continue
-
-        # Adım 12: Son uzunluk filtresi
-        if len(st) >= 3:
-            sonuc.append(st)
-
-    return " ".join(sonuc)
+ANALYSIS_START = pd.Timestamp("2026-01-01")
+ANALYSIS_END = pd.Timestamp("2026-08-31")
 
 
-# ============================================================
-# 5. TEST
-# ============================================================
-print("\n[Fonksiyon testi — anlamsız kelimeler artık çıkmalı...]")
-
-testler = [
-    ("VakıfBank hesabımdan kartımı bloke etti, iade talep ediyorum! "
-     "Sayın yetkililer lütfen acilen çözün. Tarafından bildirim beklerim.",
-     True, "Edat/selamlama temizleme"),
-    ("Kredi kartı aidatı üzerinden para çekildi. "
-     "3 haftadır müşteri hizmetleri cevap vermiyor. Mağdur durumdayım.",
-     True, "Bankacılık terminolojisi korunmalı"),
-    ("Kuveyt Türk altın hesabına para yatırmak istedim sistem hata verdi. "
-     "EFT havale işlemi yapılamıyor. ATM'den para çekemiyorum.",
-     True, "Çoklu bankacılık terimi"),
-    ("Maximum Kart şekilde tarafından üzerinden edilme yapılma "
-     "ediyor istiyor dur yor ndan",
-     True, "Bozuk stem testi — hepsi silinmeli"),
+BANK_ORDER = [
+    "VakıfBank",
+    "İş Bankası",
+    "Kuveyt Türk",
 ]
 
-print(f"\n  {'Test':<40} {'Çıktı'}")
-print(f"  {'-'*40} {'-'*35}")
-for metin, stem, aciklama in testler:
-    sonuc = turkce_temizle(metin, stem=stem)
-    durum = "✓" if len(sonuc) > 3 else "✗"
-    print(f"  [{durum}] {aciklama}")
-    print(f"      Temiz: {sonuc[:100]}")
 
-print()
+RESOLUTION_ORDER = [
+    "Çözülmedi",
+    "Çözüldü",
+]
 
-# ============================================================
-# 6. VERİ YÜKLEME
-# ============================================================
-print("[Veriler yükleniyor...]")
 
-DOSYALAR = {
-    "VakifBank":  "data/raw/vakifbank_2026.csv",
-    "IsBank":     "data/raw/is-bankasi_2026.csv",
-    "KuveytTurk": "data/raw/kuveyt-turk_2026.csv",
+MIN_LDA_CONCEPTS = 2
+
+
+# =============================================================================
+# 3. TURKISH TEXT FUNCTIONS
+# =============================================================================
+
+def turkish_lower(text):
+
+    if pd.isna(text):
+        return ""
+
+    text = str(text)
+
+    return (
+        text
+        .replace("İ", "i")
+        .replace("I", "ı")
+        .lower()
+    )
+
+
+def matching_form(text):
+    """
+    Creates an ASCII-like matching representation.
+
+    IMPORTANT:
+    This is used ONLY for phrase matching.
+    Final Turkish concept labels are preserved.
+    """
+
+    text = turkish_lower(text)
+
+    replacements = {
+        "ç": "c",
+        "ğ": "g",
+        "ı": "i",
+        "ö": "o",
+        "ş": "s",
+        "ü": "u",
+    }
+
+    for old, new in replacements.items():
+        text = text.replace(old, new)
+
+    text = unicodedata.normalize(
+        "NFKC",
+        text
+    )
+
+    text = re.sub(
+        r"[^a-z0-9\s]",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"\s+",
+        " ",
+        text
+    ).strip()
+
+    return text
+
+
+def normalize_phrase(text):
+
+    if text is None:
+        return ""
+
+    text = turkish_lower(text)
+
+    text = unicodedata.normalize(
+        "NFKC",
+        text
+    )
+
+    text = re.sub(
+        r"https?://\S+|www\.\S+",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"<[^>]+>",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"[^a-zA-ZçğıöşüÇĞİÖŞÜ0-9\s\-]",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"\s+",
+        " ",
+        text
+    ).strip()
+
+    return text
+
+
+def is_missing_value(value):
+
+    if pd.isna(value):
+        return True
+
+    value = str(value).strip().lower()
+
+    return value in {
+        "",
+        "nan",
+        "none",
+        "null",
+        "nat",
+        "[]",
+        "{}",
+    }
+
+
+# =============================================================================
+# 4. GENERIC / WEAK SOURCE KEYWORDS
+# =============================================================================
+#
+# These expressions are NOT accepted as standalone topic concepts.
+#
+# This includes the additional weak concepts identified during manual review:
+#
+# kesinti
+# ödeme
+# faiz
+# ekstre
+# iptal edildi
+# iade
+#
+# They can still participate in MORE SPECIFIC concept patterns.
+# =============================================================================
+
+GENERIC_SOURCE_KEYWORDS = {
+
+    # Generic complaint language
+    "talep",
+    "talebi",
+    "talebim",
+    "talebimi",
+
+    "yapamıyorum",
+    "yapılamıyor",
+    "yapamadım",
+
+    "sorun",
+    "sorunu",
+    "sorunum",
+
+    "sonuç",
+    "sonucu",
+
+    "çözüm",
+
+    "şikayet",
+    "şikayetim",
+
+    "mağdur",
+    "mağduriyet",
+
+    "bilgi",
+    "bilgilendirme",
+
+    "beklemede",
+    "bekliyorum",
+
+    "uygulaması",
+
+    # Broad banking nouns
+    "işlem",
+    "işlemi",
+
+    "hesap",
+    "hesabı",
+    "hesabım",
+
+    "banka",
+    "bankadan",
+    "bankaya",
+    "bankanın",
+
+    "çalışan",
+    "personel",
+
+    "müşteri",
+
+    # Newly excluded broad concepts
+    "kesinti",
+    "kesildi",
+    "kesintisi",
+
+    "ödeme",
+    "ödemesi",
+    "ödemeyi",
+
+    "faiz",
+    "faizi",
+    "faiz oranı",
+
+    "ekstre",
+
+    "iade",
+    "iadesi",
+    "iade talebi",
+
+    "iptal",
+    "iptal edildi",
+
+    # Generic verbs
+    "alamıyorum",
+    "olamıyorum",
+    "edemiyorum",
+    "istiyorum",
+    "verilmiyor",
+    "gelmedi",
+    "olmadı",
+    "bulunmuyor",
+    "görünmüyor",
+
+    # Generic context
+    "konu",
+    "konuda",
+    "durum",
+    "durumu",
+    "şekilde",
+    "hakkında",
+    "ilgili",
+    "nedeniyle",
+    "sonrasında",
+    "öncesinde",
+    "tekrar",
+    "aynı",
+    "herhangi",
+    "hiçbir",
+    "numarası",
+    "adına",
+
+    # Generic source expressions
+    "tarafından",
+    "tarafıma",
+
+    # Common vague platform expressions
+    "işleminizi gerçekleştiremiyoruz",
+    "işleminiz gerçekleştirilemiyor",
+    "işlemi gerçekleştiremiyorum",
+    "işlem gerçekleştirilemiyor",
+
+    "kredi kullanamıyorum",
+    "kredi kullanilmiyor",
 }
-YEDEK = {
-    "VakifBank":  "sikayetvar_vakifbank.csv",
-    "IsBank":     "sikayetvar_isbank.csv",
-    "KuveytTurk": "sikayetvar_kuveyt_turk.csv",
+
+
+GENERIC_MATCH_SET = {
+    matching_form(x)
+    for x in GENERIC_SOURCE_KEYWORDS
 }
 
-dfler = []
-for key, dosya in DOSYALAR.items():
-    if not os.path.exists(dosya):
-        yedek = YEDEK[key]
-        if os.path.exists(yedek):
-            shutil.copy2(yedek, dosya)
-        else:
-            print(f"  ✗ {BANKA_TR[key]}: Dosya bulunamadı!")
-            continue
 
-    df = pd.read_csv(dosya, encoding="utf-8-sig")
-    df["banka_key"]   = key
-    df["banka_label"] = BANKA_TR[key]
+# =============================================================================
+# 5. CONTROLLED BANKING CONCEPT DICTIONARY
+# =============================================================================
+#
+# IMPORTANT:
+#
+# We now favor SPECIFIC concepts.
+#
+# Generic standalone concepts such as:
+#
+#     ödeme
+#     kesinti
+#     faiz
+#     ekstre
+#     iade
+#
+# have deliberately been removed.
+#
+# =============================================================================
 
-    # full_text NULL → description_preview ile kurtarma
-    mask_null = df["full_text"].isna() | (df["full_text"].str.strip() == "")
-    mask_prev = df["description_preview"].notna() & \
-                (df["description_preview"].str.strip() != "")
-    kurtarilan = (mask_null & mask_prev).sum()
-    df.loc[mask_null & mask_prev, "full_text"] = \
-        df.loc[mask_null & mask_prev, "description_preview"]
+CONCEPT_PATTERNS = {
 
-    for sutun in ["view_count", "satisfaction", "upvote_count"]:
-        if sutun in df.columns:
-            df[sutun] = pd.to_numeric(
-                df[sutun].astype(str).str.strip()
-                .str.replace(",", ".", regex=False)
-                .replace({"nan": np.nan, "": np.nan, "None": np.nan}),
-                errors="coerce"
+    # =========================================================================
+    # CARDS
+    # =========================================================================
+
+    "kredi_kartı": [
+        "kredi kartı",
+        "kredi kartim",
+        "kredi kartım",
+        "kredi karti",
+        "kredi kartımdan",
+        "kredi kartimdan",
+    ],
+
+    "banka_kartı": [
+        "banka kartı",
+        "banka kartım",
+        "banka karti",
+        "debit kart",
+    ],
+
+    "kart_aidatı": [
+        "kart aidatı",
+        "kart aidati",
+        "kredi kartı aidatı",
+        "kredi karti aidati",
+        "yıllık kart ücreti",
+        "yillik kart ucreti",
+        "yıllık üyelik ücreti",
+        "yillik uyelik ucreti",
+        "kart üyelik ücreti",
+        "kart uyelik ucreti",
+        "yıllık aidat",
+        "yillik aidat",
+    ],
+
+    "aidat_iadesi": [
+        "aidat iadesi",
+        "aidatın iadesi",
+        "aidatin iadesi",
+        "kart aidatı iade",
+        "kart aidati iade",
+        "üyelik ücreti iade",
+        "uyelik ucreti iade",
+    ],
+
+    "kart_iptali": [
+        "kart iptali",
+        "kartımı iptal",
+        "kartimi iptal",
+        "kart iptal edildi",
+        "kart kapatma",
+        "kartımı kapat",
+        "kartimi kapat",
+    ],
+
+    "kart_teslimatı": [
+        "kart teslim",
+        "kart teslimatı",
+        "kart teslimati",
+        "kartım gelmedi",
+        "kartim gelmedi",
+        "kart ulaşmadı",
+        "kart ulasmadi",
+        "kart gönderilmedi",
+        "kart gonderilmedi",
+        "kurye teslim",
+    ],
+
+    "kart_limiti": [
+        "kart limiti",
+        "kredi kartı limiti",
+        "kredi karti limiti",
+        "limit artır",
+        "limit arttır",
+        "limit artir",
+        "limit düşür",
+        "limit dusur",
+    ],
+
+    "kart_blokesi": [
+        "kart bloke",
+        "kartım bloke",
+        "kartim bloke",
+        "kart blokesi",
+        "kart bloke edildi",
+    ],
+
+    "kart_şifresi": [
+        "kart şifresi",
+        "kart sifresi",
+        "kart şifrem",
+        "kart sifrem",
+        "pin kodu",
+    ],
+
+    "sanal_kart": [
+        "sanal kart",
+    ],
+
+    "temassız_ödeme": [
+        "temassız ödeme",
+        "temassiz odeme",
+        "temassız işlem",
+        "temassiz islem",
+    ],
+
+
+    # =========================================================================
+    # REFUND / FEE TYPES
+    # =========================================================================
+
+    "ücret_iadesi": [
+        "ücret iadesi",
+        "ucret iadesi",
+        "ücretin iadesi",
+        "ucretin iadesi",
+        "ücretimi iade",
+        "ucretimi iade",
+    ],
+
+    "para_iadesi": [
+        "para iadesi",
+        "paramı iade",
+        "parami iade",
+        "para geri ödeme",
+        "para geri odeme",
+    ],
+
+    "komisyon_ücreti": [
+        "komisyon ücreti",
+        "komisyon ucreti",
+        "işlem komisyonu",
+        "islem komisyonu",
+    ],
+
+    "haksız_kesinti": [
+        "haksız kesinti",
+        "haksiz kesinti",
+        "izinsiz kesinti",
+        "habersiz kesinti",
+    ],
+
+
+    # =========================================================================
+    # PAYMENT TYPES
+    # =========================================================================
+
+    "fatura_ödemesi": [
+        "fatura ödeme",
+        "fatura odeme",
+        "fatura ödemesi",
+        "fatura odemesi",
+    ],
+
+    "otomatik_ödeme": [
+        "otomatik ödeme",
+        "otomatik odeme",
+        "otomatik ödeme talimatı",
+        "otomatik odeme talimati",
+    ],
+
+    "kredi_kartı_ödemesi": [
+        "kredi kartı ödemesi",
+        "kredi karti odemesi",
+        "kart borcu ödeme",
+        "kart borcu odeme",
+    ],
+
+    "taksitlendirme": [
+        "taksitlendirme",
+        "borç taksitlendirme",
+        "borc taksitlendirme",
+        "harcama taksitlendirme",
+    ],
+
+
+    # =========================================================================
+    # ATM
+    # =========================================================================
+
+    "atm_para_yatırma": [
+        "atm para yatır",
+        "atm para yatir",
+        "atm ye para yatır",
+        "atm ye para yatir",
+        "atm den para yatır",
+        "atm den para yatir",
+        "para yatırma işlemi",
+        "para yatirma islemi",
+    ],
+
+    "atm_para_çekme": [
+        "atm para çek",
+        "atm para cek",
+        "atm den para çek",
+        "atm den para cek",
+        "para çekme işlemi",
+        "para cekme islemi",
+        "nakit çekme",
+        "nakit cekme",
+    ],
+
+    "atm_para_sıkışması": [
+        "atm para sıkış",
+        "atm para sikis",
+        "para sıkıştı",
+        "para sikisti",
+        "atm paramı yuttu",
+        "atm parami yuttu",
+        "atm para yuttu",
+    ],
+
+    "atm_kart_yutma": [
+        "atm kartımı yuttu",
+        "atm kartimi yuttu",
+        "kartı yuttu",
+        "karti yuttu",
+        "atm kart yuttu",
+    ],
+
+
+    # =========================================================================
+    # TRANSFERS
+    # =========================================================================
+
+    "eft_transferi": [
+        "eft işlemi",
+        "eft islemi",
+        "eft transfer",
+        "eft gönder",
+        "eft gonder",
+    ],
+
+    "havale_transferi": [
+        "havale işlemi",
+        "havale islemi",
+        "havale gönder",
+        "havale gonder",
+    ],
+
+    "fast_transferi": [
+        "fast işlemi",
+        "fast islemi",
+        "fast transfer",
+        "fast gönder",
+        "fast gonder",
+    ],
+
+    "uluslararası_transfer": [
+        "swift işlemi",
+        "swift islemi",
+        "swift transfer",
+        "uluslararası transfer",
+        "uluslararasi transfer",
+        "yurt dışı transfer",
+        "yurt disi transfer",
+    ],
+
+    "para_transferi": [
+        "para transferi",
+        "para gönderme",
+        "para gonderme",
+    ],
+
+
+    # =========================================================================
+    # ACCOUNT
+    # =========================================================================
+
+    "hesap_blokesi": [
+        "hesap bloke",
+        "hesabım bloke",
+        "hesabim bloke",
+        "hesap blokesi",
+        "hesaba bloke",
+        "hesabıma bloke",
+        "hesabima bloke",
+    ],
+
+    "hesap_kapatma": [
+        "hesap kapatma",
+        "hesabımı kapat",
+        "hesabimi kapat",
+        "hesap kapat",
+    ],
+
+    "vadeli_hesap": [
+        "vadeli hesap",
+        "vadeli mevduat",
+    ],
+
+    "vadesiz_hesap": [
+        "vadesiz hesap",
+    ],
+
+    "maaş_hesabı": [
+        "maaş hesabı",
+        "maas hesabi",
+        "maaş müşterisi",
+        "maas musterisi",
+    ],
+
+
+    # =========================================================================
+    # CREDIT / LOAN
+    # =========================================================================
+
+    "ihtiyaç_kredisi": [
+        "ihtiyaç kredisi",
+        "ihtiyac kredisi",
+        "tüketici kredisi",
+        "tuketici kredisi",
+    ],
+
+    "konut_kredisi": [
+        "konut kredisi",
+        "mortgage kredisi",
+    ],
+
+    "taşıt_kredisi": [
+        "taşıt kredisi",
+        "tasit kredisi",
+        "araç kredisi",
+        "arac kredisi",
+    ],
+
+    "kredi_başvurusu": [
+        "kredi başvurusu",
+        "kredi basvurusu",
+        "kredi başvurum",
+        "kredi basvurum",
+        "krediye başvur",
+        "krediye basvur",
+    ],
+
+    "kredi_reddi": [
+        "kredi redd",
+        "kredi red",
+        "kredim reddedildi",
+        "kredi başvurusu redd",
+        "kredi basvurusu redd",
+        "kredi kullanamıyorum",
+        "kredi kullanamiyorum",
+    ],
+
+    "kredi_borcu": [
+        "kredi borcu",
+        "kredi borcum",
+    ],
+
+    "borç_yapılandırma": [
+        "borç yapılandır",
+        "borc yapilandir",
+        "borç yapılandırma",
+        "borc yapilandirma",
+        "kredi yapılandırma",
+        "kredi yapilandirma",
+    ],
+
+    "kredi_faizi": [
+        "kredi faizi",
+        "kredi faiz oranı",
+        "kredi faiz orani",
+    ],
+
+    "mevduat_faizi": [
+        "mevduat faizi",
+        "mevduat faiz oranı",
+        "mevduat faiz orani",
+        "vadeli hesap faizi",
+    ],
+
+
+    # =========================================================================
+    # DIGITAL BANKING
+    # =========================================================================
+
+    "mobil_bankacılık": [
+        "mobil bankacılık",
+        "mobil bankacilik",
+        "mobil uygulama",
+        "mobil şube",
+        "mobil sube",
+    ],
+
+    "internet_bankacılığı": [
+        "internet bankacılığı",
+        "internet bankaciligi",
+        "internet şubesi",
+        "internet subesi",
+    ],
+
+    "mobil_giriş_sorunu": [
+        "mobil giriş yapamıyorum",
+        "mobil giris yapamiyorum",
+        "mobil uygulamaya giremiyorum",
+        "mobil bankacılığa giremiyorum",
+        "mobil bankaciliga giremiyorum",
+    ],
+
+    "internet_giriş_sorunu": [
+        "internet bankacılığına giremiyorum",
+        "internet bankaciligina giremiyorum",
+        "internet şubesine giremiyorum",
+        "internet subesine giremiyorum",
+    ],
+
+    "şifre_sorunu": [
+        "şifre alamıyorum",
+        "sifre alamiyorum",
+        "şifre yenile",
+        "sifre yenile",
+        "şifrem bloke",
+        "sifrem bloke",
+        "şifremi unuttum",
+        "sifremi unuttum",
+    ],
+
+    "sms_doğrulama": [
+        "sms doğrulama",
+        "sms dogrulama",
+        "doğrulama kodu",
+        "dogrulama kodu",
+        "sms kodu",
+        "tek kullanımlık şifre",
+        "tek kullanimlik sifre",
+    ],
+
+
+    # =========================================================================
+    # CUSTOMER SERVICE / BRANCH
+    # =========================================================================
+
+    "müşteri_hizmetleri": [
+        "müşteri hizmetleri",
+        "musteri hizmetleri",
+        "çağrı merkezi",
+        "cagri merkezi",
+    ],
+
+    "müşteri_temsilcisi": [
+        "müşteri temsilcisi",
+        "musteri temsilcisi",
+    ],
+
+    "şube_hizmeti": [
+        "şube hizmet",
+        "sube hizmet",
+        "şube çalışan",
+        "sube calisan",
+        "şube personel",
+        "sube personel",
+    ],
+
+
+    # =========================================================================
+    # INSURANCE
+    # =========================================================================
+
+    "hayat_sigortası": [
+        "hayat sigortası",
+        "hayat sigortasi",
+    ],
+
+    "kredi_sigortası": [
+        "kredi sigortası",
+        "kredi sigortasi",
+    ],
+
+    "sigorta_iadesi": [
+        "sigorta iadesi",
+        "sigorta ücret iadesi",
+        "sigorta ucret iadesi",
+        "sigorta primi iade",
+    ],
+
+    "izinsiz_sigorta": [
+        "izinsiz sigorta",
+        "onaysız sigorta",
+        "onaysiz sigorta",
+        "habersiz sigorta",
+    ],
+
+
+    # =========================================================================
+    # CAMPAIGN / REWARD
+    # =========================================================================
+
+    "kampanya_puanı": [
+        "kampanya puanı",
+        "kampanya puani",
+        "kampanya kapsamında puan",
+        "kampanya kapsaminda puan",
+        "kampanya ödülü",
+        "kampanya odulu",
+    ],
+
+    "worldpuan": [
+        "worldpuan",
+        "world puan",
+    ],
+
+    "kart_puanı": [
+        "kart puanı",
+        "kart puani",
+        "bonus puan",
+    ],
+
+
+    # =========================================================================
+    # SECURITY / UNAUTHORIZED TRANSACTIONS
+    # =========================================================================
+
+    "şüpheli_işlem": [
+        "şüpheli işlem",
+        "supheli islem",
+        "şüpheli harcama",
+        "supheli harcama",
+    ],
+
+    "izinsiz_işlem": [
+        "izinsiz işlem",
+        "izinsiz islem",
+        "onaysız işlem",
+        "onaysiz islem",
+        "bilgim dışında işlem",
+        "bilgim disinda islem",
+    ],
+
+    "izinsiz_kart_harcaması": [
+        "bilgim dışında kart",
+        "bilgim disinda kart",
+        "kartımdan bilgim dışında",
+        "kartimdan bilgim disinda",
+        "onaysız kart harcaması",
+        "onaysiz kart harcamasi",
+    ],
+
+    "dolandırıcılık": [
+        "dolandırıcılık",
+        "dolandiricilik",
+        "dolandırıldım",
+        "dolandirildim",
+    ],
+
+
+    # =========================================================================
+    # LEGAL / COLLECTION
+    # =========================================================================
+
+    "icra_takibi": [
+        "icra takibi",
+        "icra dosyası",
+        "icra dosyasi",
+        "icraya verildi",
+    ],
+
+    "haciz": [
+        "hesap haczi",
+        "maaş haczi",
+        "maas haczi",
+        "haciz işlemi",
+        "haciz islemi",
+    ],
+
+    "yasal_takip": [
+        "yasal takip",
+        "borç takibi",
+        "borc takibi",
+    ],
+
+
+    # =========================================================================
+    # INVESTMENT / FX
+    # =========================================================================
+
+    "döviz_kuru": [
+        "döviz kuru",
+        "doviz kuru",
+        "kur farkı",
+        "kur farki",
+    ],
+
+    "yatırım_hesabı": [
+        "yatırım hesabı",
+        "yatirim hesabi",
+    ],
+
+    "yatırım_fonu": [
+        "yatırım fonu",
+        "yatirim fonu",
+        "fon alımı",
+        "fon alimi",
+        "fon satımı",
+        "fon satimi",
+    ],
+
+    "altın_hesabı": [
+        "altın hesabı",
+        "altin hesabi",
+        "altın alımı",
+        "altin alimi",
+    ],
+
+
+    # =========================================================================
+    # POS / PROVISION
+    # =========================================================================
+
+    "pos_işlemi": [
+        "pos işlemi",
+        "pos islemi",
+        "pos cihazı",
+        "pos cihazi",
+    ],
+
+    "bekleyen_provizyon": [
+        "bekleyen provizyon",
+        "provizyonda bekliyor",
+        "provizyon bekliyor",
+    ],
+}
+
+
+# =============================================================================
+# 6. NORMALIZE CONCEPT PATTERNS ONCE
+# =============================================================================
+
+NORMALIZED_CONCEPT_PATTERNS = {
+
+    concept: list(
+        dict.fromkeys(
+            matching_form(pattern)
+            for pattern in patterns
+        )
+    )
+
+    for concept, patterns
+    in CONCEPT_PATTERNS.items()
+}
+
+
+# =============================================================================
+# 7. PARSE SOURCE KEYWORDS
+# =============================================================================
+
+def parse_raw_keywords(value):
+
+    if is_missing_value(value):
+        return []
+
+    raw = str(value).strip()
+
+    raw = raw.strip(
+        "[]{}"
+    )
+
+    raw = (
+        raw
+        .replace('"', "")
+        .replace("'", "")
+    )
+
+    parts = re.split(
+        r"[;,|]+",
+        raw
+    )
+
+    output = []
+
+    for part in parts:
+
+        part = normalize_phrase(
+            part
+        )
+
+        if part:
+            output.append(
+                part
             )
 
-    dfler.append(df)
-    print(f"  ✓ {BANKA_TR[key]:12s} → {len(df):5,d} şikayet  "
-          f"(kurtarılan: {kurtarilan:4,d})")
-
-veri = pd.concat(dfler, ignore_index=True)
-onceki = len(veri)
-veri = veri[
-    veri["full_text"].notna() &
-    (veri["full_text"].str.strip() != "")
-].copy()
-print(f"\n  Toplam: {len(veri):,} geçerli satır ({onceki - len(veri):,} boş atıldı)")
-
-# ============================================================
-# 7. ÖN İŞLEME UYGULA
-# ============================================================
-print("\n[Ön işleme uygulanıyor... (~2-4 dakika)]")
-
-veri["ham_kelime_sayisi"] = veri["full_text"].fillna("").apply(
-    lambda x: len(x.split()))
-
-# Stem UYGULANMIŞ → TF-IDF / ML
-print("  Stem uygulamalı (TF-IDF)...")
-veri["temiz_metin"] = veri["full_text"].apply(
-    lambda x: turkce_temizle(x, stem=True, say_stop=True))
-
-# Stem UYGULANMAMIŞ → LDA
-print("  Stem uygulanmamış (LDA)...")
-veri["token_listesi"] = veri["full_text"].apply(
-    lambda x: turkce_temizle(x, stem=False, say_stop=False))
-
-veri["temiz_kelime_sayisi"] = veri["temiz_metin"].apply(
-    lambda x: len(x.split()) if isinstance(x, str) else 0)
-
-stop_etk = pd.DataFrame(
-    stop_sayac.most_common(100), columns=["Stop_Word", "Engellenen_Sayı"])
-
-onceki = len(veri)
-veri = veri[veri["temiz_metin"].str.strip().str.len() >= 3].copy()
-print(f"  ✓ Tamamlandı! {onceki:,} → {len(veri):,} satır")
-
-# Kaydet
-veri.to_csv("data/processed/veri_temiz.csv", index=False, encoding="utf-8-sig")
-stop_etk.to_csv("data/processed/stop_word_etkinlik.csv",
-                index=False, encoding="utf-8-sig")
-
-# ============================================================
-# 8. KALİTE KONTROL — En sık kelimeleri göster
-# ============================================================
-print("\n" + "=" * 65)
-print("KALİTE KONTROLÜ — TEMİZLENMİŞ METİN TOP-20 KELİMELER")
-print("=" * 65)
-for key in BANKA_SIRASI:
-    bl  = BANKA_TR[key]
-    alt = veri[veri["banka_label"] == bl]["temiz_metin"]
-    sayac = Counter()
-    for m in alt.dropna():
-        sayac.update(str(m).split())
-    top20 = [f"{k}({v})" for k, v in sayac.most_common(20)]
-    ham   = veri[veri["banka_label"] == bl]["ham_kelime_sayisi"].mean()
-    temiz = veri[veri["banka_label"] == bl]["temiz_kelime_sayisi"].mean()
-    print(f"\n  {bl} (ham:{ham:.0f}→temiz:{temiz:.0f}, "
-          f"%{(1-temiz/ham)*100:.0f} azalma):")
-    print(f"  {', '.join(top20)}")
-
-# ============================================================
-# 9. FİGÜRLER
-# ============================================================
-print("\n[Figürler oluşturuluyor...]")
-
-# ─── YARDIMCI: ngram sayma ────────────────────────────────
-def ngram_say(metinler, n=1, topk=15, min_freq=10):
-    sayac = Counter()
-    for m in metinler.dropna():
-        tkns = str(m).split()
-        if n == 1:
-            sayac.update(tkns)
-        else:
-            for i in range(len(tkns) - n + 1):
-                sayac[" ".join(tkns[i:i+n])] += 1
-    return [(k, v) for k, v in sayac.most_common(topk) if v >= min_freq]
-
-
-# ─── FİGÜR 10: Ham vs Temiz Kelime Dağılımı ──────────────
-fig, axes = plt.subplots(2, 3, figsize=(17, 10))
-fig.patch.set_facecolor("#F8F9FA")
-fig.suptitle(
-    "Metin Ön İşleme Öncesi ve Sonrası Kelime Sayısı Dağılımı\n"
-    "Üst Satır: Ham Metin  |  Alt Satır: Temizlenmiş Metin (stop-word + kök bulma)",
-    fontsize=13, fontweight="bold", y=1.01
-)
-
-for ci, key in enumerate(BANKA_SIRASI):
-    bl   = BANKA_TR[key]
-    alt  = veri[veri["banka_label"] == bl]
-    renk = RENKLER[key]
-
-    for ri, (sutun, alfa, etiket) in enumerate([
-        ("ham_kelime_sayisi",   1.0, "Ham Metin"),
-        ("temiz_kelime_sayisi", 0.80, "Temizlenmiş Metin"),
-    ]):
-        ax = axes[ri, ci]
-        ax.set_facecolor("white")
-
-        clip = int(alt[sutun].quantile(0.97))
-        data = alt[sutun].clip(upper=clip)
-        med  = alt[sutun].median()
-        ort  = alt[sutun].mean()
-
-        ax.hist(data, bins=45, color=renk, alpha=alfa, edgecolor="none")
-        ax.axvline(med, color="#1A1A2E", lw=2.0, ls="--",
-                   label=f"Medyan: {med:.0f}")
-        ax.axvline(ort, color="#FF6B35", lw=1.8, ls=":",
-                   label=f"Ortalama: {ort:.0f}")
-
-        ax.set_title(f"{bl}  —  {etiket}",
-                     fontsize=10, fontweight="bold",
-                     color=renk if ri == 0 else "#444")
-        ax.set_xlabel("Kelime Sayısı", fontsize=9)
-        ax.set_ylabel("Şikayet Sayısı" if ci == 0 else "", fontsize=9)
-        ax.legend(fontsize=8, loc="upper right")
-        ax.spines[["top","right"]].set_visible(False)
-        ax.tick_params(labelsize=8)
-
-        if ri == 1:
-            ham_m  = alt["ham_kelime_sayisi"].median()
-            azalma = (1 - med / ham_m) * 100 if ham_m > 0 else 0
-            ax.text(0.97, 0.80,
-                    f"↓ %{azalma:.0f} kelime azaldı",
-                    transform=ax.transAxes, ha="right", va="top",
-                    fontsize=8.5, fontweight="bold", color="#C62828",
-                    bbox=dict(boxstyle="round,pad=0.35",
-                              facecolor="#FFF3E0", alpha=0.95,
-                              edgecolor="#FF8F00", lw=1))
-
-plt.tight_layout()
-plt.savefig("results/figures/10_onisleme_karsilastirma.png",
-            dpi=150, bbox_inches="tight")
-plt.close()
-print("  ✓ 10_onisleme_karsilastirma.png")
-
-"""
-# ─── FİGÜR 11: Kelime Bulutu (anlamlı — bozuk stemler yok) ─
-if WORDCLOUD_VAR:
-    fig, axes = plt.subplots(1, 3, figsize=(20, 7))
-    fig.patch.set_facecolor("#0D1117")
-    fig.suptitle(
-        "Şikayet Metinlerindeki En Sık Bankacılık Kavramları\n"
-        "Kök bulma + stop-word temizliği uygulanmış · Büyük kelime = yüksek frekans",
-        fontsize=13, fontweight="bold", color="white", y=1.02
+    return list(
+        dict.fromkeys(
+            output
+        )
     )
 
-    CMAP = {
-        "VakifBank":  "Blues",
-        "IsBank":     "Reds",
-        "KuveytTurk": "Greens",
-    }
 
-    for ax, key in zip(axes, BANKA_SIRASI):
-        bl  = BANKA_TR[key]
-        alt = veri[veri["banka_label"] == bl]["temiz_metin"]
-        txt = " ".join(alt.dropna().tolist())
-        ax.set_facecolor("#0D1117")
+# =============================================================================
+# 8. MONEY AMOUNT DETECTION
+# =============================================================================
+#
+# Examples removed from standalone keyword consideration:
+#
+# 1000 TL
+# 1.000 TL
+# 1.000,50 TL
+# 250₺
+# 500 lira
+#
+# =============================================================================
 
-        if len(txt) < 50:
-            ax.text(0.5, 0.5, "Yeterli veri yok",
-                    ha="center", va="center", color="white", fontsize=12)
-            ax.axis("off")
-            continue
-
-        wc = WordCloud(
-            width=700, height=430,
-            background_color="#0D1117",
-            colormap=CMAP[key],
-            max_words=70,
-            collocations=False,
-            min_font_size=10,
-            prefer_horizontal=0.70,
-            min_word_length=3,
-        ).generate(txt)
-
-        ax.imshow(wc, interpolation="bilinear")
-        ax.axis("off")
-        ax.set_title(bl, fontsize=15, fontweight="bold",
-                     color=RENKLER[key], pad=12)
-
-        # Banka metrik özeti
-        n = len(alt.dropna())
-        uniq = len({w for m in alt.dropna() for w in str(m).split()})
-        ax.text(0.02, 0.02,
-                f"n={n:,} şikayet  |  {uniq:,} benzersiz kelime",
-                transform=ax.transAxes, color="white",
-                fontsize=8, alpha=0.75,
-                bbox=dict(boxstyle="round,pad=0.3",
-                          facecolor="black", alpha=0.5))
-
-    plt.tight_layout(pad=1.5)
-    plt.savefig("results/figures/11_kelime_bulutu.png",
-                dpi=150, bbox_inches="tight", facecolor="#0D1117")
-    plt.close()
-    print("  ✓ 11_kelime_bulutu.png")
-
-# ─── FİGÜR 12: N-gram Analizi ─────────────────────────────
-fig, axes = plt.subplots(2, 3, figsize=(22, 14))
-fig.patch.set_facecolor("#F8F9FA")
-fig.suptitle(
-    "Bankacılık Şikayetlerinde N-gram Analizi\n"
-    "Üst: Tek Kelime (Unigram)  |  Alt: İkili Kelime Grubu (Bigram)",
-    fontsize=14, fontweight="bold", y=1.01
+MONEY_PATTERN = re.compile(
+    r"^\s*"
+    r"(?:\d{1,3}(?:[.\s]\d{3})*|\d+)"
+    r"(?:,\d{1,2})?"
+    r"\s*"
+    r"(?:tl|₺|try|lira|türk lirası)?"
+    r"\s*$",
+    flags=re.IGNORECASE
 )
 
-for ci, key in enumerate(BANKA_SIRASI):
-    bl   = BANKA_TR[key]
-    alt  = veri[veri["banka_label"] == bl]["temiz_metin"]
-    renk = RENKLER[key]
 
-    for ri, n in enumerate([1, 2]):
-        ax   = axes[ri, ci]
-        ax.set_facecolor("white")
-        gram = ngram_say(alt, n=n, topk=15, min_freq=5)
-        if not gram:
-            ax.text(0.5, 0.5, "Veri yok", ha="center",
-                    transform=ax.transAxes)
-            continue
+def is_money_amount(text):
 
-        kw = [g[0] for g in gram]
-        fr = [g[1] for g in gram]
-        mx = max(fr)
+    if not text:
+        return False
 
-        # Renk yoğunluğu: en yüksek tam renk, düşükler soluk
-        alpha_list = [0.95 if f == mx else
-                      0.75 if f > mx * 0.6 else 0.50
-                      for f in fr]
-        colors_ = [renk] * len(kw)
+    normalized = turkish_lower(
+        str(text)
+    )
 
-        y_pos = range(len(kw))
-        bars  = ax.barh(list(y_pos), fr,
-                        color=[renk + f"{int(a*255):02X}" for a in alpha_list],
-                        edgecolor="none", height=0.68)
+    return bool(
+        MONEY_PATTERN.fullmatch(
+            normalized
+        )
+    )
 
-        for yi, (val, k_) in enumerate(zip(fr, kw)):
-            ax.text(val + mx * 0.015, yi, f"{val:,}",
-                    va="center", fontsize=8.5, fontweight="bold",
-                    color="#333")
 
-        ax.set_yticks(list(y_pos))
-        ax.set_yticklabels(kw, fontsize=9.5)
-        ax.invert_yaxis()
-        etiket = "Unigram — En Sık 15 Kelime" if n == 1 \
-            else "Bigram — En Sık 15 Kelime Çifti"
-        ax.set_title(f"{bl}\n{etiket}",
-                     fontsize=10, fontweight="bold",
-                     color=renk if n == 1 else "#555")
-        ax.set_xlabel("Frekans (şikayet sayısı)", fontsize=9)
-        ax.set_xlim(0, mx * 1.22)
-        ax.spines[["top","right"]].set_visible(False)
-        ax.spines[["left","bottom"]].set_color("#DDD")
-        ax.tick_params(axis="y", length=0, labelsize=9)
+# =============================================================================
+# 9. MAP ONE SOURCE KEYWORD TO CONTROLLED CONCEPTS
+# =============================================================================
 
-plt.tight_layout(h_pad=3.5)
-plt.savefig("results/figures/12_ngram_analizi.png",
-            dpi=150, bbox_inches="tight")
-plt.close()
-print("  ✓ 12_ngram_analizi.png")
+def map_keyword_to_concepts(keyword):
 
-# ─── FİGÜR 13: Kelime Uzunluğu Dağılımı ──────────────────
-fig, axes = plt.subplots(1, 3, figsize=(16, 5))
-fig.patch.set_facecolor("#F8F9FA")
-fig.suptitle(
-    "Temizlenmiş Metindeki Kelime Uzunluğu Dağılımı\n"
-    "Bankacılık terminolojisi tipik olarak 5–12 karakter uzunluğundadır",
-    fontsize=12, fontweight="bold", y=1.01
+    normalized = normalize_phrase(
+        keyword
+    )
+
+    if not normalized:
+        return []
+
+    # -------------------------------------------------------------------------
+    # Reject money amounts
+    # -------------------------------------------------------------------------
+
+    if is_money_amount(
+        normalized
+    ):
+        return []
+
+
+    match_value = matching_form(
+        normalized
+    )
+
+
+    # -------------------------------------------------------------------------
+    # Reject known generic standalone source keywords
+    # -------------------------------------------------------------------------
+
+    if match_value in GENERIC_MATCH_SET:
+        return []
+
+
+    detected = []
+
+
+    # -------------------------------------------------------------------------
+    # Controlled concept mapping
+    # -------------------------------------------------------------------------
+
+    for concept, patterns in NORMALIZED_CONCEPT_PATTERNS.items():
+
+        for pattern in patterns:
+
+            regex = (
+                r"(?<![a-z0-9])"
+                +
+                re.escape(pattern)
+                +
+                r"(?![a-z0-9])"
+            )
+
+            if re.search(
+                regex,
+                match_value
+            ):
+
+                detected.append(
+                    concept
+                )
+
+                break
+
+
+    # IMPORTANT:
+    #
+    # If no controlled concept is detected, we DO NOT automatically preserve
+    # the original keyword.
+    #
+    # This is the major methodological change.
+    #
+    # Previously, arbitrary multi-word source keywords could survive.
+    # That produced concepts such as:
+    #
+    #     iptal edildi
+    #     işleminizi gerçekleştiremiyoruz
+    #
+    # Now only controlled, interpretable banking concepts survive.
+
+    return list(
+        dict.fromkeys(
+            detected
+        )
+    )
+
+
+# =============================================================================
+# 10. EXTRACT CONCEPTS FROM SOURCE KEYWORDS
+# =============================================================================
+
+def extract_source_keyword_concepts(value):
+
+    raw_keywords = parse_raw_keywords(
+        value
+    )
+
+    concepts = []
+
+    for keyword in raw_keywords:
+
+        concepts.extend(
+            map_keyword_to_concepts(
+                keyword
+            )
+        )
+
+    return list(
+        dict.fromkeys(
+            concepts
+        )
+    )
+
+
+# =============================================================================
+# 11. EXTRACT CONCEPTS FROM FULL TEXT
+# =============================================================================
+
+def extract_full_text_concepts(text):
+
+    if is_missing_value(text):
+        return []
+
+    normalized_text = matching_form(
+        text
+    )
+
+    if not normalized_text:
+        return []
+
+    detected = []
+
+
+    for concept, patterns in NORMALIZED_CONCEPT_PATTERNS.items():
+
+        for pattern in patterns:
+
+            regex = (
+                r"(?<![a-z0-9])"
+                +
+                re.escape(pattern)
+                +
+                r"(?![a-z0-9])"
+            )
+
+            if re.search(
+                regex,
+                normalized_text
+            ):
+
+                detected.append(
+                    concept
+                )
+
+                break
+
+
+    return list(
+        dict.fromkeys(
+            detected
+        )
+    )
+
+
+# =============================================================================
+# 12. COMBINE CONCEPT SOURCES
+# =============================================================================
+
+def combine_concepts(
+    source_concepts,
+    full_text_concepts
+):
+
+    combined = (
+        list(source_concepts)
+        +
+        list(full_text_concepts)
+    )
+
+    return list(
+        dict.fromkeys(
+            combined
+        )
+    )
+
+
+# =============================================================================
+# 13. CONSERVATIVE FULL-TEXT CLEANING FOR STEP 5
+# =============================================================================
+#
+# IMPORTANT:
+#
+# This is separate from the LDA representation.
+#
+# For machine learning we preserve substantially more of the original language.
+#
+# TF-IDF will NOT be fitted here.
+# =============================================================================
+
+def clean_full_text_for_ml(text):
+
+    if is_missing_value(text):
+        return ""
+
+    text = turkish_lower(
+        text
+    )
+
+    text = unicodedata.normalize(
+        "NFKC",
+        text
+    )
+
+    text = re.sub(
+        r"https?://\S+|www\.\S+",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"\b[\w\.-]+@[\w\.-]+\.\w+\b",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"<[^>]+>",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"@\w+",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"[\r\n\t]+",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"[^a-zA-Zçğıöşü0-9\s]",
+        " ",
+        text
+    )
+
+    text = re.sub(
+        r"\s+",
+        " ",
+        text
+    ).strip()
+
+    return text
+
+
+# =============================================================================
+# 14. READ STEP 2 DATA
+# =============================================================================
+
+print("=" * 80)
+print("STEP 3 — SEMANTIC CONCEPT PREPARATION")
+print("=" * 80)
+
+
+if not INPUT_FILE.exists():
+
+    raise FileNotFoundError(
+        f"\nInput file was not found:\n"
+        f"{INPUT_FILE}\n"
+    )
+
+
+df = pd.read_csv(
+    INPUT_FILE,
+    encoding="utf-8-sig",
+    low_memory=False
 )
 
-for ax, key in zip(axes, BANKA_SIRASI):
-    bl  = BANKA_TR[key]
-    alt = veri[veri["banka_label"] == bl]["temiz_metin"]
-    renk = RENKLER[key]
 
-    uzunluklar = []
-    for m in alt.dropna():
-        uzunluklar.extend([len(k) for k in str(m).split() if k])
-
-    sayac_uz = Counter(uzunluklar)
-    x_vals = [k for k in sorted(sayac_uz) if 2 < k <= 20]
-    y_vals = [sayac_uz[k] for k in x_vals]
-
-    bars = ax.bar(x_vals, y_vals, color=renk, alpha=0.85,
-                  edgecolor="white", width=0.75)
-
-    ort_uz = np.mean(uzunluklar)
-    med_uz = np.median(uzunluklar)
-    ax.axvline(ort_uz, color="#FF6B35", lw=2, ls="--",
-               label=f"Ort: {ort_uz:.1f}")
-    ax.axvline(med_uz, color="#1A1A2E", lw=2, ls=":",
-               label=f"Med: {med_uz:.0f}")
-    ax.axvspan(5, 12, alpha=0.07, color=renk,
-               label="Bankacılık terim bölgesi (5-12)")
-
-    ax.set_title(f"{bl}",
-                 fontsize=11, fontweight="bold")
-    ax.set_xlabel("Kelime Uzunluğu (karakter)", fontsize=9)
-    ax.set_ylabel("Token Sayısı" if ax == axes[0] else "", fontsize=9)
-    ax.legend(fontsize=8, loc="upper right")
-    ax.spines[["top","right"]].set_visible(False)
-    ax.set_xlim(2, 21)
-    ax.set_facecolor("white")
-    ax.tick_params(labelsize=8)
-
-    # Toplam token bilgisi
-    ax.text(0.02, 0.97, f"Toplam token: {len(uzunluklar):,}",
-            transform=ax.transAxes, va="top", fontsize=8,
-            color="#555")
-
-plt.tight_layout()
-plt.savefig("results/figures/13_kelime_uzunluk_dagilimi.png",
-            dpi=150, bbox_inches="tight")
-plt.close()
-print("  ✓ 13_kelime_uzunluk_dagilimi.png")
-
-# ─── FİGÜR 14: Çözüldü vs Çözülmedi Kelime Farkı ─────────
-def karakteristik_kelimeler(alt_df, metin_sutun="temiz_metin", topk=12):
-    
-    #TF oranı farkına dayalı karakteristik kelime tespiti.
-    #Skor = (oran_A - oran_B) / (oran_A + oran_B + ε)
-    
-    coz  = alt_df[alt_df["is_resolved"]=="Çözüldü"][metin_sutun]
-    cdeg = alt_df[alt_df["is_resolved"]=="Çözülmedi"][metin_sutun]
-
-    sc, sd = Counter(), Counter()
-    for m in coz.dropna():  sc.update(str(m).split())
-    for m in cdeg.dropna(): sd.update(str(m).split())
-
-    nc = max(sum(sc.values()), 1)
-    nd = max(sum(sd.values()), 1)
-
-    skorlar = {}
-    for k in set(sc) | set(sd):
-        if sc[k] + sd[k] < 15:  # minimum frekans eşiği
-            continue
-        ra = sc[k] / nc
-        rb = sd[k] / nd
-        skorlar[k] = (ra - rb) / (ra + rb + 1e-9)
-
-    srt = sorted(skorlar.items(), key=lambda x: x[1])
-    return srt[-topk:][::-1], srt[:topk]  # (çözüldü-özgü, çözülmedi-özgü)
-
-
-fig, axes = plt.subplots(3, 2, figsize=(16, 17))
-fig.patch.set_facecolor("#F8F9FA")
-fig.suptitle(
-    "Çözülen ve Çözülemeyen Şikayetlerdeki Karakteristik Kelimeler\n"
-    "Sol: Çözülen şikayetlere özgü  |  Sağ: Çözülemeyen şikayetlere özgü",
-    fontsize=13, fontweight="bold", y=1.01
+print(
+    f"\nInput: {INPUT_FILE}"
 )
 
-for ri, key in enumerate(BANKA_SIRASI):
-    bl   = BANKA_TR[key]
-    alt  = veri[veri["banka_label"] == bl]
-    renk = RENKLER[key]
+print(
+    f"Rows: {len(df):,}"
+)
 
-    try:
-        coz_list, cdeg_list = karakteristik_kelimeler(alt)
-    except Exception as e:
-        print(f"  ⚠ {bl}: {e}")
+
+# =============================================================================
+# 15. VALIDATE REQUIRED COLUMNS
+# =============================================================================
+
+REQUIRED_COLUMNS = [
+    "id",
+    "date",
+    "bank",
+    "full_text",
+    "keywords",
+    "is_resolved",
+]
+
+
+missing_columns = [
+    column
+    for column in REQUIRED_COLUMNS
+    if column not in df.columns
+]
+
+
+if missing_columns:
+
+    raise ValueError(
+        f"Missing required columns: {missing_columns}"
+    )
+
+
+# =============================================================================
+# 16. VALIDATE DATE
+# =============================================================================
+
+df["date"] = pd.to_datetime(
+    df["date"],
+    errors="coerce"
+)
+
+
+valid_date = (
+    df["date"].notna()
+    &
+    df["date"].between(
+        ANALYSIS_START,
+        ANALYSIS_END,
+        inclusive="both"
+    )
+)
+
+
+if not valid_date.all():
+
+    invalid_n = int(
+        (~valid_date).sum()
+    )
+
+    raise ValueError(
+        f"{invalid_n:,} records contain invalid/out-of-period dates."
+    )
+
+
+# =============================================================================
+# 17. PRESERVE RESOLUTION STATUS
+# =============================================================================
+
+df["resolution"] = (
+    df["is_resolved"]
+    .astype("string")
+    .str.strip()
+)
+
+
+df["valid_resolution"] = (
+    df["resolution"]
+    .isin(
+        RESOLUTION_ORDER
+    )
+)
+
+
+# =============================================================================
+# 18. PARSE SOURCE KEYWORDS
+# =============================================================================
+
+print(
+    "\n1/6 Parsing source keywords..."
+)
+
+
+df["source_keywords_raw_parsed"] = (
+    df["keywords"]
+    .apply(
+        parse_raw_keywords
+    )
+)
+
+
+df["source_keyword_raw_count"] = (
+    df["source_keywords_raw_parsed"]
+    .apply(len)
+)
+
+
+# =============================================================================
+# 19. EXTRACT CONTROLLED CONCEPTS FROM KEYWORDS
+# =============================================================================
+
+print(
+    "2/6 Mapping meaningful source keywords..."
+)
+
+
+df["source_keyword_concepts"] = (
+    df["keywords"]
+    .apply(
+        extract_source_keyword_concepts
+    )
+)
+
+
+df["source_concept_count"] = (
+    df["source_keyword_concepts"]
+    .apply(len)
+)
+
+
+# =============================================================================
+# 20. EXTRACT CONTROLLED CONCEPTS FROM FULL TEXT
+# =============================================================================
+
+print(
+    "3/6 Extracting concepts from full_text..."
+)
+
+
+df["full_text_concepts"] = (
+    df["full_text"]
+    .apply(
+        extract_full_text_concepts
+    )
+)
+
+
+df["full_text_concept_count"] = (
+    df["full_text_concepts"]
+    .apply(len)
+)
+
+
+# =============================================================================
+# 21. COMBINE FINAL LDA CONCEPTS
+# =============================================================================
+
+print(
+    "4/6 Building final LDA concept documents..."
+)
+
+
+df["lda_concepts"] = df.apply(
+
+    lambda row:
+        combine_concepts(
+            row["source_keyword_concepts"],
+            row["full_text_concepts"]
+        ),
+
+    axis=1
+)
+
+
+df["lda_concept_count"] = (
+    df["lda_concepts"]
+    .apply(len)
+)
+
+
+df["lda_concept_text"] = (
+    df["lda_concepts"]
+    .apply(
+        lambda concepts:
+        " ".join(concepts)
+    )
+)
+
+
+df["lda_eligible"] = (
+    df["lda_concept_count"]
+    >=
+    MIN_LDA_CONCEPTS
+)
+
+
+# =============================================================================
+# 22. IDENTIFY CONCEPT SOURCE
+# =============================================================================
+
+def determine_concept_source(row):
+
+    source_n = row[
+        "source_concept_count"
+    ]
+
+    text_n = row[
+        "full_text_concept_count"
+    ]
+
+    if source_n > 0 and text_n > 0:
+        return "Keywords + Full text"
+
+    if source_n > 0:
+        return "Keywords only"
+
+    if text_n > 0:
+        return "Full text only"
+
+    return "No meaningful concept"
+
+
+df["concept_source"] = df.apply(
+    determine_concept_source,
+    axis=1
+)
+
+
+# =============================================================================
+# 23. PREPARE ML TEXT
+# =============================================================================
+
+print(
+    "5/6 Preparing full_text for later Step 5..."
+)
+
+
+df["ml_text_clean"] = (
+    df["full_text"]
+    .apply(
+        clean_full_text_for_ml
+    )
+)
+
+
+df["ml_word_count"] = (
+    df["ml_text_clean"]
+    .str.split()
+    .apply(len)
+)
+
+
+df["ml_text_available"] = (
+    df["ml_word_count"] > 0
+)
+
+
+# =============================================================================
+# 24. CONCEPT COVERAGE
+# =============================================================================
+
+coverage_rows = []
+
+
+for bank in BANK_ORDER:
+
+    subset = df.loc[
+        df["bank"] == bank
+    ]
+
+    total_n = len(
+        subset
+    )
+
+    source_n = int(
+        (
+            subset[
+                "source_concept_count"
+            ] > 0
+        ).sum()
+    )
+
+    full_text_n = int(
+        (
+            subset[
+                "full_text_concept_count"
+            ] > 0
+        ).sum()
+    )
+
+    any_concept_n = int(
+        (
+            subset[
+                "lda_concept_count"
+            ] > 0
+        ).sum()
+    )
+
+    eligible_n = int(
+        subset[
+            "lda_eligible"
+        ].sum()
+    )
+
+
+    coverage_rows.append({
+
+        "bank":
+            bank,
+
+        "total_complaints":
+            total_n,
+
+        "meaningful_keyword_concept_n":
+            source_n,
+
+        "meaningful_keyword_concept_percent":
+            (
+                source_n / total_n * 100
+                if total_n else np.nan
+            ),
+
+        "full_text_concept_n":
+            full_text_n,
+
+        "full_text_concept_percent":
+            (
+                full_text_n / total_n * 100
+                if total_n else np.nan
+            ),
+
+        "any_meaningful_concept_n":
+            any_concept_n,
+
+        "any_meaningful_concept_percent":
+            (
+                any_concept_n / total_n * 100
+                if total_n else np.nan
+            ),
+
+        "lda_eligible_n":
+            eligible_n,
+
+        "lda_eligible_percent":
+            (
+                eligible_n / total_n * 100
+                if total_n else np.nan
+            ),
+    })
+
+
+coverage_summary = pd.DataFrame(
+    coverage_rows
+)
+
+
+coverage_summary.to_csv(
+    RESULTS_DIR
+    / "step3_concept_coverage.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+
+# =============================================================================
+# 25. CONCEPT COUNT DESCRIPTIVE SUMMARY
+# =============================================================================
+#
+# Since this is a count distribution that may be skewed:
+#
+# median + Q1 + Q3 + IQR
+#
+# are the primary descriptive summaries.
+#
+# Mean is supplementary only.
+# =============================================================================
+
+count_rows = []
+
+
+for bank in BANK_ORDER:
+
+    x = df.loc[
+        df["bank"] == bank,
+        "lda_concept_count"
+    ]
+
+
+    if x.empty:
         continue
 
-    for ci, (lst, baslik, renk_bar) in enumerate([
-        (coz_list,  f"{bl}\nÇözülen Şikayetlerde Öne Çıkan Kavramlar",
-         COZUM_RENK["Çözüldü"]),
-        (cdeg_list, f"{bl}\nÇözülemeyen Şikayetlerde Öne Çıkan Kavramlar",
-         COZUM_RENK["Çözülmedi"]),
-    ]):
-        ax = axes[ri, ci]
-        ax.set_facecolor("white")
-        if not lst:
-            ax.text(0.5, 0.5, "Yeterli veri yok",
-                    ha="center", transform=ax.transAxes)
-            continue
 
-        kw = [x[0] for x in lst]
-        sk = [abs(x[1]) for x in lst]
+    q1 = x.quantile(0.25)
+    median = x.median()
+    q3 = x.quantile(0.75)
 
-        bars = ax.barh(range(len(kw)), sk,
-                       color=renk_bar, edgecolor="none", height=0.65, alpha=0.85)
-        ax.set_yticks(range(len(kw)))
-        ax.set_yticklabels(kw, fontsize=10)
-        ax.invert_yaxis()
-        ax.set_title(baslik, fontsize=10, fontweight="bold",
-                     color=renk_bar)
-        ax.set_xlabel("Relatif Fark Skoru", fontsize=9)
-        ax.axvline(0, color="#CCC", lw=1)
-        ax.spines[["top","right"]].set_visible(False)
-        ax.tick_params(axis="y", length=0)
 
-        # Sayısal etiket
-        for i, (val, k_) in enumerate(zip(sk, kw)):
-            ax.text(val + max(sk) * 0.02, i,
-                    f"{val:.3f}", va="center", fontsize=8)
+    count_rows.append({
 
-plt.tight_layout(h_pad=4)
-plt.savefig("results/figures/14_cozum_kelime_farki.png",
-            dpi=150, bbox_inches="tight")
-plt.close()
-print("  ✓ 14_cozum_kelime_farki.png")
+        "bank":
+            bank,
 
-# ─── FİGÜR 15: Token Kalite Özet Paneli ──────────────────
-fig = plt.figure(figsize=(19, 13))
-fig.patch.set_facecolor("#F0F4F8")
-gs = gridspec.GridSpec(3, 3, figure=fig, hspace=0.60, wspace=0.38)
-fig.suptitle(
-    "Metin Ön İşleme Kalite Özet Paneli\n"
-    "Üst: Kelime Azalma Oranı  |  Orta: Stop-Word Kategori Dağılımı"
-    "  |  Alt: Temel Metrikler",
-    fontsize=13, fontweight="bold", y=1.01
+        "n":
+            len(x),
+
+        "minimum":
+            x.min(),
+
+        "q1":
+            q1,
+
+        "median":
+            median,
+
+        "q3":
+            q3,
+
+        "iqr":
+            q3 - q1,
+
+        "maximum":
+            x.max(),
+
+        "mean_supplementary":
+            x.mean(),
+    })
+
+
+concept_count_summary = pd.DataFrame(
+    count_rows
 )
 
-for ci, key in enumerate(BANKA_SIRASI):
-    bl   = BANKA_TR[key]
-    alt  = veri[veri["banka_label"] == bl]
-    renk = RENKLER[key]
 
-    # Panel 1: Azalma çubuğu
-    ax1 = fig.add_subplot(gs[0, ci])
-    ax1.set_facecolor("white")
-    vals = [alt["ham_kelime_sayisi"].mean(),
-            alt["temiz_kelime_sayisi"].mean()]
-    clrs = [renk + "66", renk]
-    bars = ax1.bar(["Ham Metin", "Temizlenmiş"], vals,
-                   color=clrs, edgecolor="white", width=0.5)
-    for bar, v in zip(bars, vals):
-        ax1.text(bar.get_x() + bar.get_width()/2,
-                 bar.get_height() + .5, f"{v:.1f}",
-                 ha="center", fontsize=11, fontweight="bold")
-    azalma = (1 - vals[1] / max(vals[0], 1)) * 100
-    ax1.set_title(f"{bl}\nOrt. Kelime Sayısı Değişimi",
-                  fontsize=10, fontweight="bold")
-    ax1.set_ylabel("Kelime Sayısı (Ort.)")
-    ax1.text(0.5, 0.93, f"↓ %{azalma:.0f}",
-             transform=ax1.transAxes, ha="center",
-             fontsize=10, fontweight="bold", color="#C62828",
-             bbox=dict(boxstyle="round", facecolor="#FFEBEE",
-                       alpha=0.9, edgecolor="#C62828"))
-    ax1.spines[["top","right"]].set_visible(False)
+concept_count_summary.to_csv(
+    RESULTS_DIR
+    / "step3_concept_count_summary.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
 
-    # Panel 2: Stop-word kategori pasta
-    ax2 = fig.add_subplot(gs[1, ci])
-    ham_tok = []
-    for m in alt["full_text"].dropna():
-        ham_tok.extend(str(m).lower().split())
 
-    kat_n = {
-        "Zamir":      sum(1 for t in ham_tok if t in ZAMIR),
-        "Bağlaç":     sum(1 for t in ham_tok if t in BAGLAC),
-        "Edat":       sum(1 for t in ham_tok if t in EDAT),
-        "Zarf":       sum(1 for t in ham_tok if t in ZARF),
-        "Yrd.Fiil":   sum(1 for t in ham_tok if t in YARDIMCI_FIIL),
-        "Şikayet K.": sum(1 for t in ham_tok if t in SIKAYET_PLATFORM),
-        "Banka Adı":  sum(1 for t in ham_tok if t in BANKA_ISIMLERI),
-        "Zaman/Sayı": sum(1 for t in ham_tok if t in ZAMAN_SAYI),
-        "Bnk.Genel":  sum(1 for t in ham_tok if t in BANKACILIK_GENEL),
-    }
-    kat_n = {k: v for k, v in kat_n.items() if v > 0}
+# =============================================================================
+# 26. FINAL CONCEPT FREQUENCY
+# =============================================================================
+#
+# Each concept appears at most once per complaint.
+#
+# Therefore:
+#
+# document_frequency_n
+#
+# means number of complaints containing that concept.
+# =============================================================================
 
-    if kat_n:
-        clrs_pasta = plt.cm.Set2(np.linspace(0, 1, len(kat_n)))
-        wedges, texts, autotexts = ax2.pie(
-            list(kat_n.values()),
-            labels=list(kat_n.keys()),
-            colors=clrs_pasta,
-            autopct="%1.0f%%",
-            startangle=90,
-            wedgeprops=dict(edgecolor="white", lw=1.5),
-            textprops=dict(fontsize=7.5),
+frequency_rows = []
+
+
+for bank in BANK_ORDER:
+
+    subset = df.loc[
+        df["bank"] == bank
+    ]
+
+    counter = Counter()
+
+    for concepts in subset[
+        "lda_concepts"
+    ]:
+
+        counter.update(
+            concepts
         )
-        for at in autotexts:
-            at.set_fontsize(7)
-    ax2.set_title(f"{bl}\nEngellenen Stop-Word Kategorisi Dağılımı",
-                  fontsize=10, fontweight="bold")
 
-    # Panel 3: Metrik tablosu
-    ax3 = fig.add_subplot(gs[2, ci])
-    ax3.set_facecolor("white")
-    ax3.axis("off")
 
-    ham_t  = int(alt["ham_kelime_sayisi"].sum())
-    tmz_t  = int(alt["temiz_kelime_sayisi"].sum())
-    eng_t  = ham_t - tmz_t
-    uniq   = len({w for m in alt["temiz_metin"].dropna()
-                  for w in str(m).split()})
-    bos_n  = (alt["temiz_metin"].str.strip() == "").sum()
-
-    metrikler = [
-        ("Ham Token Toplam",      f"{ham_t:,}",    "#333"),
-        ("Temiz Token Toplam",    f"{tmz_t:,}",    "#2E7D32"),
-        ("Engellenen Token",      f"{eng_t:,}",    "#C62828"),
-        ("Engelleme Oranı",       f"%{eng_t/max(ham_t,1)*100:.1f}", "#C62828"),
-        ("Benzersiz Kelime",      f"{uniq:,}",     "#1565C0"),
-        ("Boş Metin Sayısı",      f"{bos_n}",      "#555"),
-        ("Ort. Temiz Uzunluk",    f"{alt['temiz_kelime_sayisi'].mean():.1f} kelime", "#333"),
-        ("Med. Temiz Uzunluk",    f"{alt['temiz_kelime_sayisi'].median():.0f} kelime", "#333"),
-    ]
-
-    y = 0.96
-    for ad, deg, rc in metrikler:
-        ax3.text(0.04, y, f"• {ad}:",
-                 transform=ax3.transAxes, fontsize=9,
-                 color="#666", va="top")
-        ax3.text(0.97, y, deg,
-                 transform=ax3.transAxes, fontsize=9,
-                 fontweight="bold", color=rc, ha="right", va="top")
-        y -= 0.115
-
-    ax3.set_title(f"{bl}\nToken Kalite Metrikleri",
-                  fontsize=10, fontweight="bold")
-    ax3.add_patch(FancyBboxPatch(
-        (0.01, 0.01), 0.98, 0.98,
-        boxstyle="round,pad=0.02",
-        transform=ax3.transAxes,
-        facecolor="white", edgecolor=renk,
-        lw=2, alpha=0.6
-    ))
-
-plt.savefig("results/figures/15_token_kalite_panel.png",
-            dpi=150, bbox_inches="tight")
-plt.close()
-print("  ✓ 15_token_kalite_panel.png")
-"""
-# ─── FİGÜR 16: Stop-Word Etkinlik Analizi ────────────────
-if len(stop_etk) > 0:
-    top_stop = stop_etk.head(25).copy()
-
-    clr_map = []
-    for sw in top_stop["Stop_Word"]:
-        if sw in BANKA_ISIMLERI | POST_STEM_STOP:
-            clr_map.append("#C62828")
-        elif sw in SIKAYET_PLATFORM:
-            clr_map.append("#E65100")
-        elif sw in BANKACILIK_GENEL:
-            clr_map.append("#1565C0")
-        elif sw in YARDIMCI_FIIL:
-            clr_map.append("#2E7D32")
-        elif sw in ZARF | BAGLAC | EDAT:
-            clr_map.append("#6A1B9A")
-        else:
-            clr_map.append("#546E7A")
-
-    fig, (ax_main, ax_pie) = plt.subplots(1, 2, figsize=(16, 8),
-                                          gridspec_kw={"width_ratios":[2,1]})
-    fig.patch.set_facecolor("#F8F9FA")
-    fig.suptitle(
-        "Stop-Word Etkinlik Analizi\n"
-        "Sol: En Çok Engellenen 25 Kelime  |  Sağ: Kategori Katkı Oranı",
-        fontsize=13, fontweight="bold"
+    bank_n = len(
+        subset
     )
 
-    # Sol: En çok engellenen 25
-    ax_main.set_facecolor("white")
-    bars = ax_main.barh(
-        range(len(top_stop)),
-        top_stop["Engellenen_Sayı"],
-        color=clr_map, edgecolor="none", height=0.65
+
+    for rank, (
+        concept,
+        count
+    ) in enumerate(
+        counter.most_common(),
+        start=1
+    ):
+
+        frequency_rows.append({
+
+            "bank":
+                bank,
+
+            "rank":
+                rank,
+
+            "concept":
+                concept,
+
+            "document_frequency_n":
+                count,
+
+            "percent_of_bank_complaints":
+                (
+                    count / bank_n * 100
+                    if bank_n else np.nan
+                ),
+        })
+
+
+concept_frequency = pd.DataFrame(
+    frequency_rows
+)
+
+
+concept_frequency.to_csv(
+    RESULTS_DIR
+    / "step3_concept_frequency.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+
+# =============================================================================
+# 27. CONCEPT FREQUENCY BY RESOLUTION
+# =============================================================================
+
+resolution_rows = []
+
+
+for bank in BANK_ORDER:
+
+    for status in RESOLUTION_ORDER:
+
+        subset = df.loc[
+            (df["bank"] == bank)
+            &
+            (df["resolution"] == status)
+        ]
+
+        counter = Counter()
+
+        for concepts in subset[
+            "lda_concepts"
+        ]:
+
+            counter.update(
+                concepts
+            )
+
+
+        group_n = len(
+            subset
+        )
+
+
+        for rank, (
+            concept,
+            count
+        ) in enumerate(
+            counter.most_common(),
+            start=1
+        ):
+
+            resolution_rows.append({
+
+                "bank":
+                    bank,
+
+                "resolution_status":
+                    status,
+
+                "rank":
+                    rank,
+
+                "concept":
+                    concept,
+
+                "document_frequency_n":
+                    count,
+
+                "resolution_group_n":
+                    group_n,
+
+                "percent_of_resolution_group":
+                    (
+                        count / group_n * 100
+                        if group_n else np.nan
+                    ),
+            })
+
+
+concept_by_resolution = pd.DataFrame(
+    resolution_rows
+)
+
+
+concept_by_resolution.to_csv(
+    RESULTS_DIR
+    / "step3_concept_frequency_by_resolution.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+
+# =============================================================================
+# 28. CREATE HYBRID AUDIT FILE
+# =============================================================================
+#
+# IMPORTANT:
+#
+# This is the primary manual validation file.
+# =============================================================================
+
+audit_columns = [
+    "id",
+    "bank",
+    "resolution",
+    "title",
+    "full_text",
+    "keywords",
+    "source_keyword_concepts",
+    "full_text_concepts",
+    "lda_concepts",
+    "lda_concept_count",
+    "lda_eligible",
+    "concept_source",
+]
+
+
+audit_columns = [
+    x
+    for x in audit_columns
+    if x in df.columns
+]
+
+
+audit = df[
+    audit_columns
+].copy()
+
+
+for column in [
+    "source_keyword_concepts",
+    "full_text_concepts",
+    "lda_concepts",
+]:
+
+    audit[column] = audit[
+        column
+    ].apply(
+        lambda x:
+        json.dumps(
+            x,
+            ensure_ascii=False
+        )
     )
-    for i, (bar, val) in enumerate(zip(bars, top_stop["Engellenen_Sayı"])):
-        ax_main.text(val + 30, i, f"{val:,}",
-                     va="center", fontsize=9, fontweight="bold")
 
-    ax_main.set_yticks(range(len(top_stop)))
-    ax_main.set_yticklabels(top_stop["Stop_Word"], fontsize=10)
-    ax_main.invert_yaxis()
-    ax_main.set_xlabel("Toplam Engellenen Token (3 banka)", fontsize=10)
-    ax_main.set_title("En Çok Engellenen 25 Stop-Word", fontsize=11, fontweight="bold")
-    ax_main.spines[["top","right"]].set_visible(False)
 
-    legend_elems = [
-        Patch(facecolor="#C62828", label="Banka Adı / Post-Stem Bozukluk"),
-        Patch(facecolor="#E65100", label="Şikayet Platformu Kalıpları"),
-        Patch(facecolor="#1565C0", label="Bankacılık Genel Terimler"),
-        Patch(facecolor="#2E7D32", label="Yardımcı Fiiller"),
-        Patch(facecolor="#6A1B9A", label="Zarf / Bağlaç / Edat"),
-        Patch(facecolor="#546E7A", label="Diğer"),
-    ]
-    ax_main.legend(handles=legend_elems, loc="lower right", fontsize=8.5,
-                   framealpha=0.9)
+audit.to_csv(
+    RESULTS_DIR
+    / "step3_hybrid_concept_audit.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
 
-    # Sağ: Kategori pasta
-    ax_pie.set_facecolor("white")
-    kat_toplam = {
-        "Zamir":          sum(1 for t in stop_sayac if t in ZAMIR) * stop_sayac.get(t, 0)
-                          if False else
-                          sum(v for t, v in stop_sayac.items() if t in ZAMIR),
-        "Bağlaç/Edat":   sum(v for t, v in stop_sayac.items() if t in BAGLAC | EDAT),
-        "Zarf":           sum(v for t, v in stop_sayac.items() if t in ZARF),
-        "Yrd.Fiil":       sum(v for t, v in stop_sayac.items() if t in YARDIMCI_FIIL),
-        "Şikayet K.":    sum(v for t, v in stop_sayac.items() if t in SIKAYET_PLATFORM),
-        "Banka/Genel":   sum(v for t, v in stop_sayac.items()
-                              if t in BANKA_ISIMLERI | BANKACILIK_GENEL),
-        "Post-Stem":     sum(v for t, v in stop_sayac.items() if t in POST_STEM_STOP),
-        "Diğer":         sum(v for t, v in stop_sayac.items()
-                              if t not in (ZAMIR | BAGLAC | EDAT | ZARF |
-                                           YARDIMCI_FIIL | SIKAYET_PLATFORM |
-                                           BANKA_ISIMLERI | BANKACILIK_GENEL |
-                                           POST_STEM_STOP)),
-    }
-    kat_toplam = {k: v for k, v in kat_toplam.items() if v > 0}
 
-    clrs_p = ["#C62828","#E65100","#FF8F00","#2E7D32",
-              "#1565C0","#6A1B9A","#00838F","#546E7A"]
-    wedges, texts, autotexts = ax_pie.pie(
-        list(kat_toplam.values()),
-        labels=list(kat_toplam.keys()),
-        colors=clrs_p[:len(kat_toplam)],
-        autopct="%1.1f%%",
-        startangle=90,
-        wedgeprops=dict(edgecolor="white", lw=1.5),
-        textprops=dict(fontsize=9),
+# =============================================================================
+# 29. CREATE PRIMARY LDA DATASET
+# =============================================================================
+
+lda_columns = [
+    "id",
+    "date",
+    "bank",
+    "title",
+    "full_text",
+    "keywords",
+    "resolution",
+    "valid_resolution",
+    "source_keyword_concepts",
+    "full_text_concepts",
+    "lda_concepts",
+    "lda_concept_text",
+    "lda_concept_count",
+    "concept_source",
+]
+
+
+lda_columns = [
+    x
+    for x in lda_columns
+    if x in df.columns
+]
+
+
+lda_dataset = df.loc[
+    df["lda_eligible"],
+    lda_columns
+].copy()
+
+
+for column in [
+    "source_keyword_concepts",
+    "full_text_concepts",
+    "lda_concepts",
+]:
+
+    lda_dataset[column] = (
+        lda_dataset[
+            column
+        ]
+        .apply(
+            lambda x:
+            json.dumps(
+                x,
+                ensure_ascii=False
+            )
+        )
     )
-    for at in autotexts:
-        at.set_fontsize(8)
-    ax_pie.set_title("Stop-Word Kategori Katkı Oranı\n"
-                     f"(Toplam: {sum(kat_toplam.values()):,} token engellendi)",
-                     fontsize=11, fontweight="bold")
 
-    plt.tight_layout()
-    plt.savefig("results/figures/16_stop_word_etkinlik.png",
-                dpi=150, bbox_inches="tight")
-    plt.close()
-    print("  ✓ 16_stop_word_etkinlik.png")
 
-# ============================================================
-# ÖZET
-# ============================================================
-print("\n" + "=" * 65)
-print("ADIM 3 v2 TAMAMLANDI!")
-print("=" * 65)
+lda_dataset.to_csv(
+    RESULTS_DIR
+    / "step3_lda_dataset.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
 
-ozet = []
-for key in BANKA_SIRASI:
-    bl  = BANKA_TR[key]
-    alt = veri[veri["banka_label"] == bl]
-    ham  = alt["ham_kelime_sayisi"].mean()
-    tmz  = alt["temiz_kelime_sayisi"].mean()
-    ozet.append({
-        "Banka":             bl,
-        "Şikayet Sayısı":    len(alt),
-        "Ham Ort.Kelime":    round(ham, 1),
-        "Temiz Ort.Kelime":  round(tmz, 1),
-        "Azalma (%)":        round((1-tmz/max(ham,1))*100, 1),
-        "Benzersiz Kelime":  len({w for m in alt["temiz_metin"].dropna()
-                                  for w in str(m).split()}),
-    })
-print(pd.DataFrame(ozet).to_string(index=False))
-print(f"\nStop words: {len(TURKCE_STOP_WORDS)} kelime + "
-      f"{len(POST_STEM_STOP)} post-stem filtresi = "
-      f"{len(TURKCE_STOP_WORDS) + len(POST_STEM_STOP)} toplam\n")
-print("Sıradaki adım: python adim4_lda.py")
+
+# =============================================================================
+# 30. CREATE STEP 5 ML DATASET
+# =============================================================================
+
+ml_columns = [
+    "id",
+    "date",
+    "bank",
+    "title",
+    "full_text",
+    "ml_text_clean",
+    "ml_word_count",
+    "resolution",
+    "valid_resolution",
+    "satisfaction",
+    "answered_analysis",
+    "company_reply_available",
+]
+
+
+ml_columns = [
+    x
+    for x in ml_columns
+    if x in df.columns
+]
+
+
+ml_dataset = df.loc[
+    df["ml_text_available"],
+    ml_columns
+].copy()
+
+
+ml_dataset.to_csv(
+    RESULTS_DIR
+    / "step3_ml_dataset.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+
+# =============================================================================
+# 31. SAVE COMPLETE STEP 3 DATASET
+# =============================================================================
+
+df_save = df.copy()
+
+
+for column in [
+    "source_keywords_raw_parsed",
+    "source_keyword_concepts",
+    "full_text_concepts",
+    "lda_concepts",
+]:
+
+    df_save[column] = (
+        df_save[
+            column
+        ]
+        .apply(
+            lambda x:
+            json.dumps(
+                x,
+                ensure_ascii=False
+            )
+        )
+    )
+
+
+df_save.to_csv(
+    RESULTS_DIR
+    / "step3_analysis_dataset.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+
+# =============================================================================
+# 32. CHART — TOP 20 FINAL CONCEPTS BY BANK
+# =============================================================================
+
+for bank in BANK_ORDER:
+
+    temp = (
+        concept_frequency
+        .loc[
+            concept_frequency[
+                "bank"
+            ] == bank
+        ]
+        .head(20)
+        .sort_values(
+            "document_frequency_n",
+            ascending=True
+        )
+    )
+
+
+    if temp.empty:
+        continue
+
+
+    labels = (
+        temp["concept"]
+        .str.replace(
+            "_",
+            " ",
+            regex=False
+        )
+    )
+
+
+    fig, ax = plt.subplots(
+        figsize=(11, 8)
+    )
+
+
+    ax.barh(
+        labels,
+        temp[
+            "document_frequency_n"
+        ]
+    )
+
+
+    ax.set_title(
+        f"Top 20 Final Banking Concepts — {bank}"
+    )
+
+    ax.set_xlabel(
+        "Number of Complaints Containing Concept"
+    )
+
+    ax.set_ylabel(
+        "Concept"
+    )
+
+
+    fig.tight_layout()
+
+
+    safe_bank = re.sub(
+        r"[^a-z0-9]+",
+        "_",
+        matching_form(bank)
+    )
+
+
+    fig.savefig(
+        CHARTS_DIR
+        / f"01_top_concepts_{safe_bank}.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+
+    plt.close(fig)
+
+
+# =============================================================================
+# 33. CHART — CONCEPT COVERAGE
+# =============================================================================
+
+plot_data = (
+    coverage_summary
+    .set_index("bank")
+    .reindex(BANK_ORDER)
+)
+
+
+x = np.arange(
+    len(BANK_ORDER)
+)
+
+width = 0.25
+
+
+fig, ax = plt.subplots(
+    figsize=(11, 7)
+)
+
+
+ax.bar(
+    x - width,
+    plot_data[
+        "meaningful_keyword_concept_percent"
+    ],
+    width,
+    label="Keyword concepts"
+)
+
+
+ax.bar(
+    x,
+    plot_data[
+        "full_text_concept_percent"
+    ],
+    width,
+    label="Full-text concepts"
+)
+
+
+ax.bar(
+    x + width,
+    plot_data[
+        "lda_eligible_percent"
+    ],
+    width,
+    label=f"LDA eligible (≥ {MIN_LDA_CONCEPTS})"
+)
+
+
+ax.set_xticks(x)
+
+ax.set_xticklabels(
+    BANK_ORDER
+)
+
+ax.set_ylim(
+    0,
+    100
+)
+
+ax.set_title(
+    "Semantic Concept Coverage by Bank"
+)
+
+ax.set_ylabel(
+    "Percentage of Complaints"
+)
+
+ax.set_xlabel(
+    "Bank"
+)
+
+ax.legend()
+
+
+fig.tight_layout()
+
+
+fig.savefig(
+    CHARTS_DIR
+    / "02_semantic_concept_coverage.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+
+plt.close(fig)
+
+
+# =============================================================================
+# 34. CHARTS — CONCEPTS BY RESOLUTION
+# =============================================================================
+
+for bank in BANK_ORDER:
+
+    for status in RESOLUTION_ORDER:
+
+        temp = (
+            concept_by_resolution
+            .loc[
+                (
+                    concept_by_resolution[
+                        "bank"
+                    ] == bank
+                )
+                &
+                (
+                    concept_by_resolution[
+                        "resolution_status"
+                    ] == status
+                )
+            ]
+            .head(15)
+            .sort_values(
+                "percent_of_resolution_group",
+                ascending=True
+            )
+        )
+
+
+        if temp.empty:
+            continue
+
+
+        labels = (
+            temp["concept"]
+            .str.replace(
+                "_",
+                " ",
+                regex=False
+            )
+        )
+
+
+        fig, ax = plt.subplots(
+            figsize=(11, 8)
+        )
+
+
+        ax.barh(
+            labels,
+            temp[
+                "percent_of_resolution_group"
+            ]
+        )
+
+
+        ax.set_title(
+            f"Top Banking Concepts — {bank} — {status}"
+        )
+
+        ax.set_xlabel(
+            "Percentage of Complaints in Resolution Group"
+        )
+
+        ax.set_ylabel(
+            "Concept"
+        )
+
+
+        fig.tight_layout()
+
+
+        safe_bank = re.sub(
+            r"[^a-z0-9]+",
+            "_",
+            matching_form(bank)
+        )
+
+        safe_status = re.sub(
+            r"[^a-z0-9]+",
+            "_",
+            matching_form(status)
+        )
+
+
+        fig.savefig(
+            CHARTS_DIR
+            / (
+                f"03_concepts_"
+                f"{safe_bank}_"
+                f"{safe_status}.png"
+            ),
+            dpi=300,
+            bbox_inches="tight"
+        )
+
+
+        plt.close(fig)
+
+
+# =============================================================================
+# 35. CREATE EXPLANATION FILE
+# =============================================================================
+
+explanations = [
+
+    {
+        "item":
+            "full_text",
+
+        "explanation":
+            "The original natural-language complaint. It is treated as the primary textual evidence but is not directly passed to LDA in this methodology."
+    },
+
+    {
+        "item":
+            "keywords",
+
+        "explanation":
+            "Source/platform-provided descriptors. They are treated as supporting semantic metadata and are not automatically accepted as topics."
+    },
+
+    {
+        "item":
+            "source_keyword_concepts",
+
+        "explanation":
+            "Controlled meaningful banking concepts mapped from source keywords. Generic terms such as talep, ödeme, kesinti, faiz, ekstre and iade alone are excluded."
+    },
+
+    {
+        "item":
+            "full_text_concepts",
+
+        "explanation":
+            "Specific banking concepts detected from the complete complaint text using the controlled concept dictionary."
+    },
+
+    {
+        "item":
+            "lda_concepts",
+
+        "explanation":
+            "Final Step 4 topic-modeling representation created by combining controlled concepts from keywords and full_text."
+    },
+
+    {
+        "item":
+            "Money amounts",
+
+        "explanation":
+            "Specific amounts such as 1000 TL are not treated as topic concepts because the amount does not independently identify the complaint subject."
+    },
+
+    {
+        "item":
+            "Generic standalone terms",
+
+        "explanation":
+            "Terms such as işlem, hesap, ödeme, kesinti, faiz, ekstre, iade and iptal are not retained alone. More specific forms such as kart_aidatı, aidat_iadesi, kredi_faizi and otomatik_ödeme may be retained."
+    },
+
+    {
+        "item":
+            "lda_eligible",
+
+        "explanation":
+            f"A complaint is included in the primary LDA dataset when at least {MIN_LDA_CONCEPTS} unique meaningful concepts are detected."
+    },
+
+    {
+        "item":
+            "Resolution",
+
+        "explanation":
+            "Resolution status is preserved for later analysis but is never used to determine concept extraction."
+    },
+
+    {
+        "item":
+            "Step 5 text",
+
+        "explanation":
+            "Machine-learning text is prepared separately from the LDA concept representation. TF-IDF is not fitted during Step 3."
+    },
+]
+
+
+pd.DataFrame(
+    explanations
+).to_csv(
+    RESULTS_DIR
+    / "step3_explanations.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+
+# =============================================================================
+# 36. SAVE CONFIGURATION
+# =============================================================================
+
+config = {
+
+    "step":
+        3,
+
+    "method":
+        (
+            "Keywords-guided and full-text-supported "
+            "controlled semantic concept extraction"
+        ),
+
+    "analysis_period": {
+        "start": "2026-01-01",
+        "end": "2026-08-31",
+    },
+
+    "lda_input": {
+        "final_column":
+            "lda_concepts",
+
+        "raw_full_text_directly_used":
+            False,
+
+        "raw_keywords_directly_used":
+            False,
+
+        "keywords_role":
+            "supporting semantic metadata",
+
+        "full_text_role":
+            "primary textual evidence",
+
+        "final_representation":
+            "controlled banking concepts",
+
+        "minimum_concepts":
+            MIN_LDA_CONCEPTS,
+    },
+
+    "excluded_as_standalone_topics": [
+        "talep",
+        "yapamıyorum",
+        "işlem",
+        "hesap",
+        "banka",
+        "çalışan",
+        "sonuç",
+        "kesinti",
+        "ödeme",
+        "faiz",
+        "ekstre",
+        "iade",
+        "iptal edildi",
+        "money amounts",
+    ],
+
+    "stemming":
+        False,
+
+    "aggressive_suffix_stripping":
+        False,
+
+    "resolution_used_for_preprocessing":
+        False,
+
+    "inferential_statistics":
+        False,
+}
+
+
+with open(
+    RESULTS_DIR
+    / "step3_config.json",
+    "w",
+    encoding="utf-8"
+) as file:
+
+    json.dump(
+        config,
+        file,
+        ensure_ascii=False,
+        indent=4
+    )
+
+
+# =============================================================================
+# 37. PRINT QUALITY-CONTROL RESULTS
+# =============================================================================
+
+print(
+    "\n"
+    + "=" * 80
+)
+
+print(
+    "CONCEPT COVERAGE"
+)
+
+print(
+    "=" * 80
+)
+
+
+print(
+    coverage_summary.to_string(
+        index=False
+    )
+)
+
+
+print(
+    "\n"
+    + "=" * 80
+)
+
+print(
+    "CONCEPT COUNT SUMMARY"
+)
+
+print(
+    "=" * 80
+)
+
+
+print(
+    concept_count_summary.to_string(
+        index=False
+    )
+)
+
+
+for bank in BANK_ORDER:
+
+    print(
+        "\n"
+        + "=" * 80
+    )
+
+    print(
+        f"TOP 20 FINAL BANKING CONCEPTS — {bank}"
+    )
+
+    print(
+        "=" * 80
+    )
+
+
+    temp = (
+        concept_frequency
+        .loc[
+            concept_frequency[
+                "bank"
+            ] == bank
+        ]
+        .head(20)
+    )
+
+
+    if temp.empty:
+
+        print(
+            "No concepts found."
+        )
+
+    else:
+
+        print(
+            temp[
+                [
+                    "rank",
+                    "concept",
+                    "document_frequency_n",
+                    "percent_of_bank_complaints",
+                ]
+            ]
+            .to_string(
+                index=False
+            )
+        )
+
+
+# =============================================================================
+# 38. RANDOM MANUAL VALIDATION EXAMPLES
+# =============================================================================
+
+print(
+    "\n"
+    + "=" * 80
+)
+
+print(
+    "RANDOM MANUAL VALIDATION EXAMPLES"
+)
+
+print(
+    "=" * 80
+)
+
+
+sample_n = min(
+    15,
+    len(df)
+)
+
+
+if sample_n > 0:
+
+    sample = df.sample(
+        n=sample_n,
+        random_state=42
+    )
+
+
+    for _, row in sample.iterrows():
+
+        print(
+            "\nBANK:",
+            row["bank"]
+        )
+
+        print(
+            "FULL TEXT:",
+            str(row["full_text"])[:500]
+        )
+
+        print(
+            "SOURCE KEYWORDS:",
+            row["keywords"]
+        )
+
+        print(
+            "KEYWORD CONCEPTS:",
+            row["source_keyword_concepts"]
+        )
+
+        print(
+            "FULL-TEXT CONCEPTS:",
+            row["full_text_concepts"]
+        )
+
+        print(
+            "FINAL LDA CONCEPTS:",
+            row["lda_concepts"]
+        )
+
+        print(
+            "LDA ELIGIBLE:",
+            row["lda_eligible"]
+        )
+
+        print(
+            "-" * 80
+        )
+
+
+# =============================================================================
+# 39. FINAL SUMMARY
+# =============================================================================
+
+print(
+    "\n"
+    + "=" * 80
+)
+
+print(
+    "STEP 3 COMPLETED SUCCESSFULLY"
+)
+
+print(
+    "=" * 80
+)
+
+
+print(
+    f"\nTotal complaints: {len(df):,}"
+)
+
+
+print(
+    "Complaints with >= 1 meaningful concept: "
+    f"{int((df['lda_concept_count'] > 0).sum()):,}"
+)
+
+
+print(
+    f"Complaints with >= {MIN_LDA_CONCEPTS} concepts: "
+    f"{int(df['lda_eligible'].sum()):,}"
+)
+
+
+print(
+    "LDA eligibility rate: "
+    f"{df['lda_eligible'].mean() * 100:.2f}%"
+)
+
+
+print(
+    "\nMETHOD USED:"
+)
+
+
+print(
+    "full_text = primary textual evidence"
+)
+
+print(
+    "keywords = supporting semantic metadata"
+)
+
+print(
+    "lda_concepts = final controlled semantic representation"
+)
+
+
+print(
+    "\nIMPORTANT:"
+)
+
+print(
+    "Raw full_text is NOT directly used as the Step 4 LDA document."
+)
+
+print(
+    "Raw keywords are NOT directly used as the Step 4 LDA document."
+)
+
+print(
+    "Step 4 should use the 'lda_concepts' column."
+)
+
+print(
+    "Generic standalone expressions and monetary amounts are excluded."
+)
+
+print(
+    "Resolution status did not influence concept extraction."
+)
+
+print(
+    "No hypothesis tests were performed."
+)
+
+
+# =============================================================================
+# YOU WOULD FIND THE RESULT IN THE FOLLOWING FILES:
+#
+# PRIMARY DATASETS
+#
+# 1. results/step3/step3_analysis_dataset.csv
+#    Complete Step 3 dataset.
+#
+# 2. results/step3/step3_lda_dataset.csv
+#    PRIMARY INPUT FOR STEP 4.
+#
+#    Step 4 should use:
+#
+#        lda_concepts
+#
+#    rather than raw:
+#
+#        full_text
+#        keywords
+#
+# 3. results/step3/step3_ml_dataset.csv
+#    Conservative full-text representation for later Step 5.
+#
+#
+# QUALITY CONTROL
+#
+# 4. results/step3/step3_hybrid_concept_audit.csv
+#
+#    MOST IMPORTANT MANUAL VALIDATION FILE.
+#
+#    Compare:
+#
+#        full_text
+#        keywords
+#        source_keyword_concepts
+#        full_text_concepts
+#        lda_concepts
+#
+#
+# DESCRIPTIVE OUTPUTS
+#
+# 5. results/step3/step3_concept_coverage.csv
+#
+# 6. results/step3/step3_concept_count_summary.csv
+#
+# 7. results/step3/step3_concept_frequency.csv
+#
+# 8. results/step3/step3_concept_frequency_by_resolution.csv
+#
+#
+# DOCUMENTATION
+#
+# 9. results/step3/step3_explanations.csv
+#
+# 10. results/step3/step3_config.json
+#
+#
+# CHARTS
+#
+# 11. results/step3/charts/01_top_concepts_[BANK].png
+#
+# 12. results/step3/charts/02_semantic_concept_coverage.png
+#
+# 13. results/step3/charts/03_concepts_[BANK]_[RESOLUTION].png
+#
+# =============================================================================

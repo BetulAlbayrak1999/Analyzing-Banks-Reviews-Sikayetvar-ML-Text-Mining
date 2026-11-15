@@ -1,0 +1,4 @@
+﻿bank,n_total,n_valid_satisfaction,n_missing_or_invalid,mode_most_frequent,median,q1,q3,iqr,out_of_range_values
+VakıfBank,10078,5348,4730,1.0,1.0,1.0,5.0,4.0,0
+İş Bankası,6918,2978,3940,1.0,1.0,1.0,1.0,0.0,0
+Kuveyt Türk,2968,1390,1578,1.0,1.0,1.0,5.0,4.0,0

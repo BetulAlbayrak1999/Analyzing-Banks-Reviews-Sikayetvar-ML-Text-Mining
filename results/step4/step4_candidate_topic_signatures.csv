@@ -1,0 +1,45 @@
+﻿bank,k,topic_id,topic_signature
+VakıfBank,2,1,kredi kartı | kart aidatı | kart iptali | aidat iadesi | müşteri hizmetleri
+VakıfBank,2,2,mobil bankacılık | müşteri hizmetleri | ihtiyaç kredisi | taksitlendirme | maaş hesabı
+VakıfBank,8,1,banka kartı | kredi kartı | yatırım hesabı | müşteri hizmetleri | sanal kart
+VakıfBank,8,2,maaş hesabı | kredi başvurusu | mobil bankacılık | ihtiyaç kredisi | hesap blokesi
+VakıfBank,8,3,müşteri temsilcisi | ihtiyaç kredisi | hayat sigortası | mobil bankacılık | ücret iadesi
+VakıfBank,8,4,taksitlendirme | kredi kartı | icra takibi | para iadesi | müşteri hizmetleri
+VakıfBank,8,5,hesap kapatma | atm para yatırma | müşteri hizmetleri | pos işlemi | kredi kartı
+VakıfBank,8,6,kart iptali | kredi kartı | kart aidatı | worldpuan | müşteri hizmetleri
+VakıfBank,8,7,kart aidatı | kredi kartı | aidat iadesi | müşteri hizmetleri | otomatik ödeme
+VakıfBank,8,8,mobil bankacılık | müşteri hizmetleri | kredi kartı | ihtiyaç kredisi | internet bankacılığı
+İş Bankası,2,1,mobil bankacılık | taksitlendirme | maaş hesabı | müşteri temsilcisi | hesap kapatma
+İş Bankası,2,2,kredi kartı | müşteri hizmetleri | kart aidatı | kart iptali | aidat iadesi
+İş Bankası,3,1,taksitlendirme | maaş hesabı | ihtiyaç kredisi | borç yapılandırma | icra takibi
+İş Bankası,3,2,kredi kartı | müşteri hizmetleri | kart aidatı | kart iptali | aidat iadesi
+İş Bankası,3,3,mobil bankacılık | hesap kapatma | otomatik ödeme | internet bankacılığı | fatura ödemesi
+İş Bankası,6,1,maaş hesabı | icra takibi | hesap blokesi | vadeli hesap | konut kredisi
+İş Bankası,6,2,kredi kartı | müşteri hizmetleri | kart aidatı | kart iptali | aidat iadesi
+İş Bankası,6,3,mobil bankacılık | hesap kapatma | otomatik ödeme | internet bankacılığı | fatura ödemesi
+İş Bankası,6,4,müşteri temsilcisi | kart limiti | ihtiyaç kredisi | mobil bankacılık | kredi başvurusu
+İş Bankası,6,5,banka kartı | atm para yatırma | para iadesi | şüpheli işlem | dolandırıcılık
+İş Bankası,6,6,taksitlendirme | ücret iadesi | borç yapılandırma | yasal takip | kart teslimatı
+Kuveyt Türk,2,1,kredi kartı | müşteri temsilcisi | müşteri hizmetleri | taksitlendirme | banka kartı
+Kuveyt Türk,2,2,mobil bankacılık | müşteri hizmetleri | para transferi | mobil giriş sorunu | para iadesi
+Kuveyt Türk,3,1,müşteri hizmetleri | kredi kartı | müşteri temsilcisi | mobil bankacılık | taksitlendirme
+Kuveyt Türk,3,2,mobil bankacılık | para transferi | para iadesi | atm para yatırma | mobil giriş sorunu
+Kuveyt Türk,3,3,banka kartı | kredi kartı | kart iptali | vadeli hesap | kart limiti
+Kuveyt Türk,4,1,müşteri temsilcisi | mobil bankacılık | müşteri hizmetleri | internet bankacılığı | şifre sorunu
+Kuveyt Türk,4,2,mobil bankacılık | müşteri hizmetleri | para transferi | para iadesi | eft transferi
+Kuveyt Türk,4,3,kredi kartı | mobil bankacılık | vadeli hesap | kart limiti | banka kartı
+Kuveyt Türk,4,4,kredi kartı | müşteri hizmetleri | taksitlendirme | banka kartı | hesap kapatma
+Kuveyt Türk,6,1,müşteri temsilcisi | kredi kartı | taksitlendirme | banka kartı | sanal kart
+Kuveyt Türk,6,2,para iadesi | atm para yatırma | altın hesabı | mobil bankacılık | taşıt kredisi
+Kuveyt Türk,6,3,kredi kartı | banka kartı | kart iptali | vadeli hesap | kart limiti
+Kuveyt Türk,6,4,kredi kartı | müşteri hizmetleri | taksitlendirme | mobil bankacılık | banka kartı
+Kuveyt Türk,6,5,müşteri hizmetleri | mobil bankacılık | müşteri temsilcisi | para transferi | şifre sorunu
+Kuveyt Türk,6,6,hesap kapatma | müşteri hizmetleri | otomatik ödeme | fatura ödemesi | kart teslimatı
+Kuveyt Türk,8,1,müşteri temsilcisi | müşteri hizmetleri | kredi kartı | sanal kart | banka kartı
+Kuveyt Türk,8,2,para iadesi | mobil bankacılık | altın hesabı | kart teslimatı | döviz kuru
+Kuveyt Türk,8,3,banka kartı | kredi kartı | müşteri hizmetleri | vadeli hesap | kart iptali
+Kuveyt Türk,8,4,kredi kartı | taksitlendirme | müşteri hizmetleri | mobil bankacılık | kart aidatı
+Kuveyt Türk,8,5,müşteri hizmetleri | mobil bankacılık | para transferi | müşteri temsilcisi | eft transferi
+Kuveyt Türk,8,6,hesap kapatma | kredi kartı | otomatik ödeme | fatura ödemesi | izinsiz işlem
+Kuveyt Türk,8,7,mobil bankacılık | müşteri temsilcisi | internet bankacılığı | şifre sorunu | mobil giriş sorunu
+Kuveyt Türk,8,8,kredi kartı | müşteri hizmetleri | atm para yatırma | borç yapılandırma | kart limiti

@@ -1,0 +1,45 @@
+﻿bank,k,topic_id,topic_signature,dominant_complaint_n,dominant_complaint_percent,small_topic_warning
+VakıfBank,2,1,kredi kartı | kart aidatı | kart iptali | aidat iadesi | müşteri hizmetleri,3425,61.61180068357618,False
+VakıfBank,2,2,mobil bankacılık | müşteri hizmetleri | ihtiyaç kredisi | taksitlendirme | maaş hesabı,2134,38.388199316423815,False
+VakıfBank,8,1,banka kartı | kredi kartı | yatırım hesabı | müşteri hizmetleri | sanal kart,149,2.6803381903220003,True
+VakıfBank,8,2,maaş hesabı | kredi başvurusu | mobil bankacılık | ihtiyaç kredisi | hesap blokesi,429,7.717215326497572,False
+VakıfBank,8,3,müşteri temsilcisi | ihtiyaç kredisi | hayat sigortası | mobil bankacılık | ücret iadesi,666,11.980572045331893,False
+VakıfBank,8,4,taksitlendirme | kredi kartı | icra takibi | para iadesi | müşteri hizmetleri,698,12.556215146609102,False
+VakıfBank,8,5,hesap kapatma | atm para yatırma | müşteri hizmetleri | pos işlemi | kredi kartı,219,3.939557474365893,False
+VakıfBank,8,6,kart iptali | kredi kartı | kart aidatı | worldpuan | müşteri hizmetleri,727,13.077891707141573,False
+VakıfBank,8,7,kart aidatı | kredi kartı | aidat iadesi | müşteri hizmetleri | otomatik ödeme,1477,26.569526893326138,False
+VakıfBank,8,8,mobil bankacılık | müşteri hizmetleri | kredi kartı | ihtiyaç kredisi | internet bankacılığı,1194,21.478683216405827,False
+İş Bankası,2,1,mobil bankacılık | taksitlendirme | maaş hesabı | müşteri temsilcisi | hesap kapatma,659,14.448585836439376,False
+İş Bankası,2,2,kredi kartı | müşteri hizmetleri | kart aidatı | kart iptali | aidat iadesi,3902,85.55141416356062,False
+İş Bankası,3,1,taksitlendirme | maaş hesabı | ihtiyaç kredisi | borç yapılandırma | icra takibi,208,4.560403420302565,False
+İş Bankası,3,2,kredi kartı | müşteri hizmetleri | kart aidatı | kart iptali | aidat iadesi,4128,90.5064678798509,False
+İş Bankası,3,3,mobil bankacılık | hesap kapatma | otomatik ödeme | internet bankacılığı | fatura ödemesi,225,4.933128699846525,False
+İş Bankası,6,1,maaş hesabı | icra takibi | hesap blokesi | vadeli hesap | konut kredisi,59,1.2935759701819776,True
+İş Bankası,6,2,kredi kartı | müşteri hizmetleri | kart aidatı | kart iptali | aidat iadesi,4081,89.47599210699408,False
+İş Bankası,6,3,mobil bankacılık | hesap kapatma | otomatik ödeme | internet bankacılığı | fatura ödemesi,158,3.4641525981144485,False
+İş Bankası,6,4,müşteri temsilcisi | kart limiti | ihtiyaç kredisi | mobil bankacılık | kredi başvurusu,114,2.499451874588906,True
+İş Bankası,6,5,banka kartı | atm para yatırma | para iadesi | şüpheli işlem | dolandırıcılık,82,1.7978513483885115,True
+İş Bankası,6,6,taksitlendirme | ücret iadesi | borç yapılandırma | yasal takip | kart teslimatı,67,1.4689761017320764,True
+Kuveyt Türk,2,1,kredi kartı | müşteri temsilcisi | müşteri hizmetleri | taksitlendirme | banka kartı,1014,86.44501278772378,False
+Kuveyt Türk,2,2,mobil bankacılık | müşteri hizmetleri | para transferi | mobil giriş sorunu | para iadesi,159,13.554987212276215,False
+Kuveyt Türk,3,1,müşteri hizmetleri | kredi kartı | müşteri temsilcisi | mobil bankacılık | taksitlendirme,1026,87.46803069053708,False
+Kuveyt Türk,3,2,mobil bankacılık | para transferi | para iadesi | atm para yatırma | mobil giriş sorunu,82,6.990622335890878,False
+Kuveyt Türk,3,3,banka kartı | kredi kartı | kart iptali | vadeli hesap | kart limiti,65,5.541346973572037,False
+Kuveyt Türk,4,1,müşteri temsilcisi | mobil bankacılık | müşteri hizmetleri | internet bankacılığı | şifre sorunu,287,24.467178175618074,False
+Kuveyt Türk,4,2,mobil bankacılık | müşteri hizmetleri | para transferi | para iadesi | eft transferi,155,13.213981244671782,False
+Kuveyt Türk,4,3,kredi kartı | mobil bankacılık | vadeli hesap | kart limiti | banka kartı,146,12.446717817561808,False
+Kuveyt Türk,4,4,kredi kartı | müşteri hizmetleri | taksitlendirme | banka kartı | hesap kapatma,585,49.87212276214834,False
+Kuveyt Türk,6,1,müşteri temsilcisi | kredi kartı | taksitlendirme | banka kartı | sanal kart,139,11.84995737425405,False
+Kuveyt Türk,6,2,para iadesi | atm para yatırma | altın hesabı | mobil bankacılık | taşıt kredisi,48,4.092071611253197,False
+Kuveyt Türk,6,3,kredi kartı | banka kartı | kart iptali | vadeli hesap | kart limiti,134,11.423699914748509,False
+Kuveyt Türk,6,4,kredi kartı | müşteri hizmetleri | taksitlendirme | mobil bankacılık | banka kartı,357,30.434782608695656,False
+Kuveyt Türk,6,5,müşteri hizmetleri | mobil bankacılık | müşteri temsilcisi | para transferi | şifre sorunu,393,33.50383631713555,False
+Kuveyt Türk,6,6,hesap kapatma | müşteri hizmetleri | otomatik ödeme | fatura ödemesi | kart teslimatı,102,8.695652173913043,False
+Kuveyt Türk,8,1,müşteri temsilcisi | müşteri hizmetleri | kredi kartı | sanal kart | banka kartı,212,18.073316283034956,False
+Kuveyt Türk,8,2,para iadesi | mobil bankacılık | altın hesabı | kart teslimatı | döviz kuru,33,2.813299232736573,True
+Kuveyt Türk,8,3,banka kartı | kredi kartı | müşteri hizmetleri | vadeli hesap | kart iptali,132,11.253196930946292,False
+Kuveyt Türk,8,4,kredi kartı | taksitlendirme | müşteri hizmetleri | mobil bankacılık | kart aidatı,281,23.955669224211423,False
+Kuveyt Türk,8,5,müşteri hizmetleri | mobil bankacılık | para transferi | müşteri temsilcisi | eft transferi,162,13.810741687979538,False
+Kuveyt Türk,8,6,hesap kapatma | kredi kartı | otomatik ödeme | fatura ödemesi | izinsiz işlem,74,6.308610400682012,False
+Kuveyt Türk,8,7,mobil bankacılık | müşteri temsilcisi | internet bankacılığı | şifre sorunu | mobil giriş sorunu,173,14.74850809889173,False
+Kuveyt Türk,8,8,kredi kartı | müşteri hizmetleri | atm para yatırma | borç yapılandırma | kart limiti,106,9.036658141517478,False

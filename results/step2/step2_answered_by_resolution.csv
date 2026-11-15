@@ -1,0 +1,13 @@
+﻿bank,resolution_status,answered_status,count,percent_within_resolution_group,resolution_group_n
+VakıfBank,Çözülmedi,Not answered,0,0.0,7794
+VakıfBank,Çözülmedi,Answered,7794,100.0,7794
+VakıfBank,Çözüldü,Not answered,539,23.59894921190893,2284
+VakıfBank,Çözüldü,Answered,1745,76.40105078809107,2284
+İş Bankası,Çözülmedi,Not answered,6426,99.9844406410456,6427
+İş Bankası,Çözülmedi,Answered,1,0.015559358954411079,6427
+İş Bankası,Çözüldü,Not answered,491,100.0,491
+İş Bankası,Çözüldü,Answered,0,0.0,491
+Kuveyt Türk,Çözülmedi,Not answered,511,20.415501398322014,2503
+Kuveyt Türk,Çözülmedi,Answered,1992,79.58449860167799,2503
+Kuveyt Türk,Çözüldü,Not answered,229,49.24731182795699,465
+Kuveyt Türk,Çözüldü,Answered,236,50.752688172043015,465

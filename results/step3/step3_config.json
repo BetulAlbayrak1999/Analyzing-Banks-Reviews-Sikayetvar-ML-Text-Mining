@@ -1,0 +1,37 @@
+{
+    "step": 3,
+    "method": "Keywords-guided and full-text-supported controlled semantic concept extraction",
+    "analysis_period": {
+        "start": "2026-01-01",
+        "end": "2026-08-31"
+    },
+    "lda_input": {
+        "final_column": "lda_concepts",
+        "raw_full_text_directly_used": false,
+        "raw_keywords_directly_used": false,
+        "keywords_role": "supporting semantic metadata",
+        "full_text_role": "primary textual evidence",
+        "final_representation": "controlled banking concepts",
+        "minimum_concepts": 2
+    },
+    "excluded_as_standalone_topics": [
+        "talep",
+        "yapamıyorum",
+        "işlem",
+        "hesap",
+        "banka",
+        "çalışan",
+        "sonuç",
+        "kesinti",
+        "ödeme",
+        "faiz",
+        "ekstre",
+        "iade",
+        "iptal edildi",
+        "money amounts"
+    ],
+    "stemming": false,
+    "aggressive_suffix_stripping": false,
+    "resolution_used_for_preprocessing": false,
+    "inferential_statistics": false
+}

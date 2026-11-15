@@ -1,0 +1,13 @@
+﻿bank,variable,n_total,n_available,n_missing,availability_percent,median_character_length
+VakıfBank,title,10078,9539,539,94.65171661,66
+VakıfBank,full_text,10078,9535,543,94.6120262,956
+VakıfBank,description_preview,10078,9368,710,92.95495138,300
+VakıfBank,keywords,10078,9539,539,94.65171661,134
+İş Bankası,title,6918,6707,211,96.94998554,66
+İş Bankası,full_text,6918,6700,218,96.84880023,970
+İş Bankası,description_preview,6918,6654,264,96.18386817,300
+İş Bankası,keywords,6918,6707,211,96.94998554,138
+Kuveyt Türk,title,2968,2787,181,93.90161725,68
+Kuveyt Türk,full_text,2968,2781,187,93.69946092,969
+Kuveyt Türk,description_preview,2968,2724,244,91.77897574,300
+Kuveyt Türk,keywords,2968,2783,185,93.76684636,119

@@ -1,76 +1,325 @@
-# config.py — Proje Yapılandırması
-# Bankacılık Sektörü Müşteri Şikayet Analizi — 2026
+# -*- coding: utf-8 -*-
 
-# ----------------------------------------------------------
-# VERİ DOSYALARI
-# ----------------------------------------------------------
+"""
+=====================================================================
+MERKEZİ PROJE YAPILANDIRMASI
+=====================================================================
+
+Bankacılık Şikayet Analizi
+
+Veri Kaynağı:
+    Şikayetvar
+
+Veri Dönemi:
+    01.01.2026 – 31.08.2026
+
+Bankalar:
+    VakıfBank
+    İş Bankası
+    Kuveyt Türk
+=====================================================================
+"""
+
+
+# =====================================================================
+# GENEL
+# =====================================================================
+
+RANDOM_STATE = 42
+
+
+# =====================================================================
+# ANALİZ DÖNEMİ
+# =====================================================================
+
+ANALIZ_BASLANGIC = "2026-01-01"
+
+ANALIZ_BITIS = "2026-08-31"
+
+ANALIZ_DONEMI = "Ocak–Ağustos 2026"
+
+
+# =====================================================================
+# HAM VERİ DOSYALARI
+# =====================================================================
+
+# Yalnızca "_new.csv" veri setleri kullanılacaktır.
+
 VERI_DOSYALARI = {
-    "VakifBank":   "data/raw/sikayetvar_vakifbank.csv",
-    "IsBank":      "data/raw/sikayetvar_isbank.csv",
-    "KuveytTurk":  "data/raw/sikayetvar_kuveyt_turk.csv",
+
+    "VakifBank":
+        "data/raw/vakifbank_2026_new.csv",
+
+    "IsBank":
+        "data/raw/is-bankasi_2026_new.csv",
+
+    "KuveytTurk":
+        "data/raw/kuveyt-turk_2026_new.csv",
 }
 
-# Grafik başlıklarında kullanılacak Türkçe adlar
+
+BIRLESIK_HAM_VERI = (
+    "data/processed/"
+    "veri_ham_birlesmis.csv"
+)
+
+
+EDA_VERI = (
+    "data/processed/"
+    "veri_eda.csv"
+)
+
+
+TEMIZ_VERI = (
+    "data/processed/"
+    "veri_temiz.csv"
+)
+
+
+LDA_VERI = (
+    "data/processed/"
+    "veri_lda.csv"
+)
+
+
+# =====================================================================
+# BANKA TANIMLARI
+# =====================================================================
+
 BANKA_ADLARI = {
-    "VakifBank":   "VakıfBank",
-    "IsBank":      "İşBankası",
-    "KuveytTurk":  "Kuveyt Türk",
+
+    "VakifBank":
+        "VakıfBank",
+
+    "IsBank":
+        "İş Bankası",
+
+    "KuveytTurk":
+        "Kuveyt Türk",
 }
 
-# Renk paleti
-BANKA_RENKLERI = {
-    "VakifBank":   "#1565C0",   # Koyu mavi
-    "IsBank":      "#B71C1C",   # Koyu kırmızı
-    "KuveytTurk":  "#1B5E20",   # Koyu yeşil
-}
 
-# ----------------------------------------------------------
-# MERKEZİ EĞILIM POLİTİKASI
-# ----------------------------------------------------------
-# Satisfaction (1-5) dağılımı üç bankada da güçlü biçimde
-# çarpık (skewed):  1 → çok yüksek, 2-3 → çok düşük.
-# Bu nedenle:
-#   ✗ YANLIŞ → ortalama (mean):  aykırı değerlere duyarlı
-#   ✓ DOĞRU  → medyan:           çarpık dağılımda güvenilir
-#
-# Kural: satisfaction içeren HER hesaplamada medyan kullan.
-MERKEZI_EGILIM = "median"   # "mean" KULLANMA
+BANKA_SIRASI = [
 
-# ----------------------------------------------------------
-# LDA PARAMETRELERİ
-# ----------------------------------------------------------
-LDA_KONU_ARALIK  = (3, 11)   # k=3'ten k=10'a kadar aranır
-LDA_PASSES       = 20
-LDA_ITERATIONS   = 100
-LDA_ALPHA        = "auto"
-LDA_ETA          = "auto"
-MIN_KELIME_FREQ  = 3         # Sözlükte en az 3 belgede geçmeli
-MAX_KELIME_ORAN  = 0.85      # Belgelerinin %85'inden fazlasında geçen → çıkar
+    "VakifBank",
+    "IsBank",
+    "KuveytTurk",
+]
 
-# ----------------------------------------------------------
-# MAKİNE ÖĞRENMESİ PARAMETRELERİ
-# ----------------------------------------------------------
-TEST_BOYUTU      = 0.20      # %80 eğitim / %20 test
-RANDOM_STATE     = 42
-CV_FOLD          = 5         # Çapraz doğrulama k-katı
-H3_ESIK          = 0.70      # H3 hipotezi: %70 accuracy eşiği
 
-# TF-IDF
-TFIDF_MAX_FEATURES = 10_000
-TFIDF_NGRAM        = (1, 2)  # Unigram + bigram
+# =====================================================================
+# TEMEL DEĞİŞKENLER
+# =====================================================================
 
-# ----------------------------------------------------------
+ID_COLUMN = "id"
+
+DATE_COLUMN = "date"
+
+TEXT_COLUMN = "full_text"
+
+TITLE_COLUMN = "title"
+
+TARGET_COLUMN = "is_resolved"
+
+SATISFACTION_COLUMN = "satisfaction"
+
+VIEW_COLUMN = "view_count"
+
+REPLY_COLUMN = "company_reply"
+
+KEYWORD_COLUMN = "keywords"
+
+
+# =====================================================================
 # HEDEF DEĞİŞKEN
-# ----------------------------------------------------------
-HEDEF_DEGISKEN = "is_resolved"
-POZITIF_SINIF  = "Çözüldü"      # Binary: 1
-NEGATIF_SINIF  = "Bilinmiyor"   # Binary: 0
+# =====================================================================
 
-# ----------------------------------------------------------
-# DOSYA YOLLARI
-# ----------------------------------------------------------
-STOP_WORDS_DOSYA  = "data/turkce_stop_words.txt"
-CIKTI_MODELLER    = "models/"
-CIKTI_FIGURLER    = "results/figures/"
-CIKTI_RAPORLAR    = "results/reports/"
-CIKTI_LDA         = "results/lda/"
+POSITIVE_CLASS = "Çözüldü"
+
+NEGATIVE_CLASS = "Çözülmedi"
+
+
+TARGET_MAP = {
+
+    "Çözülmedi": 0,
+
+    "Çözüldü": 1,
+}
+
+
+# =====================================================================
+# SATISFACTION
+# =====================================================================
+
+SATISFACTION_MIN = 1
+
+SATISFACTION_MAX = 5
+
+
+# Satisfaction ordinal 1–5 değişkenidir.
+# Ana betimleyici ölçüler:
+#     Medyan
+#     IQR
+
+SATISFACTION_PRIMARY_SUMMARY = "median"
+
+
+# =====================================================================
+# METİN ÖN İŞLEME
+# =====================================================================
+
+NLTK_STOPWORDS_FILE = (
+    "data/resources/"
+    "stopwords_nltk_tr.txt"
+)
+
+
+CUSTOM_STOPWORDS_FILE = (
+    "data/resources/"
+    "stopwords_custom_tr.txt"
+)
+
+
+MIN_TOKEN_LENGTH = 2
+
+MIN_DOCUMENT_TOKENS = 3
+
+
+# =====================================================================
+# LDA
+# =====================================================================
+
+LDA_KONU_MIN = 3
+
+LDA_KONU_MAX = 10
+
+
+LDA_KONU_ARALIK = range(
+    LDA_KONU_MIN,
+    LDA_KONU_MAX + 1,
+)
+
+
+LDA_PASSES = 20
+
+LDA_ITERATIONS = 100
+
+LDA_ALPHA = "auto"
+
+LDA_ETA = "auto"
+
+
+MIN_KELIME_FREQ = 3
+
+MAX_KELIME_ORAN = 0.85
+
+
+# =====================================================================
+# TF-IDF
+# =====================================================================
+
+TFIDF_MAX_FEATURES = 10000
+
+TFIDF_NGRAM_RANGE = (
+    1,
+    2,
+)
+
+TFIDF_MIN_DF = 2
+
+TFIDF_MAX_DF = 0.95
+
+
+# =====================================================================
+# MACHINE LEARNING
+# =====================================================================
+
+TEST_SIZE = 0.20
+
+CV_FOLD = 5
+
+
+ML_MODELLERI = [
+
+    "Logistic Regression",
+
+    "Random Forest",
+
+    "Linear SVM",
+]
+
+
+# =====================================================================
+# META FEATURES
+# =====================================================================
+
+# Bu değişkenler ADIM 5'te ayrıca değerlendirilecektir.
+#
+# Özellikle view_count ve company_reply zaman içinde oluşabildiğinden,
+# tahmin senaryosuna göre leakage riski kontrol edilmelidir.
+
+ADAY_META_FEATURES = [
+
+    "token_uzunluk",
+
+    "view_count",
+
+    "company_reply",
+]
+
+
+# =====================================================================
+# POTANSİYEL TARGET LEAKAGE
+# =====================================================================
+
+# Bu sütunlar çözüm sonucunu veya çözüm sonrası süreci
+# doğrudan/dolaylı biçimde içerebilir.
+#
+# Resolution prediction modeline otomatik olarak verilmez.
+
+POTANSIYEL_LEAKAGE_COLUMNS = [
+
+    "resolve_status_code",
+
+    "resolution_type",
+
+    "stage",
+
+    "answered",
+
+    "company_reply_count",
+]
+
+
+# =====================================================================
+# ÇIKTI KLASÖRLERİ
+# =====================================================================
+
+CIKTI_FIGURLER = (
+    "results/figures/"
+)
+
+
+CIKTI_RAPORLAR = (
+    "results/reports/"
+)
+
+
+CIKTI_LDA = (
+    "results/lda/"
+)
+
+
+CIKTI_ML = (
+    "results/ml/"
+)
+
+
+MODEL_LDA = (
+    "models/lda/"
+)
+
+
+MODEL_ML = (
+    "models/ml/"
+)

@@ -1,0 +1,78 @@
+{
+    "analysis_period": {
+        "start": "2026-01-01",
+        "end": "2026-08-31",
+        "label": "January–August 2026"
+    },
+    "random_state": 42,
+    "data_files": {
+        "VakifBank": "data\\raw\\vakifbank_2026_new.csv",
+        "IsBank": "data\\raw\\is-bankasi_2026_new.csv",
+        "KuveytTurk": "data\\raw\\kuveyt-turk_2026_new.csv"
+    },
+    "approved_source_columns": [
+        "operator",
+        "id",
+        "date",
+        "date_raw",
+        "username",
+        "title",
+        "full_text",
+        "company_reply",
+        "is_resolved",
+        "satisfaction",
+        "description_preview",
+        "keywords",
+        "view_count",
+        "url",
+        "datetime_created",
+        "datetime_modified",
+        "resolve_status_code",
+        "resolution_type",
+        "thanked",
+        "answered",
+        "member_followups",
+        "comment_count",
+        "collection",
+        "brand_tags",
+        "member_city",
+        "has_photo",
+        "has_video",
+        "has_doc",
+        "attachment_count",
+        "hidden"
+    ],
+    "number_of_approved_source_columns": 30,
+    "target": {
+        "column": "is_resolved",
+        "positive_class": "Çözüldü",
+        "negative_class": "Çözülmedi",
+        "mapping": {
+            "Çözülmedi": 0,
+            "Çözüldü": 1
+        }
+    },
+    "satisfaction": {
+        "measurement_level": "ordinal",
+        "valid_min": 1,
+        "valid_max": 5,
+        "most_frequent_statistic": "mode",
+        "central_ordered_statistic": "median",
+        "dispersion_statistic": "IQR",
+        "mean_as_primary_summary": false
+    },
+    "step1_text_processing": {
+        "cleaning": false,
+        "stemming": false,
+        "lemmatization": false,
+        "stopword_removal": false,
+        "keywords_modified": false,
+        "full_text_modified": false
+    },
+    "notes": [
+        "Step 1 performs validation and quality control only.",
+        "The original full_text and keywords variables are preserved.",
+        "Company-response variables are not assumed to be valid prediction-time features.",
+        "No inferential hypothesis test is performed in Step 1."
+    ]
+}

@@ -1,0 +1,201 @@
+================================================================================
+STEP 1 — DATA PREPARATION AND VALIDATION
+================================================================================
+
+Analysis period: 2026-01-01 – 2026-08-31
+Approved source variables: 30
+
+================================================================================
+1. READING DATASETS
+================================================================================
+
+--- VakıfBank ---
+Raw rows    : 10,078
+Raw columns : 30
+Schema check : ✓ all 30 approved columns found
+Invalid/unparsed dates : 0
+Outside analysis period: 0
+Rows retained          : 10,078
+
+--- İş Bankası ---
+Raw rows    : 6,918
+Raw columns : 30
+Schema check : ✓ all 30 approved columns found
+Invalid/unparsed dates : 0
+Outside analysis period: 0
+Rows retained          : 6,918
+
+--- Kuveyt Türk ---
+Raw rows    : 2,968
+Raw columns : 30
+Schema check : ✓ all 30 approved columns found
+Invalid/unparsed dates : 0
+Outside analysis period: 0
+Rows retained          : 2,968
+
+================================================================================
+2. COMBINED DATASET
+================================================================================
+Total observations: 19,964
+Number of banks   : 3
+
+================================================================================
+3. DUPLICATE VALIDATION
+================================================================================
+VakıfBank       exact duplicate rows = 0; rows with duplicate ID = 0
+İş Bankası      exact duplicate rows = 0; rows with duplicate ID = 0
+Kuveyt Türk     exact duplicate rows = 0; rows with duplicate ID = 0
+
+================================================================================
+4. MISSING VALUE ANALYSIS
+================================================================================
+
+id:
+  VakıfBank       0.00% missing
+  İş Bankası      0.00% missing
+  Kuveyt Türk     0.00% missing
+
+date:
+  VakıfBank       0.00% missing
+  İş Bankası      0.00% missing
+  Kuveyt Türk     0.00% missing
+
+full_text:
+  VakıfBank       5.39% missing
+  İş Bankası      3.15% missing
+  Kuveyt Türk     6.30% missing
+
+is_resolved:
+  VakıfBank       0.00% missing
+  İş Bankası      0.00% missing
+  Kuveyt Türk     0.00% missing
+
+satisfaction:
+  VakıfBank       46.93% missing
+  İş Bankası      56.95% missing
+  Kuveyt Türk     53.17% missing
+
+keywords:
+  VakıfBank       5.35% missing
+  İş Bankası      3.05% missing
+  Kuveyt Türk     6.23% missing
+
+================================================================================
+5. RESOLUTION TARGET VALIDATION
+================================================================================
+
+VakıfBank
+  Valid targets   : 10,078
+  Invalid/missing : 0
+
+İş Bankası
+  Valid targets   : 6,918
+  Invalid/missing : 0
+
+Kuveyt Türk
+  Valid targets   : 2,968
+  Invalid/missing : 0
+
+================================================================================
+6. SATISFACTION VALIDATION
+================================================================================
+
+VakıfBank
+  Valid satisfaction : 5,348
+  Mode               : 1.0
+  Median             : 1.0
+  IQR                : 4.0
+
+İş Bankası
+  Valid satisfaction : 2,978
+  Mode               : 1.0
+  Median             : 1.0
+  IQR                : 0.0
+
+Kuveyt Türk
+  Valid satisfaction : 1,390
+  Mode               : 1.0
+  Median             : 1.0
+  IQR                : 4.0
+
+================================================================================
+7. TEXT AND KEYWORD AVAILABILITY
+================================================================================
+VakıfBank       title                  available = 9,539
+VakıfBank       full_text              available = 9,535
+VakıfBank       description_preview    available = 9,368
+VakıfBank       keywords               available = 9,539
+İş Bankası      title                  available = 6,707
+İş Bankası      full_text              available = 6,700
+İş Bankası      description_preview    available = 6,654
+İş Bankası      keywords               available = 6,707
+Kuveyt Türk     title                  available = 2,787
+Kuveyt Türk     full_text              available = 2,781
+Kuveyt Türk     description_preview    available = 2,724
+Kuveyt Türk     keywords               available = 2,783
+
+================================================================================
+8. COMPANY RESPONSE VARIABLE VALIDATION
+================================================================================
+
+VakıfBank
+  company_reply available : 9,539
+  answered=True            : 9,539
+  answered=False           : 0
+
+İş Bankası
+  company_reply available : 1
+  answered=True            : 1
+  answered=False           : 6,706
+
+Kuveyt Türk
+  company_reply available : 2,228
+  answered=True            : 2,228
+  answered=False           : 559
+
+================================================================================
+10. BOOLEAN VARIABLE CHECK
+================================================================================
+
+thanked:
+  False: 17,217
+  True: 1,816
+  nan: 931
+
+answered:
+  True: 11,768
+  False: 7,265
+  nan: 931
+
+has_photo:
+  False: 18,656
+  nan: 931
+  True: 377
+
+has_video:
+  False: 18,973
+  nan: 931
+  True: 60
+
+has_doc:
+  False: 16,659
+  True: 2,374
+  nan: 931
+
+hidden:
+  False: 19,033
+  nan: 931
+
+================================================================================
+11. FINAL DATASET SUMMARY
+================================================================================
+
+       bank  n_complaints  valid_resolution_n  valid_satisfaction_n  full_text_available_n  keywords_available_n   date_min   date_max
+  VakıfBank         10078               10078                  5348                   9535                  9539 2026-01-01 2026-08-31
+ İş Bankası          6918                6918                  2978                   6700                  6707 2026-01-01 2026-08-31
+Kuveyt Türk          2968                2968                  1390                   2781                  2783 2026-01-01 2026-08-31
+
+================================================================================
+12. SAVING STEP 1 OUTPUTS
+================================================================================
+Saved: data\processed\veri_step1_base.csv

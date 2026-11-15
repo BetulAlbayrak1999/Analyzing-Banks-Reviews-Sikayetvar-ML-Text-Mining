@@ -1,0 +1,4 @@
+﻿bank,source_file,raw_rows,raw_columns,approved_source_columns,invalid_dates,outside_analysis_period,rows_after_date_filter
+VakıfBank,data\raw\vakifbank_2026_new.csv,10078,30,30,0,0,10078
+İş Bankası,data\raw\is-bankasi_2026_new.csv,6918,30,30,0,0,6918
+Kuveyt Türk,data\raw\kuveyt-turk_2026_new.csv,2968,30,30,0,0,2968

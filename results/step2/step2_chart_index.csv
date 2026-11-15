@@ -1,0 +1,18 @@
+﻿source_csv,chart_file,chart_purpose
+step2_complaints_by_bank.csv,01_complaints_by_bank.png,Compare total complaint volume across banks.
+step2_resolution_summary.csv,02_resolution_summary_by_bank.png,Compare resolved and unresolved percentages across banks.
+step2_monthly_complaints.csv,03_monthly_complaints.png,Show monthly complaint trends for the three banks.
+step2_monthly_resolution.csv,04_monthly_resolution_[BANK].png,Show monthly resolved/unresolved percentages separately for each bank.
+step2_satisfaction_frequency_by_bank.csv,05_satisfaction_frequency_by_bank.png,Compare complete ordinal satisfaction distributions across banks.
+step2_satisfaction_summary_by_bank.csv,06_satisfaction_summary_by_bank.png,Show median satisfaction and Q1-Q3 interval by bank.
+step2_satisfaction_by_resolution.csv,07_satisfaction_by_resolution.png,Compare median satisfaction between resolved and unresolved complaints.
+step2_resolution_x_satisfaction.csv,08_resolution_x_satisfaction_[BANK].png,Compare complete satisfaction distributions between resolved and unresolved complaints.
+step2_answered_summary.csv,09_answered_summary.png,Compare Answered and Not answered complaint percentages across banks.
+step2_answered_source_audit.csv,10_answered_source_audit.png,Visualize original answered-field data quality.
+step2_answered_by_resolution.csv,11_answered_by_resolution_[BANK].png,Compare answer status within resolved and unresolved complaint groups.
+step2_company_reply_summary.csv,12_company_reply_summary.png,Compare company-reply text availability across banks.
+step2_company_reply_by_resolution.csv,13_company_reply_by_resolution_[BANK].png,Compare company-reply availability between resolved and unresolved complaints.
+step2_keyword_availability.csv,14_keyword_availability.png,Compare keyword-field availability across banks.
+step2_raw_keyword_frequency.csv,15_raw_keyword_frequency_[BANK].png,Show the 15 most frequent raw keyword-field values for each bank.
+step2_resolution_summary.csv,16_overall_resolution_counts.png,Show overall resolved versus unresolved complaint counts.
+step2_satisfaction_summary_by_bank.csv,17_missing_satisfaction_by_bank.png,Show missing/invalid satisfaction percentages by bank.

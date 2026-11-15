@@ -1,0 +1,349 @@
+﻿bank,resolution_status,rank,concept,document_frequency_n,resolution_group_n,percent_of_resolution_group
+VakıfBank,Çözülmedi,1,kredi_kartı,3235,7794,41.50628688734924
+VakıfBank,Çözülmedi,2,kart_aidatı,1468,7794,18.835001283038235
+VakıfBank,Çözülmedi,3,mobil_bankacılık,1200,7794,15.396458814472672
+VakıfBank,Çözülmedi,4,müşteri_hizmetleri,1104,7794,14.164742109314856
+VakıfBank,Çözülmedi,5,ihtiyaç_kredisi,743,7794,9.532974082627662
+VakıfBank,Çözülmedi,6,kart_iptali,719,7794,9.225044906338209
+VakıfBank,Çözülmedi,7,taksitlendirme,680,7794,8.724659994867848
+VakıfBank,Çözülmedi,8,aidat_iadesi,592,7794,7.595586348473185
+VakıfBank,Çözülmedi,9,maaş_hesabı,401,7794,5.144983320502951
+VakıfBank,Çözülmedi,10,atm_para_yatırma,281,7794,3.605337439055684
+VakıfBank,Çözülmedi,11,müşteri_temsilcisi,279,7794,3.5796766743648964
+VakıfBank,Çözülmedi,12,icra_takibi,247,7794,3.169104439312292
+VakıfBank,Çözülmedi,13,kredi_başvurusu,228,7794,2.9253271747498073
+VakıfBank,Çözülmedi,14,vadeli_hesap,227,7794,2.9124967924044136
+VakıfBank,Çözülmedi,15,internet_bankacılığı,226,7794,2.89966641005902
+VakıfBank,Çözülmedi,16,banka_kartı,223,7794,2.861175263022838
+VakıfBank,Çözülmedi,17,ücret_iadesi,200,7794,2.5660764690787787
+VakıfBank,Çözülmedi,18,hayat_sigortası,198,7794,2.5404157043879905
+VakıfBank,Çözülmedi,19,hesap_kapatma,194,7794,2.4890941750064153
+VakıfBank,Çözülmedi,20,konut_kredisi,168,7794,2.155504234026174
+VakıfBank,Çözülmedi,21,hesap_blokesi,161,7794,2.065691557608417
+VakıfBank,Çözülmedi,22,pos_işlemi,160,7794,2.052861175263023
+VakıfBank,Çözülmedi,23,kart_limiti,147,7794,1.8860662047729022
+VakıfBank,Çözülmedi,24,para_iadesi,130,7794,1.667949704901206
+VakıfBank,Çözülmedi,25,worldpuan,117,7794,1.5011547344110854
+VakıfBank,Çözülmedi,26,kredi_borcu,93,7794,1.193225558121632
+VakıfBank,Çözülmedi,27,para_transferi,92,7794,1.180395175776238
+VakıfBank,Çözülmedi,28,otomatik_ödeme,91,7794,1.1675647934308442
+VakıfBank,Çözülmedi,29,şüpheli_işlem,81,7794,1.0392609699769053
+VakıfBank,Çözülmedi,30,atm_para_çekme,69,7794,0.8852963818321785
+VakıfBank,Çözülmedi,31,borç_yapılandırma,68,7794,0.8724659994867847
+VakıfBank,Çözülmedi,32,yatırım_hesabı,64,7794,0.8211444701052092
+VakıfBank,Çözülmedi,33,mobil_giriş_sorunu,53,7794,0.6800102643058763
+VakıfBank,Çözülmedi,34,sms_doğrulama,47,7794,0.603027970233513
+VakıfBank,Çözülmedi,35,sanal_kart,46,7794,0.590197587888119
+VakıfBank,Çözülmedi,36,atm_para_sıkışması,45,7794,0.5773672055427251
+VakıfBank,Çözülmedi,37,kart_teslimatı,38,7794,0.4875545291249679
+VakıfBank,Çözülmedi,38,dolandırıcılık,35,7794,0.44906338208878627
+VakıfBank,Çözülmedi,39,haciz,33,7794,0.4234026173979984
+VakıfBank,Çözülmedi,40,yasal_takip,32,7794,0.4105722350526046
+VakıfBank,Çözülmedi,41,kredi_sigortası,30,7794,0.3849114703618168
+VakıfBank,Çözülmedi,42,izinsiz_işlem,28,7794,0.359250705671029
+VakıfBank,Çözülmedi,43,kart_şifresi,25,7794,0.32075955863484734
+VakıfBank,Çözülmedi,44,eft_transferi,25,7794,0.32075955863484734
+VakıfBank,Çözülmedi,45,vadesiz_hesap,25,7794,0.32075955863484734
+VakıfBank,Çözülmedi,46,fatura_ödemesi,24,7794,0.30792917628945343
+VakıfBank,Çözülmedi,47,altın_hesabı,23,7794,0.2950987939440595
+VakıfBank,Çözülmedi,48,temassız_ödeme,17,7794,0.21811649987169618
+VakıfBank,Çözülmedi,49,kart_blokesi,17,7794,0.21811649987169618
+VakıfBank,Çözülmedi,50,fast_transferi,16,7794,0.2052861175263023
+VakıfBank,Çözülmedi,51,kredi_reddi,15,7794,0.1924557351809084
+VakıfBank,Çözülmedi,52,taşıt_kredisi,14,7794,0.1796253528355145
+VakıfBank,Çözülmedi,53,havale_transferi,13,7794,0.16679497049012063
+VakıfBank,Çözülmedi,54,döviz_kuru,13,7794,0.16679497049012063
+VakıfBank,Çözülmedi,55,internet_giriş_sorunu,12,7794,0.15396458814472672
+VakıfBank,Çözülmedi,56,izinsiz_kart_harcaması,11,7794,0.1411342057993328
+VakıfBank,Çözülmedi,57,şifre_sorunu,11,7794,0.1411342057993328
+VakıfBank,Çözülmedi,58,haksız_kesinti,10,7794,0.12830382345393893
+VakıfBank,Çözülmedi,59,atm_kart_yutma,8,7794,0.10264305876315115
+VakıfBank,Çözülmedi,60,bekleyen_provizyon,7,7794,0.08981267641775725
+VakıfBank,Çözülmedi,61,sigorta_iadesi,7,7794,0.08981267641775725
+VakıfBank,Çözülmedi,62,uluslararası_transfer,6,7794,0.07698229407236336
+VakıfBank,Çözülmedi,63,yatırım_fonu,6,7794,0.07698229407236336
+VakıfBank,Çözülmedi,64,kredi_kartı_ödemesi,5,7794,0.06415191172696946
+VakıfBank,Çözülmedi,65,komisyon_ücreti,4,7794,0.051321529381575574
+VakıfBank,Çözülmedi,66,kart_puanı,4,7794,0.051321529381575574
+VakıfBank,Çözülmedi,67,mevduat_faizi,3,7794,0.03849114703618168
+VakıfBank,Çözülmedi,68,şube_hizmeti,2,7794,0.025660764690787787
+VakıfBank,Çözülmedi,69,izinsiz_sigorta,2,7794,0.025660764690787787
+VakıfBank,Çözülmedi,70,kredi_faizi,1,7794,0.012830382345393894
+VakıfBank,Çözüldü,1,kredi_kartı,576,2284,25.21891418563923
+VakıfBank,Çözüldü,2,ihtiyaç_kredisi,389,2284,17.03152364273205
+VakıfBank,Çözüldü,3,mobil_bankacılık,388,2284,16.987740805604204
+VakıfBank,Çözüldü,4,kart_aidatı,294,2284,12.87215411558669
+VakıfBank,Çözüldü,5,müşteri_hizmetleri,261,2284,11.427320490367777
+VakıfBank,Çözüldü,6,kart_iptali,129,2284,5.64798598949212
+VakıfBank,Çözüldü,7,kredi_başvurusu,109,2284,4.772329246935201
+VakıfBank,Çözüldü,8,taksitlendirme,103,2284,4.509632224168126
+VakıfBank,Çözüldü,9,aidat_iadesi,102,2284,4.46584938704028
+VakıfBank,Çözüldü,10,hayat_sigortası,90,2284,3.940455341506129
+VakıfBank,Çözüldü,11,ücret_iadesi,88,2284,3.852889667250438
+VakıfBank,Çözüldü,12,internet_bankacılığı,73,2284,3.19614711033275
+VakıfBank,Çözüldü,13,atm_para_yatırma,72,2284,3.1523642732049035
+VakıfBank,Çözüldü,14,müşteri_temsilcisi,68,2284,2.9772329246935203
+VakıfBank,Çözüldü,15,maaş_hesabı,68,2284,2.9772329246935203
+VakıfBank,Çözüldü,16,konut_kredisi,54,2284,2.364273204903678
+VakıfBank,Çözüldü,17,vadeli_hesap,52,2284,2.276707530647986
+VakıfBank,Çözüldü,18,icra_takibi,50,2284,2.189141856392294
+VakıfBank,Çözüldü,19,banka_kartı,43,2284,1.8826619964973728
+VakıfBank,Çözüldü,20,worldpuan,40,2284,1.7513134851138354
+VakıfBank,Çözüldü,21,hesap_kapatma,28,2284,1.2259194395796849
+VakıfBank,Çözüldü,22,para_iadesi,26,2284,1.138353765323993
+VakıfBank,Çözüldü,23,pos_işlemi,19,2284,0.8318739054290718
+VakıfBank,Çözüldü,24,otomatik_ödeme,17,2284,0.7443082311733801
+VakıfBank,Çözüldü,25,para_transferi,16,2284,0.7005253940455342
+VakıfBank,Çözüldü,26,sanal_kart,15,2284,0.6567425569176882
+VakıfBank,Çözüldü,27,kredi_borcu,15,2284,0.6567425569176882
+VakıfBank,Çözüldü,28,hesap_blokesi,15,2284,0.6567425569176882
+VakıfBank,Çözüldü,29,kredi_sigortası,15,2284,0.6567425569176882
+VakıfBank,Çözüldü,30,atm_para_çekme,14,2284,0.6129597197898424
+VakıfBank,Çözüldü,31,mobil_giriş_sorunu,12,2284,0.5253940455341506
+VakıfBank,Çözüldü,32,şüpheli_işlem,10,2284,0.43782837127845886
+VakıfBank,Çözüldü,33,sms_doğrulama,9,2284,0.39404553415061294
+VakıfBank,Çözüldü,34,atm_para_sıkışması,9,2284,0.39404553415061294
+VakıfBank,Çözüldü,35,vadesiz_hesap,8,2284,0.3502626970227671
+VakıfBank,Çözüldü,36,kart_limiti,8,2284,0.3502626970227671
+VakıfBank,Çözüldü,37,taşıt_kredisi,8,2284,0.3502626970227671
+VakıfBank,Çözüldü,38,izinsiz_işlem,7,2284,0.3064798598949212
+VakıfBank,Çözüldü,39,yatırım_hesabı,7,2284,0.3064798598949212
+VakıfBank,Çözüldü,40,temassız_ödeme,6,2284,0.2626970227670753
+VakıfBank,Çözüldü,41,yasal_takip,6,2284,0.2626970227670753
+VakıfBank,Çözüldü,42,kart_teslimatı,5,2284,0.21891418563922943
+VakıfBank,Çözüldü,43,dolandırıcılık,5,2284,0.21891418563922943
+VakıfBank,Çözüldü,44,izinsiz_kart_harcaması,4,2284,0.17513134851138354
+VakıfBank,Çözüldü,45,eft_transferi,4,2284,0.17513134851138354
+VakıfBank,Çözüldü,46,altın_hesabı,3,2284,0.13134851138353765
+VakıfBank,Çözüldü,47,borç_yapılandırma,3,2284,0.13134851138353765
+VakıfBank,Çözüldü,48,sigorta_iadesi,3,2284,0.13134851138353765
+VakıfBank,Çözüldü,49,şifre_sorunu,3,2284,0.13134851138353765
+VakıfBank,Çözüldü,50,haksız_kesinti,3,2284,0.13134851138353765
+VakıfBank,Çözüldü,51,fatura_ödemesi,3,2284,0.13134851138353765
+VakıfBank,Çözüldü,52,kredi_kartı_ödemesi,3,2284,0.13134851138353765
+VakıfBank,Çözüldü,53,havale_transferi,3,2284,0.13134851138353765
+VakıfBank,Çözüldü,54,haciz,2,2284,0.08756567425569177
+VakıfBank,Çözüldü,55,izinsiz_sigorta,2,2284,0.08756567425569177
+VakıfBank,Çözüldü,56,kart_şifresi,2,2284,0.08756567425569177
+VakıfBank,Çözüldü,57,fast_transferi,1,2284,0.043782837127845885
+VakıfBank,Çözüldü,58,kampanya_puanı,1,2284,0.043782837127845885
+VakıfBank,Çözüldü,59,kart_blokesi,1,2284,0.043782837127845885
+VakıfBank,Çözüldü,60,komisyon_ücreti,1,2284,0.043782837127845885
+VakıfBank,Çözüldü,61,atm_kart_yutma,1,2284,0.043782837127845885
+VakıfBank,Çözüldü,62,kart_puanı,1,2284,0.043782837127845885
+VakıfBank,Çözüldü,63,kredi_reddi,1,2284,0.043782837127845885
+İş Bankası,Çözülmedi,1,kredi_kartı,3454,6427,53.742025828535866
+İş Bankası,Çözülmedi,2,müşteri_hizmetleri,2071,6427,32.223432394585345
+İş Bankası,Çözülmedi,3,kart_aidatı,1924,6427,29.936206628286914
+İş Bankası,Çözülmedi,4,kart_iptali,982,6427,15.279290493231679
+İş Bankası,Çözülmedi,5,aidat_iadesi,756,6427,11.762875369534775
+İş Bankası,Çözülmedi,6,müşteri_temsilcisi,649,6427,10.09802396141279
+İş Bankası,Çözülmedi,7,mobil_bankacılık,612,6427,9.522327680099579
+İş Bankası,Çözülmedi,8,banka_kartı,503,6427,7.826357554068772
+İş Bankası,Çözülmedi,9,taksitlendirme,402,6427,6.254862299673253
+İş Bankası,Çözülmedi,10,maaş_hesabı,363,6427,5.648047300451221
+İş Bankası,Çözülmedi,11,hesap_kapatma,227,6427,3.531974482651315
+İş Bankası,Çözülmedi,12,ihtiyaç_kredisi,190,6427,2.956278201338105
+İş Bankası,Çözülmedi,13,vadeli_hesap,179,6427,2.785125252839583
+İş Bankası,Çözülmedi,14,otomatik_ödeme,146,6427,2.2716664073440174
+İş Bankası,Çözülmedi,15,atm_para_yatırma,137,6427,2.1316321767543176
+İş Bankası,Çözülmedi,16,internet_bankacılığı,133,6427,2.0693947409366737
+İş Bankası,Çözülmedi,17,para_transferi,133,6427,2.0693947409366737
+İş Bankası,Çözülmedi,18,ücret_iadesi,132,6427,2.053835381982262
+İş Bankası,Çözülmedi,19,hesap_blokesi,130,6427,2.02271666407344
+İş Bankası,Çözülmedi,20,icra_takibi,116,6427,1.8048856387116852
+İş Bankası,Çözülmedi,21,borç_yapılandırma,115,6427,1.789326279757274
+İş Bankası,Çözülmedi,22,kredi_başvurusu,102,6427,1.5870546133499301
+İş Bankası,Çözülmedi,23,para_iadesi,102,6427,1.5870546133499301
+İş Bankası,Çözülmedi,24,kart_limiti,95,6427,1.4781391006690525
+İş Bankası,Çözülmedi,25,dolandırıcılık,89,6427,1.384782946942586
+İş Bankası,Çözülmedi,26,kart_teslimatı,88,6427,1.369223587988175
+İş Bankası,Çözülmedi,27,fatura_ödemesi,84,6427,1.3069861521705306
+İş Bankası,Çözülmedi,28,şüpheli_işlem,73,6427,1.1358332036720087
+İş Bankası,Çözülmedi,29,pos_işlemi,69,6427,1.0735957678543644
+İş Bankası,Çözülmedi,30,yatırım_hesabı,62,6427,0.9646802551734869
+İş Bankası,Çözülmedi,31,yasal_takip,59,6427,0.9180021783102535
+İş Bankası,Çözülmedi,32,mobil_giriş_sorunu,58,6427,0.9024428193558426
+İş Bankası,Çözülmedi,33,konut_kredisi,51,6427,0.7935273066749651
+İş Bankası,Çözülmedi,34,sanal_kart,42,6427,0.6534930760852653
+İş Bankası,Çözülmedi,35,kredi_borcu,40,6427,0.6223743581764432
+İş Bankası,Çözülmedi,36,atm_para_çekme,38,6427,0.5912556402676209
+İş Bankası,Çözülmedi,37,sms_doğrulama,34,6427,0.5290182044499767
+İş Bankası,Çözülmedi,38,izinsiz_işlem,26,6427,0.4045433328146881
+İş Bankası,Çözülmedi,39,vadesiz_hesap,25,6427,0.38898397386027694
+İş Bankası,Çözülmedi,40,kart_blokesi,25,6427,0.38898397386027694
+İş Bankası,Çözülmedi,41,internet_giriş_sorunu,24,6427,0.37342461490586587
+İş Bankası,Çözülmedi,42,haciz,23,6427,0.3578652559514548
+İş Bankası,Çözülmedi,43,eft_transferi,22,6427,0.3423058969970437
+İş Bankası,Çözülmedi,44,atm_para_sıkışması,19,6427,0.29562782013381045
+İş Bankası,Çözülmedi,45,izinsiz_kart_harcaması,16,6427,0.24894974327057726
+İş Bankası,Çözülmedi,46,taşıt_kredisi,15,6427,0.23339038431616616
+İş Bankası,Çözülmedi,47,kredi_sigortası,14,6427,0.2178310253617551
+İş Bankası,Çözülmedi,48,kart_şifresi,14,6427,0.2178310253617551
+İş Bankası,Çözülmedi,49,şifre_sorunu,13,6427,0.20227166640734404
+İş Bankası,Çözülmedi,50,hayat_sigortası,12,6427,0.18671230745293294
+İş Bankası,Çözülmedi,51,havale_transferi,11,6427,0.17115294849852186
+İş Bankası,Çözülmedi,52,döviz_kuru,11,6427,0.17115294849852186
+İş Bankası,Çözülmedi,53,kredi_kartı_ödemesi,10,6427,0.1555935895441108
+İş Bankası,Çözülmedi,54,sigorta_iadesi,10,6427,0.1555935895441108
+İş Bankası,Çözülmedi,55,fast_transferi,10,6427,0.1555935895441108
+İş Bankası,Çözülmedi,56,altın_hesabı,9,6427,0.14003423058969972
+İş Bankası,Çözülmedi,57,uluslararası_transfer,7,6427,0.10891551268087755
+İş Bankası,Çözülmedi,58,temassız_ödeme,7,6427,0.10891551268087755
+İş Bankası,Çözülmedi,59,haksız_kesinti,7,6427,0.10891551268087755
+İş Bankası,Çözülmedi,60,kart_puanı,7,6427,0.10891551268087755
+İş Bankası,Çözülmedi,61,yatırım_fonu,6,6427,0.09335615372646647
+İş Bankası,Çözülmedi,62,atm_kart_yutma,4,6427,0.062237435817644314
+İş Bankası,Çözülmedi,63,kampanya_puanı,2,6427,0.031118717908822157
+İş Bankası,Çözülmedi,64,şube_hizmeti,2,6427,0.031118717908822157
+İş Bankası,Çözülmedi,65,bekleyen_provizyon,2,6427,0.031118717908822157
+İş Bankası,Çözülmedi,66,kredi_reddi,1,6427,0.015559358954411079
+İş Bankası,Çözülmedi,67,komisyon_ücreti,1,6427,0.015559358954411079
+İş Bankası,Çözülmedi,68,worldpuan,1,6427,0.015559358954411079
+İş Bankası,Çözülmedi,69,mevduat_faizi,1,6427,0.015559358954411079
+İş Bankası,Çözüldü,1,kredi_kartı,136,491,27.698574338085542
+İş Bankası,Çözüldü,2,müşteri_hizmetleri,93,491,18.94093686354379
+İş Bankası,Çözüldü,3,kart_iptali,48,491,9.775967413441954
+İş Bankası,Çözüldü,4,kart_aidatı,43,491,8.757637474541752
+İş Bankası,Çözüldü,5,banka_kartı,32,491,6.517311608961303
+İş Bankası,Çözüldü,6,müşteri_temsilcisi,23,491,4.684317718940937
+İş Bankası,Çözüldü,7,maaş_hesabı,20,491,4.0733197556008145
+İş Bankası,Çözüldü,8,taksitlendirme,19,491,3.8696537678207736
+İş Bankası,Çözüldü,9,mobil_bankacılık,18,491,3.6659877800407332
+İş Bankası,Çözüldü,10,aidat_iadesi,15,491,3.054989816700611
+İş Bankası,Çözüldü,11,atm_para_yatırma,12,491,2.4439918533604885
+İş Bankası,Çözüldü,12,şüpheli_işlem,11,491,2.240325865580448
+İş Bankası,Çözüldü,13,vadeli_hesap,9,491,1.8329938900203666
+İş Bankası,Çözüldü,14,icra_takibi,8,491,1.6293279022403258
+İş Bankası,Çözüldü,15,ihtiyaç_kredisi,8,491,1.6293279022403258
+İş Bankası,Çözüldü,16,para_iadesi,7,491,1.4256619144602851
+İş Bankası,Çözüldü,17,hesap_blokesi,6,491,1.2219959266802443
+İş Bankası,Çözüldü,18,kart_limiti,5,491,1.0183299389002036
+İş Bankası,Çözüldü,19,fatura_ödemesi,5,491,1.0183299389002036
+İş Bankası,Çözüldü,20,yasal_takip,5,491,1.0183299389002036
+İş Bankası,Çözüldü,21,atm_para_sıkışması,5,491,1.0183299389002036
+İş Bankası,Çözüldü,22,internet_bankacılığı,5,491,1.0183299389002036
+İş Bankası,Çözüldü,23,otomatik_ödeme,5,491,1.0183299389002036
+İş Bankası,Çözüldü,24,dolandırıcılık,4,491,0.8146639511201629
+İş Bankası,Çözüldü,25,izinsiz_işlem,4,491,0.8146639511201629
+İş Bankası,Çözüldü,26,mobil_giriş_sorunu,4,491,0.8146639511201629
+İş Bankası,Çözüldü,27,sms_doğrulama,4,491,0.8146639511201629
+İş Bankası,Çözüldü,28,para_transferi,3,491,0.6109979633401221
+İş Bankası,Çözüldü,29,kart_teslimatı,3,491,0.6109979633401221
+İş Bankası,Çözüldü,30,pos_işlemi,2,491,0.40733197556008144
+İş Bankası,Çözüldü,31,hesap_kapatma,2,491,0.40733197556008144
+İş Bankası,Çözüldü,32,atm_para_çekme,2,491,0.40733197556008144
+İş Bankası,Çözüldü,33,kredi_başvurusu,2,491,0.40733197556008144
+İş Bankası,Çözüldü,34,borç_yapılandırma,2,491,0.40733197556008144
+İş Bankası,Çözüldü,35,kredi_borcu,2,491,0.40733197556008144
+İş Bankası,Çözüldü,36,ücret_iadesi,2,491,0.40733197556008144
+İş Bankası,Çözüldü,37,kart_şifresi,1,491,0.20366598778004072
+İş Bankası,Çözüldü,38,haksız_kesinti,1,491,0.20366598778004072
+İş Bankası,Çözüldü,39,eft_transferi,1,491,0.20366598778004072
+İş Bankası,Çözüldü,40,kart_puanı,1,491,0.20366598778004072
+İş Bankası,Çözüldü,41,konut_kredisi,1,491,0.20366598778004072
+İş Bankası,Çözüldü,42,sanal_kart,1,491,0.20366598778004072
+İş Bankası,Çözüldü,43,komisyon_ücreti,1,491,0.20366598778004072
+İş Bankası,Çözüldü,44,kredi_sigortası,1,491,0.20366598778004072
+İş Bankası,Çözüldü,45,izinsiz_kart_harcaması,1,491,0.20366598778004072
+İş Bankası,Çözüldü,46,hayat_sigortası,1,491,0.20366598778004072
+İş Bankası,Çözüldü,47,vadesiz_hesap,1,491,0.20366598778004072
+İş Bankası,Çözüldü,48,şifre_sorunu,1,491,0.20366598778004072
+Kuveyt Türk,Çözülmedi,1,kredi_kartı,562,2503,22.45305633240112
+Kuveyt Türk,Çözülmedi,2,müşteri_hizmetleri,529,2503,21.134638433879342
+Kuveyt Türk,Çözülmedi,3,mobil_bankacılık,457,2503,18.25809029165002
+Kuveyt Türk,Çözülmedi,4,müşteri_temsilcisi,411,2503,16.42029564522573
+Kuveyt Türk,Çözülmedi,5,taksitlendirme,218,2503,8.7095485417499
+Kuveyt Türk,Çözülmedi,6,banka_kartı,169,2503,6.75189772273272
+Kuveyt Türk,Çözülmedi,7,hesap_kapatma,95,2503,3.79544546544147
+Kuveyt Türk,Çözülmedi,8,para_transferi,79,2503,3.1562125449460647
+Kuveyt Türk,Çözülmedi,9,atm_para_yatırma,62,2503,2.477027566919696
+Kuveyt Türk,Çözülmedi,10,internet_bankacılığı,58,2503,2.317219336795845
+Kuveyt Türk,Çözülmedi,11,para_iadesi,54,2503,2.1574111066719937
+Kuveyt Türk,Çözülmedi,12,altın_hesabı,48,2503,1.9176987614862164
+Kuveyt Türk,Çözülmedi,13,kart_iptali,42,2503,1.6779864163004392
+Kuveyt Türk,Çözülmedi,14,vadeli_hesap,41,2503,1.6380343587694766
+Kuveyt Türk,Çözülmedi,15,mobil_giriş_sorunu,41,2503,1.6380343587694766
+Kuveyt Türk,Çözülmedi,16,borç_yapılandırma,39,2503,1.558130243707551
+Kuveyt Türk,Çözülmedi,17,pos_işlemi,39,2503,1.558130243707551
+Kuveyt Türk,Çözülmedi,18,şifre_sorunu,39,2503,1.558130243707551
+Kuveyt Türk,Çözülmedi,19,sanal_kart,36,2503,1.4382740711146624
+Kuveyt Türk,Çözülmedi,20,kart_limiti,34,2503,1.3583699560527367
+Kuveyt Türk,Çözülmedi,21,otomatik_ödeme,33,2503,1.3184178985217738
+Kuveyt Türk,Çözülmedi,22,kart_aidatı,31,2503,1.238513783459848
+Kuveyt Türk,Çözülmedi,23,fatura_ödemesi,27,2503,1.0787055533359968
+Kuveyt Türk,Çözülmedi,24,dolandırıcılık,25,2503,0.9988014382740711
+Kuveyt Türk,Çözülmedi,25,kart_teslimatı,23,2503,0.9188973232121453
+Kuveyt Türk,Çözülmedi,26,eft_transferi,19,2503,0.7590890930882941
+Kuveyt Türk,Çözülmedi,27,şüpheli_işlem,19,2503,0.7590890930882941
+Kuveyt Türk,Çözülmedi,28,sms_doğrulama,19,2503,0.7590890930882941
+Kuveyt Türk,Çözülmedi,29,atm_para_çekme,18,2503,0.7191370355573312
+Kuveyt Türk,Çözülmedi,30,taşıt_kredisi,17,2503,0.6791849780263683
+Kuveyt Türk,Çözülmedi,31,vadesiz_hesap,14,2503,0.5593288054334798
+Kuveyt Türk,Çözülmedi,32,izinsiz_işlem,13,2503,0.519376747902517
+Kuveyt Türk,Çözülmedi,33,ücret_iadesi,12,2503,0.4794246903715541
+Kuveyt Türk,Çözülmedi,34,hesap_blokesi,12,2503,0.4794246903715541
+Kuveyt Türk,Çözülmedi,35,döviz_kuru,11,2503,0.43947263284059124
+Kuveyt Türk,Çözülmedi,36,maaş_hesabı,11,2503,0.43947263284059124
+Kuveyt Türk,Çözülmedi,37,kredi_başvurusu,10,2503,0.3995205753096284
+Kuveyt Türk,Çözülmedi,38,ihtiyaç_kredisi,9,2503,0.3595685177786656
+Kuveyt Türk,Çözülmedi,39,uluslararası_transfer,9,2503,0.3595685177786656
+Kuveyt Türk,Çözülmedi,40,icra_takibi,9,2503,0.3595685177786656
+Kuveyt Türk,Çözülmedi,41,fast_transferi,9,2503,0.3595685177786656
+Kuveyt Türk,Çözülmedi,42,yatırım_fonu,8,2503,0.31961646024770274
+Kuveyt Türk,Çözülmedi,43,kredi_borcu,7,2503,0.2796644027167399
+Kuveyt Türk,Çözülmedi,44,kart_blokesi,7,2503,0.2796644027167399
+Kuveyt Türk,Çözülmedi,45,aidat_iadesi,6,2503,0.23971234518577705
+Kuveyt Türk,Çözülmedi,46,atm_para_sıkışması,5,2503,0.1997602876548142
+Kuveyt Türk,Çözülmedi,47,yatırım_hesabı,5,2503,0.1997602876548142
+Kuveyt Türk,Çözülmedi,48,komisyon_ücreti,5,2503,0.1997602876548142
+Kuveyt Türk,Çözülmedi,49,kart_şifresi,5,2503,0.1997602876548142
+Kuveyt Türk,Çözülmedi,50,havale_transferi,5,2503,0.1997602876548142
+Kuveyt Türk,Çözülmedi,51,yasal_takip,4,2503,0.15980823012385137
+Kuveyt Türk,Çözülmedi,52,konut_kredisi,4,2503,0.15980823012385137
+Kuveyt Türk,Çözülmedi,53,temassız_ödeme,3,2503,0.11985617259288853
+Kuveyt Türk,Çözülmedi,54,hayat_sigortası,3,2503,0.11985617259288853
+Kuveyt Türk,Çözülmedi,55,kampanya_puanı,3,2503,0.11985617259288853
+Kuveyt Türk,Çözülmedi,56,internet_giriş_sorunu,2,2503,0.07990411506192568
+Kuveyt Türk,Çözülmedi,57,kredi_kartı_ödemesi,2,2503,0.07990411506192568
+Kuveyt Türk,Çözülmedi,58,izinsiz_kart_harcaması,2,2503,0.07990411506192568
+Kuveyt Türk,Çözülmedi,59,haciz,1,2503,0.03995205753096284
+Kuveyt Türk,Çözülmedi,60,bekleyen_provizyon,1,2503,0.03995205753096284
+Kuveyt Türk,Çözülmedi,61,şube_hizmeti,1,2503,0.03995205753096284
+Kuveyt Türk,Çözüldü,1,kredi_kartı,75,465,16.129032258064516
+Kuveyt Türk,Çözüldü,2,müşteri_hizmetleri,65,465,13.978494623655912
+Kuveyt Türk,Çözüldü,3,müşteri_temsilcisi,52,465,11.182795698924732
+Kuveyt Türk,Çözüldü,4,mobil_bankacılık,51,465,10.967741935483872
+Kuveyt Türk,Çözüldü,5,taksitlendirme,31,465,6.666666666666667
+Kuveyt Türk,Çözüldü,6,banka_kartı,26,465,5.591397849462366
+Kuveyt Türk,Çözüldü,7,para_transferi,10,465,2.1505376344086025
+Kuveyt Türk,Çözüldü,8,hesap_kapatma,9,465,1.935483870967742
+Kuveyt Türk,Çözüldü,9,sanal_kart,8,465,1.7204301075268817
+Kuveyt Türk,Çözüldü,10,şifre_sorunu,8,465,1.7204301075268817
+Kuveyt Türk,Çözüldü,11,para_iadesi,7,465,1.5053763440860215
+Kuveyt Türk,Çözüldü,12,atm_para_yatırma,6,465,1.2903225806451613
+Kuveyt Türk,Çözüldü,13,mobil_giriş_sorunu,6,465,1.2903225806451613
+Kuveyt Türk,Çözüldü,14,internet_bankacılığı,5,465,1.0752688172043012
+Kuveyt Türk,Çözüldü,15,kart_iptali,5,465,1.0752688172043012
+Kuveyt Türk,Çözüldü,16,vadeli_hesap,5,465,1.0752688172043012
+Kuveyt Türk,Çözüldü,17,taşıt_kredisi,4,465,0.8602150537634409
+Kuveyt Türk,Çözüldü,18,otomatik_ödeme,4,465,0.8602150537634409
+Kuveyt Türk,Çözüldü,19,borç_yapılandırma,4,465,0.8602150537634409
+Kuveyt Türk,Çözüldü,20,pos_işlemi,4,465,0.8602150537634409
+Kuveyt Türk,Çözüldü,21,kart_aidatı,2,465,0.43010752688172044
+Kuveyt Türk,Çözüldü,22,atm_para_çekme,2,465,0.43010752688172044
+Kuveyt Türk,Çözüldü,23,hesap_blokesi,2,465,0.43010752688172044
+Kuveyt Türk,Çözüldü,24,yatırım_hesabı,2,465,0.43010752688172044
+Kuveyt Türk,Çözüldü,25,döviz_kuru,2,465,0.43010752688172044
+Kuveyt Türk,Çözüldü,26,sms_doğrulama,2,465,0.43010752688172044
+Kuveyt Türk,Çözüldü,27,kart_limiti,2,465,0.43010752688172044
+Kuveyt Türk,Çözüldü,28,ücret_iadesi,1,465,0.21505376344086022
+Kuveyt Türk,Çözüldü,29,kampanya_puanı,1,465,0.21505376344086022
+Kuveyt Türk,Çözüldü,30,kart_teslimatı,1,465,0.21505376344086022
+Kuveyt Türk,Çözüldü,31,uluslararası_transfer,1,465,0.21505376344086022
+Kuveyt Türk,Çözüldü,32,konut_kredisi,1,465,0.21505376344086022
+Kuveyt Türk,Çözüldü,33,vadesiz_hesap,1,465,0.21505376344086022
+Kuveyt Türk,Çözüldü,34,yasal_takip,1,465,0.21505376344086022
+Kuveyt Türk,Çözüldü,35,fatura_ödemesi,1,465,0.21505376344086022
+Kuveyt Türk,Çözüldü,36,kredi_kartı_ödemesi,1,465,0.21505376344086022
+Kuveyt Türk,Çözüldü,37,atm_para_sıkışması,1,465,0.21505376344086022

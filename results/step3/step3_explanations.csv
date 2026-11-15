@@ -1,0 +1,11 @@
+﻿item,explanation
+full_text,The original natural-language complaint. It is treated as the primary textual evidence but is not directly passed to LDA in this methodology.
+keywords,Source/platform-provided descriptors. They are treated as supporting semantic metadata and are not automatically accepted as topics.
+source_keyword_concepts,"Controlled meaningful banking concepts mapped from source keywords. Generic terms such as talep, ödeme, kesinti, faiz, ekstre and iade alone are excluded."
+full_text_concepts,Specific banking concepts detected from the complete complaint text using the controlled concept dictionary.
+lda_concepts,Final Step 4 topic-modeling representation created by combining controlled concepts from keywords and full_text.
+Money amounts,Specific amounts such as 1000 TL are not treated as topic concepts because the amount does not independently identify the complaint subject.
+Generic standalone terms,"Terms such as işlem, hesap, ödeme, kesinti, faiz, ekstre, iade and iptal are not retained alone. More specific forms such as kart_aidatı, aidat_iadesi, kredi_faizi and otomatik_ödeme may be retained."
+lda_eligible,A complaint is included in the primary LDA dataset when at least 2 unique meaningful concepts are detected.
+Resolution,Resolution status is preserved for later analysis but is never used to determine concept extraction.
+Step 5 text,Machine-learning text is prepared separately from the LDA concept representation. TF-IDF is not fitted during Step 3.

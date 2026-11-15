@@ -1,0 +1,58 @@
+{
+    "step": 2,
+    "analysis_type": "Descriptive EDA only",
+    "primary_outcome": "is_resolved",
+    "resolution_definition": {
+        "resolved": "Çözüldü",
+        "unresolved": "Çözülmedi",
+        "missing_resolution": "Excluded from resolution denominator and reported separately"
+    },
+    "answered_definition": {
+        "analytical_categories": [
+            "Answered",
+            "Not answered"
+        ],
+        "answered_values": [
+            "True",
+            "1",
+            "Yes",
+            "Evet",
+            "Answered"
+        ],
+        "not_answered_values": [
+            "False",
+            "0",
+            "No",
+            "Hayır",
+            "Not answered",
+            "Missing",
+            "Blank",
+            "Unrecognized"
+        ],
+        "missing_default": "Not answered",
+        "unrecognized_default": "Not answered",
+        "source_quality_preserved": true
+    },
+    "satisfaction": {
+        "measurement_level": "ordinal",
+        "primary_description": "frequency distribution",
+        "most_frequent_statistic": "mode",
+        "secondary_center": "median",
+        "secondary_dispersion": "Q1, Q3, IQR",
+        "mean_as_primary_measure": false
+    },
+    "inferential_statistics": {
+        "performed": false,
+        "planned_for": "Step 6"
+    },
+    "keywords": {
+        "modified": false,
+        "tokenized": false,
+        "current_use": "availability and raw inspection only"
+    },
+    "charts": {
+        "generated": true,
+        "directory": "results\\step2\\charts",
+        "purpose": "Descriptive visualization of Step 2 analytical outputs"
+    }
+}
