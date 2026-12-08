@@ -2556,280 +2556,314 @@ df_save.to_csv(
 
 
 # =============================================================================
-# 32. CHART — TOP 20 FINAL CONCEPTS BY BANK
+# 32–34. GROUPED CHARTS — SAME CALCULATIONS, BETTER COMPARISONS
+# =============================================================================
+# All charts are DESCRIPTIVE. No statistical tests are performed here.
+# Resolution comparisons use WITHIN-GROUP percentages, not raw counts,
+# because the resolved/unresolved group sizes can differ considerably.
+# Every chart has a CSV source and an entry in step3_chart_index.csv.
+# =============================================================================
+
+from matplotlib.ticker import PercentFormatter
+
+plt.rcParams["font.family"] = "DejaVu Sans"
+plt.rcParams["axes.unicode_minus"] = False
+
+COLOR_UNRESOLVED = "#D97757"
+COLOR_RESOLVED = "#2678B8"
+COLOR_KEYWORDS = "#398F81"
+COLOR_FULLTEXT = "#8D75BA"
+COLOR_OTHER = "#8A9BA8"
+
+chart_index = []
+
+
+def save_chart(fig, filename, title, source_csv, interpretation):
+    """Save a chart and document its denominator / interpretation."""
+    fig.tight_layout()
+    fig.savefig(CHARTS_DIR / filename, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    chart_index.append({
+        "chart_file": str(Path("charts") / filename),
+        "title": title,
+        "source_csv": source_csv,
+        "how_to_read": interpretation,
+    })
+
+
+def safe_bank_name(bank):
+    return re.sub(r"[^a-z0-9]+", "_", matching_form(bank)).strip("_")
+
+
+# =============================================================================
+# CHART 01 — TOP 20 CONCEPTS: ALL THREE BANKS IN ONE FIGURE
+# =============================================================================
+# Frequency = number of complaints containing a concept / all complaints
+# of that bank. Concept labels are selected from the overall Top 20
+# (by total document frequency) and shown for all banks on the same axis.
+# =============================================================================
+
+if not concept_frequency.empty:
+    top_concepts = (
+        concept_frequency.groupby("concept")["document_frequency_n"]
+        .sum().nlargest(20).index.tolist()
+    )
+    frequency_pivot = (
+        concept_frequency[concept_frequency["concept"].isin(top_concepts)]
+        .pivot_table(index="concept", columns="bank",
+                     values="percent_of_bank_complaints", aggfunc="first")
+        .reindex(index=top_concepts, columns=BANK_ORDER).fillna(0)
+    )
+    frequency_pivot = frequency_pivot.iloc[::-1]
+    fig, ax = plt.subplots(figsize=(13, 10))
+    y = np.arange(len(frequency_pivot))
+    h = 0.24
+    for i, bank in enumerate(BANK_ORDER):
+        ax.barh(y + (i - 1) * h, frequency_pivot[bank], height=h, label=bank)
+    ax.set_yticks(y)
+    ax.set_yticklabels([c.replace("_", " ") for c in frequency_pivot.index])
+    ax.set_xlabel("Complaints containing concept (% within each bank)")
+    ax.set_title("Top 20 Banking Concepts — Three-Bank Comparison")
+    ax.legend()
+    ax.grid(axis="x", alpha=0.18)
+    save_chart(fig, "01_top_concepts_three_banks.png",
+               "Top 20 concepts across banks", "step3_concept_frequency.csv",
+               "Each bar = 100 × complaints containing concept / all complaints in that bank. "
+               "Concepts can co-occur, so percentages do not sum to 100%.")
+
+
+# =============================================================================
+# CHART 02 — COVERAGE: RELATED PERCENTAGES IN ONE GROUPED FIGURE
+# =============================================================================
+# These coverage measures OVERLAP and must not be stacked.
+# =============================================================================
+
+coverage_fields = {
+    "meaningful_keyword_concept_percent": "From keywords",
+    "full_text_concept_percent": "From full text",
+    "any_meaningful_concept_percent": "At least one concept",
+    "lda_eligible_percent": f"LDA eligible (≥{MIN_LDA_CONCEPTS})",
+}
+plot_data = coverage_summary.set_index("bank").reindex(BANK_ORDER)
+fig, ax = plt.subplots(figsize=(12, 7))
+x = np.arange(len(BANK_ORDER))
+width = 0.19
+for j, (field, label) in enumerate(coverage_fields.items()):
+    values = plot_data[field].fillna(0)
+    bars = ax.bar(x + (j - 1.5) * width, values, width, label=label)
+    ax.bar_label(bars, fmt="%.1f", padding=2, fontsize=8)
+ax.set_xticks(x)
+ax.set_xticklabels(BANK_ORDER)
+ax.set_ylim(0, 112)
+ax.set_ylabel("Percentage of complaints (%)")
+ax.set_title("Semantic Concept Coverage — Grouped Comparison")
+ax.legend(ncol=2, loc="upper center")
+ax.grid(axis="y", alpha=0.18)
+save_chart(fig, "02_semantic_coverage_grouped.png",
+           "Concept coverage by bank", "step3_concept_coverage.csv",
+           "Each percentage uses ALL complaints in the bank as denominator. "
+           "Coverage categories overlap; do not add the bars together.")
+
+
+# =============================================================================
+# CHART 03 — RESOLVED VS UNRESOLVED IN THE SAME CHART, ONE PER BANK
+# =============================================================================
+# Select concepts by combined DOCUMENT FREQUENCY in the two resolution
+# groups, not by only one group's rank. Then plot BOTH groups for the
+# same concept list, including zero-frequency concepts where applicable.
 # =============================================================================
 
 for bank in BANK_ORDER:
-
-    temp = (
-        concept_frequency
-        .loc[
-            concept_frequency[
-                "bank"
-            ] == bank
-        ]
-        .head(20)
-        .sort_values(
-            "document_frequency_n",
-            ascending=True
-        )
-    )
-
-
-    if temp.empty:
+    bank_rows = concept_by_resolution[
+        concept_by_resolution["bank"] == bank
+    ].copy()
+    if bank_rows.empty:
         continue
 
-
-    labels = (
-        temp["concept"]
-        .str.replace(
-            "_",
-            " ",
-            regex=False
-        )
+    top_concepts = (
+        bank_rows.groupby("concept")["document_frequency_n"]
+        .sum().nlargest(20).index.tolist()
     )
-
-
-    fig, ax = plt.subplots(
-        figsize=(11, 8)
+    pivot = (
+        bank_rows[bank_rows["concept"].isin(top_concepts)]
+        .pivot_table(index="concept", columns="resolution_status",
+                     values="percent_of_resolution_group", aggfunc="first")
+        .reindex(index=top_concepts, columns=RESOLUTION_ORDER)
+        .fillna(0)
     )
+    # Sort concepts by overall frequency, then reverse for horizontal bars.
+    pivot = pivot.iloc[::-1]
+    y = np.arange(len(pivot))
+    h = 0.37
+    fig, ax = plt.subplots(figsize=(13, max(7, len(pivot) * 0.46 + 2)))
+    ax.barh(y - h/2, pivot["Çözülmedi"], height=h,
+            color=COLOR_UNRESOLVED, label="Çözülmedi / Unresolved")
+    ax.barh(y + h/2, pivot["Çözüldü"], height=h,
+            color=COLOR_RESOLVED, label="Çözüldü / Resolved")
+    ax.set_yticks(y)
+    ax.set_yticklabels([c.replace("_", " ") for c in pivot.index])
+    ax.set_xlabel("Complaints containing concept (% within resolution group)")
+    ax.set_title(f"Banking Concepts by Resolution — {bank}")
+    ax.legend(loc="lower right")
+    ax.grid(axis="x", alpha=0.18)
+    save_chart(fig, f"03_resolution_comparison_{safe_bank_name(bank)}.png",
+               f"Resolved vs unresolved concepts — {bank}",
+               "step3_concept_frequency_by_resolution.csv",
+               "Unresolved % = 100 × unresolved complaints containing concept / "
+               "all unresolved complaints of this bank; resolved % uses "
+               "all resolved complaints of this bank. Descriptive only; "
+               "not evidence of statistical significance.")
 
 
-    ax.barh(
-        labels,
-        temp[
-            "document_frequency_n"
-        ]
-    )
+# =============================================================================
+# CHART 04 — CONCEPT COUNT DISTRIBUTION: ALL BANKS, ONE FIGURE
+# =============================================================================
+# Shows the FULL distribution, including zero concepts, and therefore
+# represents the median, quartiles, IQR, minimum and maximum reported
+# in step3_concept_count_summary.csv.
+# =============================================================================
 
-
-    ax.set_title(
-        f"Top 20 Final Banking Concepts — {bank}"
-    )
-
-    ax.set_xlabel(
-        "Number of Complaints Containing Concept"
-    )
-
-    ax.set_ylabel(
-        "Concept"
-    )
-
-
-    fig.tight_layout()
-
-
-    safe_bank = re.sub(
-        r"[^a-z0-9]+",
-        "_",
-        matching_form(bank)
-    )
-
-
-    fig.savefig(
-        CHARTS_DIR
-        / f"01_top_concepts_{safe_bank}.png",
-        dpi=300,
-        bbox_inches="tight"
-    )
-
-
+fig, ax = plt.subplots(figsize=(11, 7))
+count_groups = [df.loc[df["bank"] == bank, "lda_concept_count"].dropna()
+                for bank in BANK_ORDER]
+if all(len(g) > 0 for g in count_groups):
+    ax.boxplot(count_groups, labels=BANK_ORDER, showfliers=True,
+               patch_artist=False, showmeans=True)
+    ax.set_ylabel("Unique meaningful concepts per complaint")
+    ax.set_title("Concept Count Distribution by Bank — Median, IQR, Mean")
+    ax.grid(axis="y", alpha=0.18)
+    save_chart(fig, "04_concept_count_boxplot.png",
+               "Concept count distribution", "step3_concept_count_summary.csv",
+               "Box: Q1–Q3 (IQR), center line: median, triangle: mean; "
+               "whiskers use 1.5×IQR convention, with outliers shown separately. "
+               "CSV also contains actual min/max.")
+else:
     plt.close(fig)
 
 
 # =============================================================================
-# 33. CHART — CONCEPT COVERAGE
+# CHART 05 — CONCEPT SOURCES: GROUPED COUNTS WITHIN EACH BANK
+# =============================================================================
+# The categories are mutually exclusive, unlike the coverage metrics.
 # =============================================================================
 
-plot_data = (
-    coverage_summary
-    .set_index("bank")
-    .reindex(BANK_ORDER)
+source_order = ["Keywords + Full text", "Keywords only",
+                "Full text only", "No meaningful concept"]
+source_counts = pd.crosstab(df["bank"], df["concept_source"])
+source_counts = source_counts.reindex(index=BANK_ORDER, columns=source_order,
+                                    fill_value=0)
+source_percent = source_counts.div(source_counts.sum(axis=1).replace(0, np.nan),
+                                   axis=0).fillna(0) * 100
+source_percent.reset_index().to_csv(
+    RESULTS_DIR / "step3_concept_source_distribution.csv",
+    index=False, encoding="utf-8-sig"
 )
-
-
-x = np.arange(
-    len(BANK_ORDER)
-)
-
-width = 0.25
-
-
-fig, ax = plt.subplots(
-    figsize=(11, 7)
-)
-
-
-ax.bar(
-    x - width,
-    plot_data[
-        "meaningful_keyword_concept_percent"
-    ],
-    width,
-    label="Keyword concepts"
-)
-
-
-ax.bar(
-    x,
-    plot_data[
-        "full_text_concept_percent"
-    ],
-    width,
-    label="Full-text concepts"
-)
-
-
-ax.bar(
-    x + width,
-    plot_data[
-        "lda_eligible_percent"
-    ],
-    width,
-    label=f"LDA eligible (≥ {MIN_LDA_CONCEPTS})"
-)
-
-
+fig, ax = plt.subplots(figsize=(12, 7))
+x = np.arange(len(BANK_ORDER))
+width = 0.2
+for j, category in enumerate(source_order):
+    ax.bar(x + (j - 1.5) * width, source_percent[category], width,
+           label=category)
 ax.set_xticks(x)
+ax.set_xticklabels(BANK_ORDER)
+ax.set_ylabel("Percentage of complaints within bank (%)")
+ax.set_title("Where Concepts Were Detected — By Bank")
+ax.legend(ncol=2)
+ax.grid(axis="y", alpha=0.18)
+save_chart(fig, "05_concept_sources_grouped.png",
+           "Exclusive concept source categories", "step3_concept_source_distribution.csv",
+           "Each complaint is assigned to exactly one source category. "
+           "Within-bank percentages sum to 100%.")
 
-ax.set_xticklabels(
-    BANK_ORDER
-)
 
-ax.set_ylim(
-    0,
-    100
-)
+# =============================================================================
+# CHART 06 — LDA ELIGIBLE VS NOT ELIGIBLE, SAME FIGURE
+# =============================================================================
 
-ax.set_title(
-    "Semantic Concept Coverage by Bank"
-)
-
-ax.set_ylabel(
-    "Percentage of Complaints"
-)
-
-ax.set_xlabel(
-    "Bank"
-)
-
+eligible_pct = plot_data["lda_eligible_percent"].fillna(0).clip(0, 100)
+fig, ax = plt.subplots(figsize=(10, 6))
+x = np.arange(len(BANK_ORDER))
+ax.bar(x - 0.18, eligible_pct, width=0.36, color=COLOR_KEYWORDS,
+       label="Eligible")
+ax.bar(x + 0.18, 100 - eligible_pct, width=0.36,
+       color=COLOR_OTHER, label="Not eligible")
+ax.set_xticks(x)
+ax.set_xticklabels(BANK_ORDER)
+ax.set_ylabel("Percentage of all complaints (%)")
+ax.set_ylim(0, 105)
+ax.set_title(f"LDA Eligibility (At Least {MIN_LDA_CONCEPTS} Concepts)")
 ax.legend()
+ax.grid(axis="y", alpha=0.18)
+save_chart(fig, "06_lda_eligibility_comparison.png",
+           "LDA eligibility", "step3_concept_coverage.csv",
+           "Eligible = complaints with at least the minimum number of unique "
+           "concepts. Not eligible = remaining complaints. Both share the "
+           "total number of bank complaints as denominator.")
 
 
-fig.tight_layout()
+# =============================================================================
+# CHART 07 — KEYWORD COUNT / ML TEXT LENGTH: DISTRIBUTIONS
+# =============================================================================
+# These are supplementary diagnostics calculated in Step 3.
+# =============================================================================
+
+fig, axes = plt.subplots(1, 2, figsize=(15, 6))
+for ax, field, label in [
+    (axes[0], "source_keyword_raw_count", "Source keywords per complaint"),
+    (axes[1], "ml_word_count", "Clean ML-text words per complaint"),
+]:
+    vals = [df.loc[df["bank"] == b, field].dropna() for b in BANK_ORDER]
+    if all(len(v) for v in vals):
+        ax.boxplot(vals, labels=BANK_ORDER, showfliers=False,
+                   showmeans=True)
+    ax.set_title(label)
+    ax.set_ylabel("Count")
+    ax.grid(axis="y", alpha=0.18)
+save_chart(fig, "07_input_text_diagnostics.png",
+           "Input keyword and ML-text length distributions",
+           "step3_analysis_dataset.csv",
+           "Both panels show distributions by bank. Box = Q1–Q3, line = "
+           "median, triangle = mean. Outlier markers hidden for readability.")
 
 
-fig.savefig(
-    CHARTS_DIR
-    / "02_semantic_concept_coverage.png",
-    dpi=300,
-    bbox_inches="tight"
+# =============================================================================
+# CHART 08 — RESOLUTION GROUP SIZE PER BANK
+# =============================================================================
+# Helps readers understand the denominators used in Chart 03.
+# =============================================================================
+
+resolution_sizes = (
+    df[df["resolution"].isin(RESOLUTION_ORDER)]
+    .groupby(["bank", "resolution"]).size()
+    .unstack(fill_value=0).reindex(index=BANK_ORDER,
+                                  columns=RESOLUTION_ORDER, fill_value=0)
 )
+resolution_sizes.reset_index().to_csv(
+    RESULTS_DIR / "step3_resolution_group_sizes.csv",
+    index=False, encoding="utf-8-sig"
+)
+fig, ax = plt.subplots(figsize=(11, 6))
+x = np.arange(len(BANK_ORDER))
+for offset, status, color in [(-0.2, "Çözülmedi", COLOR_UNRESOLVED),
+                              (0.2, "Çözüldü", COLOR_RESOLVED)]:
+    bars = ax.bar(x + offset, resolution_sizes[status], width=0.38,
+                  color=color, label=status)
+    ax.bar_label(bars, padding=2, fontsize=9)
+ax.set_xticks(x)
+ax.set_xticklabels(BANK_ORDER)
+ax.set_ylabel("Number of complaints")
+ax.set_title("Resolution Group Sizes — Chart 03 Denominators")
+ax.legend()
+ax.grid(axis="y", alpha=0.18)
+save_chart(fig, "08_resolution_group_sizes.png",
+           "Resolution group sizes", "step3_resolution_group_sizes.csv",
+           "Raw complaint counts in each resolution group, used as denominators "
+           "for within-group percentages in Chart 03.")
 
-
-plt.close(fig)
-
-
-# =============================================================================
-# 34. CHARTS — CONCEPTS BY RESOLUTION
-# =============================================================================
-
-for bank in BANK_ORDER:
-
-    for status in RESOLUTION_ORDER:
-
-        temp = (
-            concept_by_resolution
-            .loc[
-                (
-                    concept_by_resolution[
-                        "bank"
-                    ] == bank
-                )
-                &
-                (
-                    concept_by_resolution[
-                        "resolution_status"
-                    ] == status
-                )
-            ]
-            .head(15)
-            .sort_values(
-                "percent_of_resolution_group",
-                ascending=True
-            )
-        )
-
-
-        if temp.empty:
-            continue
-
-
-        labels = (
-            temp["concept"]
-            .str.replace(
-                "_",
-                " ",
-                regex=False
-            )
-        )
-
-
-        fig, ax = plt.subplots(
-            figsize=(11, 8)
-        )
-
-
-        ax.barh(
-            labels,
-            temp[
-                "percent_of_resolution_group"
-            ]
-        )
-
-
-        ax.set_title(
-            f"Top Banking Concepts — {bank} — {status}"
-        )
-
-        ax.set_xlabel(
-            "Percentage of Complaints in Resolution Group"
-        )
-
-        ax.set_ylabel(
-            "Concept"
-        )
-
-
-        fig.tight_layout()
-
-
-        safe_bank = re.sub(
-            r"[^a-z0-9]+",
-            "_",
-            matching_form(bank)
-        )
-
-        safe_status = re.sub(
-            r"[^a-z0-9]+",
-            "_",
-            matching_form(status)
-        )
-
-
-        fig.savefig(
-            CHARTS_DIR
-            / (
-                f"03_concepts_"
-                f"{safe_bank}_"
-                f"{safe_status}.png"
-            ),
-            dpi=300,
-            bbox_inches="tight"
-        )
-
-
-        plt.close(fig)
+pd.DataFrame(chart_index).to_csv(
+    RESULTS_DIR / "step3_chart_index.csv",
+    index=False, encoding="utf-8-sig"
+)
 
 
 # =============================================================================
@@ -3336,10 +3370,16 @@ print(
 #
 # CHARTS
 #
-# 11. results/step3/charts/01_top_concepts_[BANK].png
-#
-# 12. results/step3/charts/02_semantic_concept_coverage.png
-#
-# 13. results/step3/charts/03_concepts_[BANK]_[RESOLUTION].png
+# 11. results/step3/charts/01_top_concepts_three_banks.png
+# 12. results/step3/charts/02_semantic_coverage_grouped.png
+# 13. results/step3/charts/03_resolution_comparison_[BANK].png
+# 14. results/step3/charts/04_concept_count_boxplot.png
+# 15. results/step3/charts/05_concept_sources_grouped.png
+# 16. results/step3/charts/06_lda_eligibility_comparison.png
+# 17. results/step3/charts/07_input_text_diagnostics.png
+# 18. results/step3/charts/08_resolution_group_sizes.png
+# 19. results/step3/step3_concept_source_distribution.csv
+# 20. results/step3/step3_resolution_group_sizes.csv
+# 21. results/step3/step3_chart_index.csv
 #
 # =============================================================================

@@ -1,24 +1,24 @@
 ﻿bank,resolution_status,satisfaction_score,count,percent_within_resolution_group,valid_satisfaction_n
-VakıfBank,Çözülmedi,1,2867,93.5704960835509,3064
-VakıfBank,Çözülmedi,2,78,2.5456919060052217,3064
-VakıfBank,Çözülmedi,3,119,3.8838120104438643,3064
-VakıfBank,Çözülmedi,4,0,0.0,3064
-VakıfBank,Çözülmedi,5,0,0.0,3064
-VakıfBank,Çözüldü,1,0,0.0,2284
-VakıfBank,Çözüldü,2,0,0.0,2284
-VakıfBank,Çözüldü,3,0,0.0,2284
-VakıfBank,Çözüldü,4,338,14.798598949211907,2284
-VakıfBank,Çözüldü,5,1946,85.20140105078809,2284
-İş Bankası,Çözülmedi,1,2403,96.62243667068758,2487
-İş Bankası,Çözülmedi,2,47,1.8898271009248089,2487
-İş Bankası,Çözülmedi,3,37,1.4877362283876157,2487
-İş Bankası,Çözülmedi,4,0,0.0,2487
-İş Bankası,Çözülmedi,5,0,0.0,2487
-İş Bankası,Çözüldü,1,0,0.0,491
-İş Bankası,Çözüldü,2,0,0.0,491
-İş Bankası,Çözüldü,3,0,0.0,491
-İş Bankası,Çözüldü,4,79,16.08961303462322,491
-İş Bankası,Çözüldü,5,412,83.91038696537679,491
+VakıfBank,Çözülmedi,1,884,94.84978540772532,932
+VakıfBank,Çözülmedi,2,18,1.9313304721030045,932
+VakıfBank,Çözülmedi,3,30,3.2188841201716736,932
+VakıfBank,Çözülmedi,4,0,0.0,932
+VakıfBank,Çözülmedi,5,0,0.0,932
+VakıfBank,Çözüldü,1,0,0.0,701
+VakıfBank,Çözüldü,2,0,0.0,701
+VakıfBank,Çözüldü,3,0,0.0,701
+VakıfBank,Çözüldü,4,93,13.266761768901569,701
+VakıfBank,Çözüldü,5,608,86.73323823109843,701
+İş Bankası,Çözülmedi,1,1035,96.91011235955057,1068
+İş Bankası,Çözülmedi,2,19,1.7790262172284643,1068
+İş Bankası,Çözülmedi,3,14,1.3108614232209739,1068
+İş Bankası,Çözülmedi,4,0,0.0,1068
+İş Bankası,Çözülmedi,5,0,0.0,1068
+İş Bankası,Çözüldü,1,0,0.0,216
+İş Bankası,Çözüldü,2,0,0.0,216
+İş Bankası,Çözüldü,3,0,0.0,216
+İş Bankası,Çözüldü,4,37,17.12962962962963,216
+İş Bankası,Çözüldü,5,179,82.87037037037037,216
 Kuveyt Türk,Çözülmedi,1,850,91.8918918918919,925
 Kuveyt Türk,Çözülmedi,2,29,3.135135135135135,925
 Kuveyt Türk,Çözülmedi,3,46,4.972972972972973,925

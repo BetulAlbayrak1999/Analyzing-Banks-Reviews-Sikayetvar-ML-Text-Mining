@@ -1,7 +1,7 @@
 ﻿bank,resolution_status,complaint_n,valid_satisfaction_n,missing_satisfaction_n,missing_satisfaction_percent,mode_most_frequent,median,q1,q3,iqr
-VakıfBank,Çözülmedi,7794,3064,4730,60.68770849371311,1.0,1.0,1.0,1.0,0.0
-VakıfBank,Çözüldü,2284,2284,0,0.0,5.0,5.0,5.0,5.0,0.0
-İş Bankası,Çözülmedi,6427,2487,3940,61.303874280379645,1.0,1.0,1.0,1.0,0.0
-İş Bankası,Çözüldü,491,491,0,0.0,5.0,5.0,5.0,5.0,0.0
+VakıfBank,Çözülmedi,2299,932,1367,59.46063505872118,1.0,1.0,1.0,1.0,0.0
+VakıfBank,Çözüldü,701,701,0,0.0,5.0,5.0,5.0,5.0,0.0
+İş Bankası,Çözülmedi,2784,1068,1716,61.63793103448276,1.0,1.0,1.0,1.0,0.0
+İş Bankası,Çözüldü,216,216,0,0.0,5.0,5.0,5.0,5.0,0.0
 Kuveyt Türk,Çözülmedi,2503,925,1578,63.044346783859375,1.0,1.0,1.0,1.0,0.0
 Kuveyt Türk,Çözüldü,465,465,0,0.0,5.0,5.0,5.0,5.0,0.0

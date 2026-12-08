@@ -1,91 +1,91 @@
 ﻿bank,variable,n_total,n_missing,missing_percent
-VakıfBank,operator,10078,0,0
-VakıfBank,id,10078,0,0
-VakıfBank,date,10078,0,0
-VakıfBank,date_raw,10078,0,0
-VakıfBank,username,10078,0,0
-VakıfBank,title,10078,539,5.34828339
-VakıfBank,full_text,10078,543,5.387973804
-VakıfBank,company_reply,10078,539,5.34828339
-VakıfBank,is_resolved,10078,0,0
-VakıfBank,satisfaction,10078,4730,46.93391546
-VakıfBank,description_preview,10078,710,7.045048621
-VakıfBank,keywords,10078,539,5.34828339
-VakıfBank,view_count,10078,20,0.198452074
-VakıfBank,url,10078,539,5.34828339
-VakıfBank,datetime_created,10078,539,5.34828339
-VakıfBank,datetime_modified,10078,539,5.34828339
-VakıfBank,resolve_status_code,10078,539,5.34828339
-VakıfBank,resolution_type,10078,8559,84.92756499
-VakıfBank,thanked,10078,539,5.34828339
-VakıfBank,answered,10078,539,5.34828339
-VakıfBank,member_followups,10078,5543,55.00099226
-VakıfBank,comment_count,10078,539,5.34828339
-VakıfBank,collection,10078,725,7.193887676
-VakıfBank,brand_tags,10078,3553,35.25501091
-VakıfBank,member_city,10078,9013,89.43242707
-VakıfBank,has_photo,10078,539,5.34828339
-VakıfBank,has_video,10078,539,5.34828339
-VakıfBank,has_doc,10078,539,5.34828339
-VakıfBank,attachment_count,10078,539,5.34828339
-VakıfBank,hidden,10078,539,5.34828339
-İş Bankası,operator,6918,0,0
-İş Bankası,id,6918,0,0
-İş Bankası,date,6918,0,0
-İş Bankası,date_raw,6918,0,0
-İş Bankası,username,6918,0,0
-İş Bankası,title,6918,211,3.050014455
-İş Bankası,full_text,6918,218,3.151199769
-İş Bankası,company_reply,6918,6917,99.98554496
-İş Bankası,is_resolved,6918,0,0
-İş Bankası,satisfaction,6918,3940,56.95287655
-İş Bankası,description_preview,6918,264,3.81613183
-İş Bankası,keywords,6918,211,3.050014455
-İş Bankası,view_count,6918,12,0.173460538
-İş Bankası,url,6918,211,3.050014455
-İş Bankası,datetime_created,6918,211,3.050014455
-İş Bankası,datetime_modified,6918,211,3.050014455
-İş Bankası,resolve_status_code,6918,211,3.050014455
-İş Bankası,resolution_type,6918,6718,97.10899104
-İş Bankası,thanked,6918,211,3.050014455
-İş Bankası,answered,6918,211,3.050014455
-İş Bankası,member_followups,6918,5449,78.76553917
-İş Bankası,comment_count,6918,211,3.050014455
-İş Bankası,collection,6918,439,6.345764672
-İş Bankası,brand_tags,6918,2957,42.74356751
-İş Bankası,member_city,6918,6031,87.17837525
-İş Bankası,has_photo,6918,211,3.050014455
-İş Bankası,has_video,6918,211,3.050014455
-İş Bankası,has_doc,6918,211,3.050014455
-İş Bankası,attachment_count,6918,211,3.050014455
-İş Bankası,hidden,6918,211,3.050014455
-Kuveyt Türk,operator,2968,0,0
-Kuveyt Türk,id,2968,0,0
-Kuveyt Türk,date,2968,0,0
-Kuveyt Türk,date_raw,2968,0,0
-Kuveyt Türk,username,2968,0,0
-Kuveyt Türk,title,2968,181,6.098382749
-Kuveyt Türk,full_text,2968,187,6.300539084
-Kuveyt Türk,company_reply,2968,740,24.93261456
-Kuveyt Türk,is_resolved,2968,0,0
-Kuveyt Türk,satisfaction,2968,1578,53.1671159
-Kuveyt Türk,description_preview,2968,244,8.221024259
-Kuveyt Türk,keywords,2968,185,6.233153639
-Kuveyt Türk,view_count,2968,55,1.85309973
-Kuveyt Türk,url,2968,181,6.098382749
-Kuveyt Türk,datetime_created,2968,181,6.098382749
-Kuveyt Türk,datetime_modified,2968,181,6.098382749
-Kuveyt Türk,resolve_status_code,2968,181,6.098382749
-Kuveyt Türk,resolution_type,2968,2724,91.77897574
-Kuveyt Türk,thanked,2968,181,6.098382749
-Kuveyt Türk,answered,2968,181,6.098382749
-Kuveyt Türk,member_followups,2968,1955,65.86927224
-Kuveyt Türk,comment_count,2968,181,6.098382749
-Kuveyt Türk,collection,2968,485,16.34097035
-Kuveyt Türk,brand_tags,2968,992,33.42318059
-Kuveyt Türk,member_city,2968,2628,88.54447439
-Kuveyt Türk,has_photo,2968,181,6.098382749
-Kuveyt Türk,has_video,2968,181,6.098382749
-Kuveyt Türk,has_doc,2968,181,6.098382749
-Kuveyt Türk,attachment_count,2968,181,6.098382749
-Kuveyt Türk,hidden,2968,181,6.098382749
+VakıfBank,operator,3000,0,0.0
+VakıfBank,id,3000,0,0.0
+VakıfBank,date,3000,0,0.0
+VakıfBank,date_raw,3000,0,0.0
+VakıfBank,username,3000,0,0.0
+VakıfBank,title,3000,180,6.0
+VakıfBank,full_text,3000,182,6.066666666666666
+VakıfBank,company_reply,3000,180,6.0
+VakıfBank,is_resolved,3000,0,0.0
+VakıfBank,satisfaction,3000,1367,45.56666666666666
+VakıfBank,description_preview,3000,232,7.733333333333333
+VakıfBank,keywords,3000,180,6.0
+VakıfBank,view_count,3000,5,0.16666666666666669
+VakıfBank,url,3000,180,6.0
+VakıfBank,datetime_created,3000,180,6.0
+VakıfBank,datetime_modified,3000,180,6.0
+VakıfBank,resolve_status_code,3000,180,6.0
+VakıfBank,resolution_type,3000,2560,85.33333333333334
+VakıfBank,thanked,3000,180,6.0
+VakıfBank,answered,3000,180,6.0
+VakıfBank,member_followups,3000,1600,53.333333333333336
+VakıfBank,comment_count,3000,180,6.0
+VakıfBank,collection,3000,228,7.6
+VakıfBank,brand_tags,3000,1073,35.766666666666666
+VakıfBank,member_city,3000,2687,89.56666666666668
+VakıfBank,has_photo,3000,180,6.0
+VakıfBank,has_video,3000,180,6.0
+VakıfBank,has_doc,3000,180,6.0
+VakıfBank,attachment_count,3000,180,6.0
+VakıfBank,hidden,3000,180,6.0
+İş Bankası,operator,3000,0,0.0
+İş Bankası,id,3000,0,0.0
+İş Bankası,date,3000,0,0.0
+İş Bankası,date_raw,3000,0,0.0
+İş Bankası,username,3000,0,0.0
+İş Bankası,title,3000,94,3.1333333333333333
+İş Bankası,full_text,3000,98,3.266666666666666
+İş Bankası,company_reply,3000,2999,99.96666666666667
+İş Bankası,is_resolved,3000,0,0.0
+İş Bankası,satisfaction,3000,1716,57.199999999999996
+İş Bankası,description_preview,3000,112,3.733333333333334
+İş Bankası,keywords,3000,94,3.1333333333333333
+İş Bankası,view_count,3000,4,0.13333333333333333
+İş Bankası,url,3000,94,3.1333333333333333
+İş Bankası,datetime_created,3000,94,3.1333333333333333
+İş Bankası,datetime_modified,3000,94,3.1333333333333333
+İş Bankası,resolve_status_code,3000,94,3.1333333333333333
+İş Bankası,resolution_type,3000,2910,97.0
+İş Bankası,thanked,3000,94,3.1333333333333333
+İş Bankası,answered,3000,94,3.1333333333333333
+İş Bankası,member_followups,3000,2357,78.56666666666666
+İş Bankası,comment_count,3000,94,3.1333333333333333
+İş Bankası,collection,3000,202,6.7333333333333325
+İş Bankası,brand_tags,3000,1285,42.833333333333336
+İş Bankası,member_city,3000,2597,86.56666666666666
+İş Bankası,has_photo,3000,94,3.1333333333333333
+İş Bankası,has_video,3000,94,3.1333333333333333
+İş Bankası,has_doc,3000,94,3.1333333333333333
+İş Bankası,attachment_count,3000,94,3.1333333333333333
+İş Bankası,hidden,3000,94,3.1333333333333333
+Kuveyt Türk,operator,2968,0,0.0
+Kuveyt Türk,id,2968,0,0.0
+Kuveyt Türk,date,2968,0,0.0
+Kuveyt Türk,date_raw,2968,0,0.0
+Kuveyt Türk,username,2968,0,0.0
+Kuveyt Türk,title,2968,181,6.098382749326146
+Kuveyt Türk,full_text,2968,187,6.300539083557951
+Kuveyt Türk,company_reply,2968,740,24.932614555256063
+Kuveyt Türk,is_resolved,2968,0,0.0
+Kuveyt Türk,satisfaction,2968,1578,53.16711590296496
+Kuveyt Türk,description_preview,2968,244,8.221024258760108
+Kuveyt Türk,keywords,2968,185,6.233153638814016
+Kuveyt Türk,view_count,2968,55,1.853099730458221
+Kuveyt Türk,url,2968,181,6.098382749326146
+Kuveyt Türk,datetime_created,2968,181,6.098382749326146
+Kuveyt Türk,datetime_modified,2968,181,6.098382749326146
+Kuveyt Türk,resolve_status_code,2968,181,6.098382749326146
+Kuveyt Türk,resolution_type,2968,2724,91.77897574123989
+Kuveyt Türk,thanked,2968,181,6.098382749326146
+Kuveyt Türk,answered,2968,181,6.098382749326146
+Kuveyt Türk,member_followups,2968,1955,65.86927223719677
+Kuveyt Türk,comment_count,2968,181,6.098382749326146
+Kuveyt Türk,collection,2968,485,16.340970350404312
+Kuveyt Türk,brand_tags,2968,992,33.42318059299191
+Kuveyt Türk,member_city,2968,2628,88.54447439353099
+Kuveyt Türk,has_photo,2968,181,6.098382749326146
+Kuveyt Türk,has_video,2968,181,6.098382749326146
+Kuveyt Türk,has_doc,2968,181,6.098382749326146
+Kuveyt Türk,attachment_count,2968,181,6.098382749326146
+Kuveyt Türk,hidden,2968,181,6.098382749326146

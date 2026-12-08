@@ -1,43 +1,32 @@
 {
-    "step": 4,
-    "method": "Bank-specific LDA with multi-criterion topic-number evaluation",
-    "input": "results\\step3\\step3_lda_dataset.csv",
-    "lda_input": "lda_concepts",
-    "candidate_k_values": [
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8
-    ],
-    "stability_seeds": [
-        42,
-        52,
-        62
-    ],
-    "final_random_state": 42,
-    "top_n_concepts": 10,
-    "passes": 20,
-    "iterations": 300,
-    "alpha": "auto",
-    "eta": "auto",
-    "k_selection_metrics": [
-        "c_v coherence",
-        "topic stability",
-        "topic diversity",
-        "minimum topic prevalence",
-        "semantic interpretability"
-    ],
-    "automatic_weighted_composite_selection": false,
-    "quantitative_candidate_method": "Pareto non-dominated screening",
-    "final_selection_method": "Quantitative diagnostics followed by semantic comparison of top concepts, representative complaints and topic prevalence",
-    "final_k_by_bank": {
-        "VakıfBank": null,
-        "İş Bankası": null,
-        "Kuveyt Türk": null
-    },
-    "resolution_used_in_lda_training": false,
-    "hypothesis_testing": false
+  "input": "results\\step3\\step3_lda_dataset.csv",
+  "lda_input": "lda_concepts",
+  "candidate_k_values": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "seeds": [
+    42,
+    52,
+    62
+  ],
+  "final_seed": 42,
+  "top_n": 10,
+  "passes": 20,
+  "iterations": 300,
+  "min_concepts": 2,
+  "minimum_prevalence_warning_percent": 3.0,
+  "final_k_by_bank": {
+    "VakıfBank": null,
+    "İş Bankası": null,
+    "Kuveyt Türk": null
+  },
+  "resolution_used_in_training": false,
+  "hypothesis_testing": false,
+  "k_selection": "Pareto screening followed by researcher semantic review"
 }

@@ -49,9 +49,9 @@ The original full_text and keywords columns are preserved.
 INPUT FILES
 -------------------------------------------------------------------------------
 
-data/raw/vakifbank_2026_new.csv
-data/raw/is-bankasi_2026_new.csv
-data/raw/kuveyt-turk_2026_new.csv
+data/raw/vakifbank_2026_new_sample3000.csv
+data/raw/is-bankasi_2026_new_sample3000.csv
+data/raw/kuveyt-turk_2026_new_sample3000.csv
 
 -------------------------------------------------------------------------------
 OUTPUT FILES
@@ -117,9 +117,9 @@ ANALYSIS_PERIOD = "January–August 2026"
 # -----------------------------------------------------------------------------
 
 DATA_FILES = {
-    "VakifBank": Path("data/raw/vakifbank_2026_new.csv"),
-    "IsBank": Path("data/raw/is-bankasi_2026_new.csv"),
-    "KuveytTurk": Path("data/raw/kuveyt-turk_2026_new.csv"),
+    "VakifBank": Path("data/raw/vakifbank_2026_new_sample3000.csv"),
+    "IsBank": Path("data/raw/is-bankasi_2026_new_sample3000.csv"),
+    "KuveytTurk": Path("data/raw/kuveyt-turk_2026_new_sample3000.csv"),
 }
 
 

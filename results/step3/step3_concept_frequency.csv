@@ -1,144 +1,141 @@
 ﻿bank,rank,concept,document_frequency_n,percent_of_bank_complaints
-VakıfBank,1,kredi_kartı,3811,37.81504266719587
-VakıfBank,2,kart_aidatı,1762,17.483627703909505
-VakıfBank,3,mobil_bankacılık,1588,15.757094661639215
-VakıfBank,4,müşteri_hizmetleri,1365,13.544354038499703
-VakıfBank,5,ihtiyaç_kredisi,1132,11.232387378448106
-VakıfBank,6,kart_iptali,848,8.41436793014487
-VakıfBank,7,taksitlendirme,783,7.769398690216313
-VakıfBank,8,aidat_iadesi,694,6.886286961698749
-VakıfBank,9,maaş_hesabı,469,4.65370113117682
-VakıfBank,10,atm_para_yatırma,353,3.502679102996626
-VakıfBank,11,müşteri_temsilcisi,347,3.4431434808493746
-VakıfBank,12,kredi_başvurusu,337,3.3439174439372894
-VakıfBank,13,internet_bankacılığı,299,2.9668585036713635
-VakıfBank,14,icra_takibi,297,2.9470132962889464
-VakıfBank,15,ücret_iadesi,288,2.857709863068069
-VakıfBank,16,hayat_sigortası,288,2.857709863068069
-VakıfBank,17,vadeli_hesap,279,2.7684064298471918
-VakıfBank,18,banka_kartı,266,2.6394125818614804
-VakıfBank,19,hesap_kapatma,222,2.202818019448303
-VakıfBank,20,konut_kredisi,222,2.202818019448303
-VakıfBank,21,pos_işlemi,179,1.7761460607263346
-VakıfBank,22,hesap_blokesi,176,1.7463782496527087
-VakıfBank,23,worldpuan,157,1.557848779519746
-VakıfBank,24,para_iadesi,156,1.5479261758285374
-VakıfBank,25,kart_limiti,155,1.5380035721373289
-VakıfBank,26,para_transferi,108,1.0716411986505259
-VakıfBank,27,otomatik_ödeme,108,1.0716411986505259
-VakıfBank,28,kredi_borcu,108,1.0716411986505259
-VakıfBank,29,şüpheli_işlem,91,0.9029569358999802
-VakıfBank,30,atm_para_çekme,83,0.8235761063703115
-VakıfBank,31,yatırım_hesabı,71,0.7045048620758088
-VakıfBank,32,borç_yapılandırma,71,0.7045048620758088
-VakıfBank,33,mobil_giriş_sorunu,65,0.6449692399285573
-VakıfBank,34,sanal_kart,61,0.6052788251637229
-VakıfBank,35,sms_doğrulama,56,0.5556658067076801
-VakıfBank,36,atm_para_sıkışması,54,0.5358205993252629
-VakıfBank,37,kredi_sigortası,45,0.4465171661043858
-VakıfBank,38,kart_teslimatı,43,0.42667195872196867
-VakıfBank,39,dolandırıcılık,40,0.396904147648343
-VakıfBank,40,yasal_takip,38,0.3770589402659258
-VakıfBank,41,izinsiz_işlem,35,0.34729112919230004
-VakıfBank,42,haciz,35,0.34729112919230004
-VakıfBank,43,vadesiz_hesap,33,0.3274459218098829
-VakıfBank,44,eft_transferi,29,0.2877555070450486
-VakıfBank,45,kart_şifresi,27,0.26791029966263147
-VakıfBank,46,fatura_ödemesi,27,0.26791029966263147
-VakıfBank,47,altın_hesabı,26,0.2579876959714229
-VakıfBank,48,temassız_ödeme,23,0.22821988489779718
-VakıfBank,49,taşıt_kredisi,22,0.2182972812065886
-VakıfBank,50,kart_blokesi,18,0.1786068664417543
-VakıfBank,51,fast_transferi,17,0.16868426275054574
-VakıfBank,52,havale_transferi,16,0.15876165905933717
-VakıfBank,53,kredi_reddi,16,0.15876165905933717
-VakıfBank,54,izinsiz_kart_harcaması,15,0.1488390553681286
-VakıfBank,55,şifre_sorunu,14,0.13891645167692002
-VakıfBank,56,döviz_kuru,13,0.12899384798571145
-VakıfBank,57,haksız_kesinti,13,0.12899384798571145
-VakıfBank,58,internet_giriş_sorunu,12,0.11907124429450287
-VakıfBank,59,sigorta_iadesi,10,0.09922603691208574
-VakıfBank,60,atm_kart_yutma,9,0.08930343322087715
-VakıfBank,61,kredi_kartı_ödemesi,8,0.07938082952966859
-VakıfBank,62,bekleyen_provizyon,7,0.06945822583846001
-VakıfBank,63,uluslararası_transfer,6,0.05953562214725144
-VakıfBank,64,yatırım_fonu,6,0.05953562214725144
-VakıfBank,65,komisyon_ücreti,5,0.04961301845604287
-VakıfBank,66,kart_puanı,5,0.04961301845604287
-VakıfBank,67,izinsiz_sigorta,4,0.03969041476483429
-VakıfBank,68,mevduat_faizi,3,0.02976781107362572
-VakıfBank,69,şube_hizmeti,2,0.019845207382417147
-VakıfBank,70,kredi_faizi,1,0.009922603691208573
-VakıfBank,71,kampanya_puanı,1,0.009922603691208573
-İş Bankası,1,kredi_kartı,3590,51.8936108701937
-İş Bankası,2,müşteri_hizmetleri,2164,31.280716970222606
-İş Bankası,3,kart_aidatı,1967,28.433073142526744
-İş Bankası,4,kart_iptali,1030,14.888696154958081
-İş Bankası,5,aidat_iadesi,771,11.144839549002603
-İş Bankası,6,müşteri_temsilcisi,672,9.71379011274935
-İş Bankası,7,mobil_bankacılık,630,9.106678230702515
-İş Bankası,8,banka_kartı,535,7.733448973691819
-İş Bankası,9,taksitlendirme,421,6.085573865278982
-İş Bankası,10,maaş_hesabı,383,5.536282162474704
-İş Bankası,11,hesap_kapatma,229,3.310205261636311
-İş Bankası,12,ihtiyaç_kredisi,198,2.8620988725065044
-İş Bankası,13,vadeli_hesap,188,2.717548424400116
-İş Bankası,14,otomatik_ödeme,151,2.182711766406476
-İş Bankası,15,atm_para_yatırma,149,2.153801676785198
-İş Bankası,16,internet_bankacılığı,138,1.99479618386817
-İş Bankası,17,hesap_blokesi,136,1.9658860942468923
-İş Bankası,18,para_transferi,136,1.9658860942468923
-İş Bankası,19,ücret_iadesi,134,1.9369760046256144
-İş Bankası,20,icra_takibi,124,1.792425556519225
-İş Bankası,21,borç_yapılandırma,117,1.6912402428447528
-İş Bankası,22,para_iadesi,109,1.5755998843596415
-İş Bankası,23,kredi_başvurusu,104,1.503324660306447
-İş Bankası,24,kart_limiti,100,1.4455044810638913
-İş Bankası,25,dolandırıcılık,93,1.3443191673894188
-İş Bankası,26,kart_teslimatı,91,1.315409077768141
-İş Bankası,27,fatura_ödemesi,89,1.2864989881468634
-İş Bankası,28,şüpheli_işlem,84,1.2142237640936688
-İş Bankası,29,pos_işlemi,71,1.0263081815553627
-İş Bankası,30,yasal_takip,64,0.9251228678808905
-İş Bankası,31,yatırım_hesabı,62,0.8962127782596125
-İş Bankası,32,mobil_giriş_sorunu,62,0.8962127782596125
-İş Bankası,33,konut_kredisi,52,0.7516623301532235
-İş Bankası,34,sanal_kart,43,0.6215669268574733
-İş Bankası,35,kredi_borcu,42,0.6071118820468344
-İş Bankası,36,atm_para_çekme,40,0.5782017924255565
-İş Bankası,37,sms_doğrulama,38,0.5492917028042786
-İş Bankası,38,izinsiz_işlem,30,0.43365134431916735
-İş Bankası,39,vadesiz_hesap,26,0.37583116507661174
-İş Bankası,40,kart_blokesi,25,0.3613761202659728
-İş Bankası,41,internet_giriş_sorunu,24,0.3469210754553339
-İş Bankası,42,atm_para_sıkışması,24,0.3469210754553339
-İş Bankası,43,eft_transferi,23,0.332466030644695
-İş Bankası,44,haciz,23,0.332466030644695
-İş Bankası,45,izinsiz_kart_harcaması,17,0.24573576178086154
-İş Bankası,46,taşıt_kredisi,15,0.21682567215958368
-İş Bankası,47,kredi_sigortası,15,0.21682567215958368
-İş Bankası,48,kart_şifresi,15,0.21682567215958368
-İş Bankası,49,şifre_sorunu,14,0.2023706273489448
-İş Bankası,50,hayat_sigortası,13,0.18791558253830587
-İş Bankası,51,havale_transferi,11,0.15900549291702804
-İş Bankası,52,döviz_kuru,11,0.15900549291702804
-İş Bankası,53,kredi_kartı_ödemesi,10,0.14455044810638912
-İş Bankası,54,sigorta_iadesi,10,0.14455044810638912
-İş Bankası,55,fast_transferi,10,0.14455044810638912
-İş Bankası,56,altın_hesabı,9,0.13009540329575023
-İş Bankası,57,haksız_kesinti,8,0.11564035848511131
-İş Bankası,58,kart_puanı,8,0.11564035848511131
-İş Bankası,59,uluslararası_transfer,7,0.1011853136744724
-İş Bankası,60,temassız_ödeme,7,0.1011853136744724
-İş Bankası,61,yatırım_fonu,6,0.08673026886383348
-İş Bankası,62,atm_kart_yutma,4,0.057820179242555655
-İş Bankası,63,kampanya_puanı,2,0.028910089621277828
-İş Bankası,64,şube_hizmeti,2,0.028910089621277828
-İş Bankası,65,komisyon_ücreti,2,0.028910089621277828
-İş Bankası,66,bekleyen_provizyon,2,0.028910089621277828
-İş Bankası,67,kredi_reddi,1,0.014455044810638914
-İş Bankası,68,worldpuan,1,0.014455044810638914
-İş Bankası,69,mevduat_faizi,1,0.014455044810638914
+VakıfBank,1,kredi_kartı,1102,36.733333333333334
+VakıfBank,2,kart_aidatı,528,17.599999999999998
+VakıfBank,3,mobil_bankacılık,457,15.233333333333333
+VakıfBank,4,müşteri_hizmetleri,394,13.133333333333333
+VakıfBank,5,ihtiyaç_kredisi,309,10.299999999999999
+VakıfBank,6,kart_iptali,254,8.466666666666667
+VakıfBank,7,taksitlendirme,216,7.199999999999999
+VakıfBank,8,aidat_iadesi,215,7.166666666666667
+VakıfBank,9,maaş_hesabı,138,4.6
+VakıfBank,10,müşteri_temsilcisi,109,3.6333333333333337
+VakıfBank,11,atm_para_yatırma,95,3.166666666666667
+VakıfBank,12,vadeli_hesap,93,3.1
+VakıfBank,13,internet_bankacılığı,92,3.0666666666666664
+VakıfBank,14,icra_takibi,91,3.033333333333333
+VakıfBank,15,kredi_başvurusu,81,2.7
+VakıfBank,16,ücret_iadesi,79,2.6333333333333333
+VakıfBank,17,banka_kartı,74,2.466666666666667
+VakıfBank,18,hayat_sigortası,71,2.3666666666666667
+VakıfBank,19,konut_kredisi,66,2.1999999999999997
+VakıfBank,20,hesap_blokesi,59,1.9666666666666666
+VakıfBank,21,worldpuan,59,1.9666666666666666
+VakıfBank,22,kart_limiti,54,1.7999999999999998
+VakıfBank,23,hesap_kapatma,53,1.7666666666666668
+VakıfBank,24,pos_işlemi,48,1.6
+VakıfBank,25,para_iadesi,46,1.5333333333333332
+VakıfBank,26,otomatik_ödeme,36,1.2
+VakıfBank,27,kredi_borcu,35,1.1666666666666667
+VakıfBank,28,para_transferi,27,0.8999999999999999
+VakıfBank,29,şüpheli_işlem,22,0.7333333333333333
+VakıfBank,30,sms_doğrulama,20,0.6666666666666667
+VakıfBank,31,mobil_giriş_sorunu,20,0.6666666666666667
+VakıfBank,32,atm_para_çekme,19,0.6333333333333333
+VakıfBank,33,yatırım_hesabı,19,0.6333333333333333
+VakıfBank,34,kredi_sigortası,15,0.5
+VakıfBank,35,borç_yapılandırma,15,0.5
+VakıfBank,36,sanal_kart,15,0.5
+VakıfBank,37,eft_transferi,13,0.4333333333333333
+VakıfBank,38,atm_para_sıkışması,12,0.4
+VakıfBank,39,vadesiz_hesap,11,0.36666666666666664
+VakıfBank,40,dolandırıcılık,11,0.36666666666666664
+VakıfBank,41,altın_hesabı,10,0.33333333333333337
+VakıfBank,42,izinsiz_işlem,10,0.33333333333333337
+VakıfBank,43,haciz,9,0.3
+VakıfBank,44,yasal_takip,9,0.3
+VakıfBank,45,havale_transferi,7,0.23333333333333336
+VakıfBank,46,fatura_ödemesi,7,0.23333333333333336
+VakıfBank,47,kart_teslimatı,7,0.23333333333333336
+VakıfBank,48,kart_blokesi,7,0.23333333333333336
+VakıfBank,49,döviz_kuru,7,0.23333333333333336
+VakıfBank,50,temassız_ödeme,6,0.2
+VakıfBank,51,fast_transferi,5,0.16666666666666669
+VakıfBank,52,şifre_sorunu,5,0.16666666666666669
+VakıfBank,53,kart_şifresi,5,0.16666666666666669
+VakıfBank,54,kredi_reddi,5,0.16666666666666669
+VakıfBank,55,sigorta_iadesi,4,0.13333333333333333
+VakıfBank,56,internet_giriş_sorunu,4,0.13333333333333333
+VakıfBank,57,izinsiz_kart_harcaması,4,0.13333333333333333
+VakıfBank,58,haksız_kesinti,3,0.1
+VakıfBank,59,yatırım_fonu,3,0.1
+VakıfBank,60,bekleyen_provizyon,3,0.1
+VakıfBank,61,kredi_kartı_ödemesi,2,0.06666666666666667
+VakıfBank,62,taşıt_kredisi,2,0.06666666666666667
+VakıfBank,63,atm_kart_yutma,2,0.06666666666666667
+VakıfBank,64,mevduat_faizi,2,0.06666666666666667
+VakıfBank,65,komisyon_ücreti,2,0.06666666666666667
+VakıfBank,66,kredi_faizi,1,0.03333333333333333
+VakıfBank,67,uluslararası_transfer,1,0.03333333333333333
+VakıfBank,68,kart_puanı,1,0.03333333333333333
+VakıfBank,69,kampanya_puanı,1,0.03333333333333333
+VakıfBank,70,şube_hizmeti,1,0.03333333333333333
+İş Bankası,1,kredi_kartı,1537,51.233333333333334
+İş Bankası,2,müşteri_hizmetleri,934,31.133333333333336
+İş Bankası,3,kart_aidatı,842,28.066666666666666
+İş Bankası,4,kart_iptali,442,14.733333333333334
+İş Bankası,5,aidat_iadesi,311,10.366666666666667
+İş Bankası,6,müşteri_temsilcisi,278,9.266666666666666
+İş Bankası,7,mobil_bankacılık,257,8.566666666666666
+İş Bankası,8,banka_kartı,245,8.166666666666666
+İş Bankası,9,taksitlendirme,198,6.6000000000000005
+İş Bankası,10,maaş_hesabı,158,5.266666666666667
+İş Bankası,11,hesap_kapatma,107,3.5666666666666664
+İş Bankası,12,vadeli_hesap,86,2.8666666666666667
+İş Bankası,13,ihtiyaç_kredisi,86,2.8666666666666667
+İş Bankası,14,otomatik_ödeme,68,2.2666666666666666
+İş Bankası,15,atm_para_yatırma,67,2.2333333333333334
+İş Bankası,16,hesap_blokesi,61,2.033333333333333
+İş Bankası,17,ücret_iadesi,61,2.033333333333333
+İş Bankası,18,internet_bankacılığı,59,1.9666666666666666
+İş Bankası,19,icra_takibi,59,1.9666666666666666
+İş Bankası,20,kredi_başvurusu,49,1.633333333333333
+İş Bankası,21,borç_yapılandırma,49,1.633333333333333
+İş Bankası,22,para_iadesi,48,1.6
+İş Bankası,23,para_transferi,44,1.4666666666666666
+İş Bankası,24,kart_limiti,43,1.4333333333333333
+İş Bankası,25,dolandırıcılık,42,1.4000000000000001
+İş Bankası,26,fatura_ödemesi,37,1.2333333333333334
+İş Bankası,27,şüpheli_işlem,36,1.2
+İş Bankası,28,kart_teslimatı,35,1.1666666666666667
+İş Bankası,29,pos_işlemi,31,1.0333333333333332
+İş Bankası,30,yasal_takip,29,0.9666666666666667
+İş Bankası,31,mobil_giriş_sorunu,28,0.9333333333333335
+İş Bankası,32,atm_para_çekme,23,0.7666666666666666
+İş Bankası,33,konut_kredisi,22,0.7333333333333333
+İş Bankası,34,yatırım_hesabı,20,0.6666666666666667
+İş Bankası,35,sanal_kart,17,0.5666666666666667
+İş Bankası,36,sms_doğrulama,17,0.5666666666666667
+İş Bankası,37,haciz,15,0.5
+İş Bankası,38,izinsiz_işlem,14,0.46666666666666673
+İş Bankası,39,vadesiz_hesap,14,0.46666666666666673
+İş Bankası,40,kredi_borcu,13,0.4333333333333333
+İş Bankası,41,internet_giriş_sorunu,10,0.33333333333333337
+İş Bankası,42,kart_blokesi,10,0.33333333333333337
+İş Bankası,43,eft_transferi,10,0.33333333333333337
+İş Bankası,44,hayat_sigortası,10,0.33333333333333337
+İş Bankası,45,taşıt_kredisi,7,0.23333333333333336
+İş Bankası,46,atm_para_sıkışması,6,0.2
+İş Bankası,47,kredi_sigortası,6,0.2
+İş Bankası,48,izinsiz_kart_harcaması,5,0.16666666666666669
+İş Bankası,49,kart_şifresi,5,0.16666666666666669
+İş Bankası,50,kart_puanı,5,0.16666666666666669
+İş Bankası,51,şifre_sorunu,5,0.16666666666666669
+İş Bankası,52,haksız_kesinti,4,0.13333333333333333
+İş Bankası,53,havale_transferi,3,0.1
+İş Bankası,54,döviz_kuru,3,0.1
+İş Bankası,55,uluslararası_transfer,3,0.1
+İş Bankası,56,sigorta_iadesi,3,0.1
+İş Bankası,57,kredi_kartı_ödemesi,3,0.1
+İş Bankası,58,fast_transferi,2,0.06666666666666667
+İş Bankası,59,bekleyen_provizyon,2,0.06666666666666667
+İş Bankası,60,yatırım_fonu,2,0.06666666666666667
+İş Bankası,61,komisyon_ücreti,2,0.06666666666666667
+İş Bankası,62,altın_hesabı,2,0.06666666666666667
+İş Bankası,63,mevduat_faizi,1,0.03333333333333333
+İş Bankası,64,temassız_ödeme,1,0.03333333333333333
+İş Bankası,65,atm_kart_yutma,1,0.03333333333333333
+İş Bankası,66,kampanya_puanı,1,0.03333333333333333
+İş Bankası,67,şube_hizmeti,1,0.03333333333333333
 Kuveyt Türk,1,kredi_kartı,637,21.462264150943398
 Kuveyt Türk,2,müşteri_hizmetleri,594,20.013477088948786
 Kuveyt Türk,3,mobil_bankacılık,508,17.11590296495957
@@ -152,8 +149,8 @@ Kuveyt Türk,10,internet_bankacılığı,63,2.1226415094339623
 Kuveyt Türk,11,para_iadesi,61,2.055256064690027
 Kuveyt Türk,12,altın_hesabı,48,1.6172506738544474
 Kuveyt Türk,13,kart_iptali,47,1.5835579514824796
-Kuveyt Türk,14,şifre_sorunu,47,1.5835579514824796
-Kuveyt Türk,15,mobil_giriş_sorunu,47,1.5835579514824796
+Kuveyt Türk,14,mobil_giriş_sorunu,47,1.5835579514824796
+Kuveyt Türk,15,şifre_sorunu,47,1.5835579514824796
 Kuveyt Türk,16,vadeli_hesap,46,1.5498652291105122
 Kuveyt Türk,17,sanal_kart,44,1.482479784366577
 Kuveyt Türk,18,borç_yapılandırma,43,1.448787061994609
@@ -167,36 +164,36 @@ Kuveyt Türk,25,kart_teslimatı,24,0.8086253369272237
 Kuveyt Türk,26,taşıt_kredisi,21,0.7075471698113208
 Kuveyt Türk,27,sms_doğrulama,21,0.7075471698113208
 Kuveyt Türk,28,atm_para_çekme,20,0.6738544474393532
-Kuveyt Türk,29,eft_transferi,19,0.6401617250673854
-Kuveyt Türk,30,şüpheli_işlem,19,0.6401617250673854
+Kuveyt Türk,29,şüpheli_işlem,19,0.6401617250673854
+Kuveyt Türk,30,eft_transferi,19,0.6401617250673854
 Kuveyt Türk,31,vadesiz_hesap,15,0.5053908355795148
 Kuveyt Türk,32,hesap_blokesi,14,0.4716981132075472
-Kuveyt Türk,33,ücret_iadesi,13,0.43800539083557954
-Kuveyt Türk,34,izinsiz_işlem,13,0.43800539083557954
-Kuveyt Türk,35,döviz_kuru,13,0.43800539083557954
+Kuveyt Türk,33,izinsiz_işlem,13,0.43800539083557954
+Kuveyt Türk,34,döviz_kuru,13,0.43800539083557954
+Kuveyt Türk,35,ücret_iadesi,13,0.43800539083557954
 Kuveyt Türk,36,maaş_hesabı,11,0.3706199460916442
 Kuveyt Türk,37,uluslararası_transfer,10,0.3369272237196766
 Kuveyt Türk,38,kredi_başvurusu,10,0.3369272237196766
 Kuveyt Türk,39,ihtiyaç_kredisi,9,0.3032345013477089
-Kuveyt Türk,40,icra_takibi,9,0.3032345013477089
-Kuveyt Türk,41,fast_transferi,9,0.3032345013477089
+Kuveyt Türk,40,fast_transferi,9,0.3032345013477089
+Kuveyt Türk,41,icra_takibi,9,0.3032345013477089
 Kuveyt Türk,42,yatırım_fonu,8,0.2695417789757413
-Kuveyt Türk,43,kredi_borcu,7,0.2358490566037736
-Kuveyt Türk,44,yatırım_hesabı,7,0.2358490566037736
+Kuveyt Türk,43,yatırım_hesabı,7,0.2358490566037736
+Kuveyt Türk,44,kredi_borcu,7,0.2358490566037736
 Kuveyt Türk,45,kart_blokesi,7,0.2358490566037736
 Kuveyt Türk,46,atm_para_sıkışması,6,0.20215633423180593
 Kuveyt Türk,47,aidat_iadesi,6,0.20215633423180593
-Kuveyt Türk,48,yasal_takip,5,0.1684636118598383
-Kuveyt Türk,49,komisyon_ücreti,5,0.1684636118598383
-Kuveyt Türk,50,konut_kredisi,5,0.1684636118598383
-Kuveyt Türk,51,kart_şifresi,5,0.1684636118598383
-Kuveyt Türk,52,havale_transferi,5,0.1684636118598383
+Kuveyt Türk,48,havale_transferi,5,0.1684636118598383
+Kuveyt Türk,49,kart_şifresi,5,0.1684636118598383
+Kuveyt Türk,50,komisyon_ücreti,5,0.1684636118598383
+Kuveyt Türk,51,konut_kredisi,5,0.1684636118598383
+Kuveyt Türk,52,yasal_takip,5,0.1684636118598383
 Kuveyt Türk,53,kampanya_puanı,4,0.13477088948787064
 Kuveyt Türk,54,temassız_ödeme,3,0.10107816711590296
 Kuveyt Türk,55,kredi_kartı_ödemesi,3,0.10107816711590296
 Kuveyt Türk,56,hayat_sigortası,3,0.10107816711590296
-Kuveyt Türk,57,internet_giriş_sorunu,2,0.06738544474393532
-Kuveyt Türk,58,izinsiz_kart_harcaması,2,0.06738544474393532
-Kuveyt Türk,59,haciz,1,0.03369272237196766
-Kuveyt Türk,60,bekleyen_provizyon,1,0.03369272237196766
-Kuveyt Türk,61,şube_hizmeti,1,0.03369272237196766
+Kuveyt Türk,57,izinsiz_kart_harcaması,2,0.06738544474393532
+Kuveyt Türk,58,internet_giriş_sorunu,2,0.06738544474393532
+Kuveyt Türk,59,bekleyen_provizyon,1,0.03369272237196766
+Kuveyt Türk,60,şube_hizmeti,1,0.03369272237196766
+Kuveyt Türk,61,haciz,1,0.03369272237196766

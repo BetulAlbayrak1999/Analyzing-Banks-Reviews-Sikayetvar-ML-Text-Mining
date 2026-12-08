@@ -6,9 +6,9 @@
     },
     "random_state": 42,
     "data_files": {
-        "VakifBank": "data\\raw\\vakifbank_2026_new.csv",
-        "IsBank": "data\\raw\\is-bankasi_2026_new.csv",
-        "KuveytTurk": "data\\raw\\kuveyt-turk_2026_new.csv"
+        "VakifBank": "data\\raw\\vakifbank_2026_new_sample3000.csv",
+        "IsBank": "data\\raw\\is-bankasi_2026_new_sample3000.csv",
+        "KuveytTurk": "data\\raw\\kuveyt-turk_2026_new_sample3000.csv"
     },
     "approved_source_columns": [
         "operator",

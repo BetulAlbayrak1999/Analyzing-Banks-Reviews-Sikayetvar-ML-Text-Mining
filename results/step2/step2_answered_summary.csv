@@ -1,7 +1,7 @@
 ﻿bank,answered_status,count,percent_within_bank,bank_complaint_n
-VakıfBank,Not answered,539,5.348283389561421,10078
-VakıfBank,Answered,9539,94.65171661043857,10078
-İş Bankası,Not answered,6917,99.98554495518937,6918
-İş Bankası,Answered,1,0.014455044810638914,6918
+VakıfBank,Not answered,180,6.0,3000
+VakıfBank,Answered,2820,94.0,3000
+İş Bankası,Not answered,2999,99.96666666666667,3000
+İş Bankası,Answered,1,0.03333333333333333,3000
 Kuveyt Türk,Not answered,740,24.932614555256063,2968
 Kuveyt Türk,Answered,2228,75.06738544474393,2968

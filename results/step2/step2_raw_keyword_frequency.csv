@@ -1,0 +1,151 @@
+﻿bank,rank,raw_keyword_value,count
+VakıfBank,1,güncelleme | yapamıyorum | oyak | talep | işlem | hesabı | şubesiz | limit,2
+VakıfBank,2,yıllık kart aidatı | yapamıyorum | borç | talep | iade talebi | kredi kartı yıllık aidat | iptal edildi | değişikliği | bulunduğundan | sözleşmeler,1
+VakıfBank,3,hesap bloke kaldırma | hesabınız blokeli | yapamıyorum | sorun | işlem | kredi borcu ödenmezse | havale eft | kredi ödeme | hesap numarası | ödemiş,1
+VakıfBank,4,kredi kartı | yapamıyorum | kart iptali | şifrelerim | para | vakıf | talep | iade talebi | işlem | bloke koyar | formu,1
+VakıfBank,5,kart aidatı iptali | yapamıyorum | iade | çalışan | worldcard | talep | iptal edildi | müşteri hizmetlerine ulaşamıyorum | ekstre | ödemiş,1
+VakıfBank,6,yapamıyorum | maaş | borç | talep | şubesiz | kesinti | karşıyaka | bankadan | gecikmede,1
+VakıfBank,7,yapamıyorum | çalışan | sorun | işlem | kredi kartı çalışmıyor | bağlıca | müşteri hizmetlerine ulaşamıyorum | gerçekleştiremiyoruz | soruları | ödemiş,1
+VakıfBank,8,ihtiyaç kredisi | yapamıyorum | iade | çalışan | hesap | talep | kredi kullandırmıyor | işlem | mesaj | kesinti,1
+VakıfBank,9,genel müdürlüğü | yıllık kart aidatı | yapamıyorum | başvuru | talep | genel müdürü maaşı | müdür maaşı | bankadan,1
+VakıfBank,10,dekont | yapamıyorum | banka kartı | indir | uygulaması | kart iade | hesap | talep | iade talebi | iptal edildi | işlem iptali,1
+VakıfBank,11,iletisim | kart aidatı iade | yapamıyorum | yıllık kart aidatı iadesi | gold kredi kartı | aidat iade | talep | iade talebi | işlem | iptal edildi | müşterisi olamıyorum,1
+VakıfBank,12,kazandıran tarife iptali | kazandıran tarife iptal etme | yapamıyorum | kredi başvurusu | iade | talep | işlem | bağlıca | vadeli | iptal edildi | şubesiz,1
+VakıfBank,13,altın | numarası | yapamıyorum | vakıf katılım | iade | iş bankası | para | hesap | talep | işlem,1
+VakıfBank,14,numarası | 444 0 724 numara | yapamıyorum | başvuru | çalışan | bir banka | talep | işlem | güvenlik,1
+VakıfBank,15,hesap açma | yapamıyorum | uygulaması | maaş hesabı açma | maaş yatmadı | giremiyorum | çalışan | talep | emekli,1
+VakıfBank,16,kazandıran tarife iptali | ihtiyaç kredisi | kazandıran tarife iptal etme | yapamıyorum | iade | uygulaması | kazandiran tarife kesintisi | hesap | talep | kredi kullandırmıyor,1
+VakıfBank,17,devlet bankası | yapamıyorum | yapılandırma yapmıyor | uygulaması | taksitlendirme | para | hesap | talep | borç kapatma | vadeli | erken kapatma,1
+VakıfBank,18,yapamıyorum | troy click kredi kartı | kredi kartı başvurusu | uygulaması | talep | kart başvurusu | kartınız basım aşamasındadır | onay,1
+VakıfBank,19,yıllık kart aidatı | müşteri hizmetleri telefon | yapamıyorum | gold kredi kartı | harcama sözü | talep | ekstre | iade talebi | iptal edildi | gold kart aidatı | kesinti,1
+VakıfBank,20,kredi kartı | yapamıyorum | üye işyerleri | talep | worldpuan | araç,1
+VakıfBank,21,kart aidatı iade | başvuru | aidat iade | hesap | talep | iade talebi | bağlıca | iptal edildi | kesinti | onay | gaziantep karataş şubesi,1
+VakıfBank,22,yapamıyorum | world puan | troy platinum kredi kartı | pos cihazı | hesap | kazandıra | talep | worldpuan | işlem | gerçekleştiremiyoruz | bankadan,1
+VakıfBank,23,kredi kartı | yapamıyorum | banka kartı | kart iptali | world | faiz | bir banka | talep | işlem | provizyon iptali | iptal edildi,1
+VakıfBank,24,yapamıyorum | yapılandırma kredisi | iade | başvuru | hesap | talep | işlem | soruları | hesaba para yatırma | bulunduğundan,1
+VakıfBank,25,harcama itirazı | pos | yapamıyorum | iade | gold kredi kartı | talep | işlem | bankadan,1
+VakıfBank,26,altın | kredi kartı | numarası | yapamıyorum | uygulaması | çalışan | pos cihazı | hesap | talep | zam | hesabı | iptal edildi,1
+VakıfBank,27,iletisim | aidatsız kredi kartı | kart aidatı | mail | yapamıyorum | talep | ekstre | iade talebi | world kredi kartı aidatı | click | kesinti,1
+VakıfBank,28,müşteri | numarası | atm paramı yuttu | iade | çalışan | atm para çekme | talep | sorun | bireysel | atm para yatırma | arıza | kredi kartı borcu,1
+VakıfBank,29,ek hesap faizi | faiz tahakkuku | maaş | yapamıyorum | iade | para çekme | talep | ek hesap tahakkuku | vadeli | kesinti,1
+VakıfBank,30,müşteri | ek hesap | sigorta iptali | yapamıyorum | iade | para | talep | işlem | hesap bakiyesi | iptal edildi | kesinti,1
+VakıfBank,31,faiz oranları | müşteri | ek hesap taksitlendirme | yapamıyorum | uygulaması | başvuru | giremiyorum | taksitli ek hesap kampanyası | çalışan | talep | sorun,1
+VakıfBank,32,yapamıyorum | kredi başvurusu | uygulaması | kredi çekemiyorum | talep | kredi kullandırmıyor | işlem | kısıtlama kaldırma | şubesiz | en yakın şubesi | gerçekleştiremiyoruz,1
+VakıfBank,33,yapamıyorum | kredi kartı başvurusu | sonuç | belgesi | borç | talep | kart başvurusu | hatası | bulunduğundan | bankadan,1
+VakıfBank,34,gs kart | hatası,1
+VakıfBank,35,yıllık kart aidatı | yapamıyorum | gold kredi kartı | harcama sözü | worldcard | puan | talep | ekstre | iade talebi | gold kart aidatı | müşterisi olamıyorum,1
+VakıfBank,36,yapamıyorum | uygulaması | internet | işleminizi gerçekleştiremiyoruz | talep | sorun | bağlıca | hatası | soruları | ödemiş,1
+VakıfBank,37,kart aidatı iade | kredi kartı yıllık | yapamıyorum | world | otomatik ödeme talimatı iptali | aidat iade | hesap | dilekçe | borç | talep | iade talebi | yıllık kart,1
+VakıfBank,38,borç yapılandırması | yapamıyorum | yapılandırma yapmıyor | kredi borcu yapılandırma | çalışan | yeniden yapılandırma | talep | borcu ödenmezse | ödemiş | bulunduğundan | bankadan,1
+VakıfBank,39,yapamıyorum | çalışan | para | yatırım fonları | talep | işlem | hesap hareketleri | müşterisi olamıyorum | oluşturma | bankadan,1
+VakıfBank,40,hesap açma | vadeli hesap | numarası | yapamıyorum | iade | gecikmiş ödeme | talep | hesap ödenmezse | ödemiş | bulunduğundan,1
+VakıfBank,41,yıllık kart aidatı | yapamıyorum | maaş hesabı | talep | iade talebi | bağlıca | kredi kartı yıllık aidat | maaş müşterisi | ekstre | malatya şubesi | müşterisi olamıyorum | kesinti,1
+VakıfBank,42,ihtiyaç kredisi | numarası | kazandiran tarife kesintisi | iade | uygulaması | hesap | talep | bağlıca şubesi | kredi kullandırmıyor,1
+VakıfBank,43,yapamıyorum | kazandıran tarife ücret iadesi | uygulaması | başvuru | talep | kredi kullandırmıyor | iade talebi | kesinti | gönderildi,1
+VakıfBank,44,yapılandırma | genel müdürlüğü | yapamıyorum | giremiyorum | taksitlendirme | faiz | hesap kesim tarihi | talep | bağlıca şubesi | borç kapatma | vadeli,1
+VakıfBank,45,kredi kartı | sigorta iptali | mail | yapamıyorum | uygulaması | para | konut sigortası iptali | hesap | sonuç | kredi çekemiyorum | iade provizyon,1
+VakıfBank,46,sigorta iptali | yapamıyorum | katılım | iade | sorun çözelim | poliçe iptali | ferdi sigorta | çalışan | taksitlendirme | sonuç,1
+VakıfBank,47,kredi kartı | sigorta iptali | numarası | yapamıyorum | uygulaması | konut sigortası iptali | sigorta poliçesi | sonuç | dilekçe | cankurtaran sağlık sigortası,1
+VakıfBank,48,ek hesap | yapamıyorum | ticari kredi | iade | uygulaması | komisyon oranları | masrafsız kredi | talep | kredi kullandırmıyor | işlem | kgf izleyen yıl komisyonu | şubesiz,1
+VakıfBank,49,yapamıyorum | sanal kart | başvuru | harç ödeme | yurt dışı çıkış harcı | talep | iade talebi | ödemiş | bulunduğundan | bankadan,1
+VakıfBank,50,yapamıyorum | ortak atm | başvuru | bddk | takip numarası | sonuç | hesap | dilekçe | talep | işlem,1
+İş Bankası,1,hesap kapatma | yıllık kart | kart aidatı | kartım | yapamıyorum | maximum kredi kartı | iade talebi | işlem | kredi karti yillik ücret | borç | başvuru | banka,2
+İş Bankası,2,mail adresi | kartım | uygulaması | maaş | hesap kesim tarihi | maximum kredi kartı | çalışan | faiz | işlem | değiştirme | hesabımdan para çekilmiş | sorunu,1
+İş Bankası,3,hesap kapatma | yıllık kart | kartım | yapamıyorum | aidat iadesi | müşteri olamıyorum | maximum kredi kartı | borç | kart aidatı iade talebi | banka | talep | düşüyor,1
+İş Bankası,4,genel müdürlüğü | icra | hesap bloke kaldırma | eft yapamıyorum | hesabımdan para çekilmiş | işlem | beklemede | müşteri hizmetleri arar | borcu yoktur yazısı | para çekme | iskenderun,1
+İş Bankası,5,kartım | kart iptali | yapamıyorum | iptal edildi | iade | maximum kredi kartı | dolandırıcıları | işlem | borç | banka | talep,1
+İş Bankası,6,para gönderemiyorum | işlem | yapılandırma kredisi | hesap | transfer | dolar | banka | talep | referans,1
+İş Bankası,7,ortak atm | numarası | yapamıyorum | iade talebi | işlem | müşteri hizmetleri arar | sorunu | başvuru | dilekçe | atm para sıkışması | hesap,1
+İş Bankası,8,kart aidatı | otomatik ödeme talimatı | maximum kredi kartı | iade talebi | borç | harcama sözü | üye olamıyorum | banka | kartımı kullanamıyorum | bsmv | talep,1
+İş Bankası,9,yıllık kart | kartım | yapamıyorum | uygulaması | aidat iadesi | müşteri olamıyorum | kredi kartı yıllık aidatı | hesap kartı | kart aidatı iade talebi | banka | talep,1
+İş Bankası,10,yıllık kart | kart aidatı | kartım | yapamıyorum | iade | maximum genç çalışan | hesap kartı | banka | talep | genç çalışan kredi kartı | bilgi,1
+İş Bankası,11,numarası | yapamıyorum | hata | işlem | müşteri hizmetleri arar | sms gelmiyor | 0850 | mesaj gelmiyor | bakiye | hesabı,1
+İş Bankası,12,müşteri temsilcisi | hesap kapatma | banka kartı | kartım | bankam benimle | yapamıyorum | kredi | şifre alma | sorun | işlem,1
+İş Bankası,13,kartım | vadeli hesap | işlem | hesap kartı | beklemede | dilekçe | banka | talep | bilgi | ödeme yapamıyorum | kredi kartı bakiye,1
+İş Bankası,14,çözüm merkezi | referans numarası | eft yapamıyorum | para | işlem | sorunu | beklemede | hesap,1
+İş Bankası,15,yapamıyorum | uygulaması | bankacı maaşı | fatura ödeme | işlem | para transfer | havale eft | hesap | maaş müşterisi | talep | itiraz | komisyon,1
+İş Bankası,16,emekli promosyonu | müşteri temsilcisi | kredi kartı | promosyon yenileme | maaş yatmadı | kartım | uygulaması | müşteri olamıyorum | değiştirme | emekli maaşı | merkez,1
+İş Bankası,17,maaş yatmadı | uygulaması | bankacı maaşı | eft yapamıyorum | hesabıma yapamıyorum | işlem | mesaj | maaş hesabı | yetersiz bakiye | hesap | maaş müşterisi,1
+İş Bankası,18,müşteri temsilcisi | kredi kartı | kredi yapılandırma | faiz oranları | numarası | internet | iş bankasına yapamıyorum | müşteri olamıyorum | levent şubesi | giremiyorum | kredi kartımı kullanamıyorum,1
+İş Bankası,19,hesap açma | kartım | otomatik ödeme talimatı | para iadesi | maximum kredi kartı | faiz | işlem | müşteri hizmetleri arar | maaş hesabı | banka | kredi kartı borcu | bağcılar şubesi,1
+İş Bankası,20,yapamıyorum | bankam benimle eft | para | giremiyorum | işlem | hesap | talep | gecikmeli | bilgi | sorgu numarası | denizbank,1
+İş Bankası,21,kredi kartı | yıllık kart | kart aidatı | kartım | yapamıyorum | müşteri olamıyorum | iade talebi | çalışan | hesap | banka | talep,1
+İş Bankası,22,yapamıyorum | para | işlem | müşteri hizmetleri arar | beklemede | banka | fethiye | gecikmeli | bilgi,1
+İş Bankası,23,kredi kartı yıllık | yıllık kart | kart aidatı | kartım | maximum platinum | kart iptali | kredi kartı iptali | iade talebi | borç | kredi kartı iptal etme | üye olamıyorum | hesap,1
+İş Bankası,24,banka kartı | kartım | yapamıyorum | dekont | taksitlendirme | maximum kredi kartı | müşteri hizmetleri arar | borç | yapılandırma yapmıyor | talep | bilgi | kapatma,1
+İş Bankası,25,ortak atm | numarası | kart takip | kartım | yapamıyorum | kart iadesi | iade talebi | çalışan | işlem | beklemede | başvuru | hesap,1
+İş Bankası,26,banka kartı | kartım | yapamıyorum | iade | işlem | hesap kartı | brawl stars | talep | bilgi,1
+İş Bankası,27,müşteri temsilcisi | yıllık kart | yapamıyorum | kart iptali | hata | maximum genç çalışan | kredi karti yillik ücret | sorunu | kartımı kullanamıyorum | bsmv | talep | telefon bankacılığı,1
+İş Bankası,28,yapamıyorum | fonları | fon getirileri | emekli | banka | bilgi | değerlendirmede,1
+İş Bankası,29,yıllık kart | kartım | kart aidatı iade | aidat iadesi | iade talebi | işlem | iptal edildi | banka | hesap ekstresi | talep,1
+İş Bankası,30,kart yenileme | yapamıyorum | maximum genç kart | işlem | değiştirme | kartımın geçti | maximum genç kredi kartı | müşteri hizmetleri arar | kredi kartı limitleri | limit artirma | banka,1
+İş Bankası,31,hesap kapatma | maaş yatmadı | kartım | yapamıyorum | müşteri olamıyorum | kredi kartı vermiyor | para | çalışan | beklemede | bir banka | kredi kartı limitleri | limit artirma,1
+İş Bankası,32,banka kartı | kartım | yapamıyorum | iade | para gönderemiyorum | işlem | müşteri hizmetleri arar | dilekçe | arıza | el koyma,1
+İş Bankası,33,yıllık kart | numarası | kartım | iade talebi | aidat | kredi karti yillik ücret | üye olamıyorum | kart kullanım | banka | bsmv | talep | bilgi,1
+İş Bankası,34,yapılandırma | taksitlendirme | borcu ödenmezse | banka | gecikmeli | talep | ek hesap borcu | kapatma,1
+İş Bankası,35,borç yapılandırma | kredi kartı borcu yapılandırma | iş bankasına yapamıyorum | kredi kartı başvurusu | limit | kart başvurusu | kart borcu yapılandırma | kredi kartımı kullanamıyorum | sms | talep | maximum genç,1
+İş Bankası,36,yıllık kart | kart aidatı | kartım | yapamıyorum | aidat iadesi | iade talebi | borç | üye olamıyorum | hesap | banka | talep,1
+İş Bankası,37,yıllık kart | kart aidatı iade | yapamıyorum | aidat iadesi | müşteri olamıyorum | maximum kredi kartı | iade talebi | kredi kartımı kullanamıyorum | borç | başvuru | hesap | banka,1
+İş Bankası,38,yıllık kart | numarası | yapamıyorum | kart iptali | müşteri olamıyorum | kart kapatma | iade talebi | işlem | maximum | kredi iptal edildi | beklemede | kredi kartı iptal etme,1
+İş Bankası,39,numarası | para transferi yapamıyorum | dolandırıcıları | iş bankasında çalışmak | çalışan | işlem | para transfer | hesap | çeki | talep | bilgi,1
+İş Bankası,40,ek hesap | kredi | uygulaması | iade | para | müşteri hizmetleri arar | banka | talep,1
+İş Bankası,41,kart aidatı | kartım | pati kart | yapamıyorum | sanal kart | sorun | işlem | alım | maximum | sistem hatası | talep,1
+İş Bankası,42,uygulaması | maximum kredi kartı | kredi kartımı kullanamıyorum | beklemede | kredi başvurusu değerlendirmede | anında bankacılık | gecikmeli,1
+İş Bankası,43,hesap kapatma | yapamıyorum | bloke | hata | işlem | hesabı | talep | bilgi,1
+İş Bankası,44,yıllık kart | kart aidatı | yapamıyorum | kart kapatma | öğrenci kredi kartı | değiştirme | maximum genç çalışan | işlem | kredi karti yillik ücret | kredi kartımı kullanamıyorum | faiz tutarı | banka,1
+İş Bankası,45,kart başvurusu | maximum kredi kartı başvurusu | kartınız kuryeye teslim edilmiştir | kartımı kullanamıyorum | talep | gecikmeli | bilgi | aşamasında | banka içi,1
+İş Bankası,46,numarası | yapamıyorum | iptal edildi | para | iade talebi | müşteri hizmetleri arar | banka | talep | bilgi | kısıtlama,1
+İş Bankası,47,numarası | yapamıyorum,1
+İş Bankası,48,para | müşteri hizmetleri arar | bakiye | kaybettiklerimiz | kartımı kaybettim | hesabı | hesap | banka | kartımı kullanamıyorum | kayıp kart | talep | bilgi,1
+İş Bankası,49,konut kredisi | hesap kapatma | yıllık kart | kartım | yapamıyorum | kart iptali | iade | çalışan | giremiyorum | sigorta | işlem | sms gelmiyor,1
+İş Bankası,50,teknik nedenlerden dolayı | yapamıyorum | uygulamasına giremiyorum | mobil bankacılığa giremiyorum | çalışan | işlem | müşteri hizmetleri arar | erişim sorunu | hesabı | güvenlik | para çekme,1
+Kuveyt Türk,1,müşteri temsilcisi | kredi kartı | uygulaması | katılım | kampanyalar | yapılamıyor | kartım | iade | sorun | işlem,3
+Kuveyt Türk,2,uygulaması | kampanyalar | hesabı | ayın kampüslüsü | yapılamıyor | kartım | iade | 1000 tl kampanyası | hesap | bilgileriniz,2
+Kuveyt Türk,3,uygulaması | katılım | hesabı | faiz | yapılamıyor | troy kart | maaşları | kartım | banka | sanal kart oluşturma,2
+Kuveyt Türk,4,telefon | yapılamıyor | ulaşılamıyor | şubeleri | talep,2
+Kuveyt Türk,5,kampanyalar | hesap açma | yapılamıyor | iade | müşteri ol | şubeleri | elektrikli araç | talep | bilgileriniz,2
+Kuveyt Türk,6,yapılamıyor | çalışan | sorun | işlem | hesap | şubeleri | talep,2
+Kuveyt Türk,7,sağlam kart | iletişim numarası | yapılamıyor | telefon | yapilandirma | ulaşılamıyor | kartım | avukat numarası | borç ödenmezse | türk müşteri hizmetleri | talep | bilgileriniz,2
+Kuveyt Türk,8,yapılamıyor | çalışan | işlem | şubeleri | talep,2
+Kuveyt Türk,9,uygulaması | yapılamıyor | kartım | internet | sorun | işlem | sağlam kart mastercard,2
+Kuveyt Türk,10,müşteri temsilcisi | müşteri numarası öğrenme | uygulaması | müşteri temsilcisine bağlanma | telefon | girilmiyor | kartım | ulaşılamıyor | işlem | şifremi unuttum,2
+Kuveyt Türk,11,kampanyalar | ayın kampüslüsü | yapılamıyor | kampüs kampanyası | kartım | iade | işlem | hesap | talep,2
+Kuveyt Türk,12,müşteri temsilcisi | müşteri numarası öğrenme | mobil yapamıyorum | kredi kartı başvurusu | yapılamıyor | görüntülü görüşme | kart başvurusu | kartım | işlem | en yakın,2
+Kuveyt Türk,13,kampanyalar | kampüs | yapılamıyor | kartım | iade | hesap | talep | bilgileriniz,2
+Kuveyt Türk,14,uygulaması | yapılamıyor | kredi kartı kampanyaları | kartım | değiştirme | hesap | talep | bilgileriniz,1
+Kuveyt Türk,15,kampanyalar | hesap açma | yapılamıyor | dekont | kartım | sorun | işlem | müşteri ol | para iadesi,1
+Kuveyt Türk,16,numarası | bir banka | çalışan | miles smiles kredi kartı | ulaşılamıyor | girilmiyor | kartım | sorun | kart yenileme | kuryenet | talep | hizmet,1
+Kuveyt Türk,17,bir banka | telefon | yapılamıyor | çalışan | giremiyorum | kartım | ters | sorun | değiştirme | işlem,1
+Kuveyt Türk,18,katılım | faiz | yapılamıyor | yapilandirma | çalışan | girilmiyor | kartım | banka | avukat | borç ödenmezse | talep | kredi kartı vermiyor,1
+Kuveyt Türk,19,yapılamıyor | iletişim müşteri hizmetleri | ulaşılamıyor | pendik çarşı şubesi | şubeleri | erişim sorunu,1
+Kuveyt Türk,20,uygulaması | bes | bireysel emeklilik | banka | müşteri ol | şubeleri | hüseyingazi şubesi | hizmet,1
+Kuveyt Türk,21,kampanyalar | banka kartı | ayın kampüslüsü | yapılamıyor | 1000 tl | kartım | kampüs kampanyası | internet | sağlam nakit | hesap | bilgileriniz,1
+Kuveyt Türk,22,müşteri temsilcisi | uygulaması | kampanyalar | taksitlendirme | yapılamıyor | çalışan | kartım | banka | işlem,1
+Kuveyt Türk,23,kampanyalar | kampüs | 500 tl kampanyası | yapılamıyor | 1000 tl | 500 tl iade | kartım | hesap | talep | bilgileriniz,1
+Kuveyt Türk,24,uygulaması | yeni müşteri | yapılamıyor | banka | değiştirme | zam | müşteri ol | gaziosmanpaşa | şubeleri | talep | kar,1
+Kuveyt Türk,25,uygulaması | yapılamıyor | girilmiyor | kartım | sorun | işlem | müşteri ol | kimlik okutma | nfc | sağlık | şubeleri,1
+Kuveyt Türk,26,numarası | yapılamıyor | iade talebi | dekont | çalışan | ulaşılamıyor | bilgileriniz,1
+Kuveyt Türk,27,kredi kartı | uygulaması | kimin | yapılamıyor | kartım | hesap,1
+Kuveyt Türk,28,yapılamıyor | telefon | işlem | genel merkez | hesap | şubeleri | talep | bilgileriniz,1
+Kuveyt Türk,29,kredi kartı | uygulaması | kampanyalar | işleminiz gerçekleştirilemedi | yapılamıyor | giremiyorum | kartım | harcama taksitlendirme | talep,1
+Kuveyt Türk,30,uygulaması | yapılamıyor | banka | işlem | şubeleri | sağlık,1
+Kuveyt Türk,31,uygulaması | yapılamıyor | limit yükseltme | kartım | limit arttırma | kredi kartı limiti | banka | limit artırmıyor | kart limiti arttırma | şubeleri,1
+Kuveyt Türk,32,numarası | yapılamıyor | çalışan | girilmiyor | banka | iade | sorun | şubeleri | borç ödenmezse,1
+Kuveyt Türk,33,uygulaması | yapılamıyor | sorun | hesap | şubeleri | talep,1
+Kuveyt Türk,34,yapılamıyor | girilmiyor | kartım | işlem | referans numarası | para iadesi | referans kodu | hesap,1
+Kuveyt Türk,35,müşteri temsilcisi | hesap açma | hesabı | yapılamıyor | mail | banka | sorun | genel merkez | müşteri ol | şubeleri | talep | bilgileriniz,1
+Kuveyt Türk,36,binance | yapılamıyor | para transferi | işlem | hesap | havale eft,1
+Kuveyt Türk,37,emekli promosyon | yapılamıyor | güncelleme | banka promosyonu | maaşları | işlem | emekli maaşı taşıma | çorlu | hesap | şubeleri | maaş taşıma,1
+Kuveyt Türk,38,müşteri temsilcisi | uygulaması | telefon | çalışan | kartım | müşteri hizmetleri ulaşılamıyor | banka | şubeleri,1
+Kuveyt Türk,39,işleminiz gerçekleştirilemedi | yapılamıyor | telefon | çalışan | ulaşılamıyor | banka | şubeleri | alibeyköy | talep,1
+Kuveyt Türk,40,uygulaması | yapılamıyor | iade talebi | ulaşılamıyor | kartım | işlem | talep | bilgileriniz,1
+Kuveyt Türk,41,telefon | yapılamıyor | çalışan | maaşları | kartım | şifre alma | işlem | 18 yaş altı | şubeleri | maaş kartı,1
+Kuveyt Türk,42,uygulaması | kampanyalar | altın puan | hesabı | banka kartı | 1000 tl | kartım | sorun | talep | bilgileriniz,1
+Kuveyt Türk,43,müşteri temsilcisi | katılım | sonradan taksitlendirme | pos | faiz | yapılamıyor | kredi kartı kampanyaları | kartım | 5 taksit | banka | işlem,1
+Kuveyt Türk,44,kampanyalar | kampüs | yapılamıyor | işlem,1
+Kuveyt Türk,45,uygulaması | yapılamıyor | iade talebi | miles smiles kredi kartı | kartım | banka | kart aidatı | talep | bilgileriniz,1
+Kuveyt Türk,46,kredi kartı | troy kart | kartım | sanal kart kullanamıyorum | sanal kart oluşturma | mastercard | değiştirme | talep,1
+Kuveyt Türk,47,kampanyalar | ayın kampüslüsü | yapılamıyor | 1000 tl | kartım | kampüs kampanyası | iade | işlem | hesap,1
+Kuveyt Türk,48,altın | emekli maaş promosyonu | kampanyalar | yapılamıyor | güncelleme | 500 tl | maaşları | fatura talimatı kampanya | zam | sorun | promosyon ödemeleri,1
+Kuveyt Türk,49,hesabı | işleminiz gerçekleştirilemedi | yapılamıyor | para transferi | bloke | banka | iade | referans numarası | hesap | şubeleri | talep,1
+Kuveyt Türk,50,müşteri temsilcisi | katılım | hesap kapatma | kasa | numarası | müşteri temsilcisine bağlanma | işleminiz gerçekleştirilemedi | yapılamıyor | çalışan,1

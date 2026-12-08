@@ -1,7 +1,7 @@
 ﻿bank,resolution_status,count,percentage_among_valid_targets,valid_target_n,invalid_or_missing_target_n
-VakıfBank,Çözülmedi,7794,77.33677316927961,10078,0
-VakıfBank,Çözüldü,2284,22.663226830720383,10078,0
-İş Bankası,Çözülmedi,6427,92.90257299797629,6918,0
-İş Bankası,Çözüldü,491,7.097427002023707,6918,0
+VakıfBank,Çözülmedi,2299,76.63333333333333,3000,0
+VakıfBank,Çözüldü,701,23.366666666666667,3000,0
+İş Bankası,Çözülmedi,2784,92.80000000000001,3000,0
+İş Bankası,Çözüldü,216,7.199999999999999,3000,0
 Kuveyt Türk,Çözülmedi,2503,84.33288409703505,2968,0
 Kuveyt Türk,Çözüldü,465,15.667115902964959,2968,0
