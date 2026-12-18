@@ -1,0 +1,31 @@
+bank_type,queue,topic,surface,rank,count
+participation,pending,kredi kartı,Kredi Kartı,1,493
+participation,pending,hesap,Hesap,2,167
+participation,pending,kredi,Kredi,3,115
+participation,pending,para yatırma,Para Yatırma,4,59
+participation,pending,altın,Altın,5,49
+participation,unresolved,kredi kartı,Kredi Kartı,1,308
+participation,unresolved,hesap,Hesap,2,88
+participation,unresolved,kredi,Kredi,3,56
+participation,unresolved,para yatırma,Para Yatırma,4,49
+participation,unresolved,altın,Altın,5,43
+private,pending,kredi kartı,Kredi Kartı,1,1979
+private,pending,kredi,Kredi,2,464
+private,pending,hesap,Hesap,3,282
+private,pending,para yatırma,Para Yatırma,4,126
+private,pending,para çekme,Para Çekme,5,119
+private,unresolved,kredi kartı,Kredi Kartı,1,1407
+private,unresolved,kredi,Kredi,2,262
+private,unresolved,hesap,Hesap,3,143
+private,unresolved,para yatırma,Para Yatırma,4,65
+private,unresolved,maaş,Maaş,5,64
+public,pending,kredi kartı,Kredi Kartı,1,2732
+public,pending,kredi,Kredi,2,1058
+public,pending,hesap,Hesap,3,474
+public,pending,kazandıran tarife,Kazandıran Tarife,4,372
+public,pending,para yatırma,Para Yatırma,5,354
+public,unresolved,kredi kartı,Kredi Kartı,1,1755
+public,unresolved,kredi,Kredi,2,637
+public,unresolved,kazandıran tarife,Kazandıran Tarife,3,274
+public,unresolved,hesap,Hesap,4,187
+public,unresolved,para yatırma,Para Yatırma,5,162

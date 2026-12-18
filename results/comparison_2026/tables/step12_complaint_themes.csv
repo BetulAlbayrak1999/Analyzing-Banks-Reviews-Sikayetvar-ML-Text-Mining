@@ -1,0 +1,16 @@
+bank_type,theme,surface,rank,count,percentage,text_n
+participation,musteri_hizmetleri,Müşteri hizmetleri,1,1108,22.690968666803194,4883
+participation,mobil,Mobil bankacılık,2,794,16.260495596969076,4883
+participation,atm,ATM,3,150,3.071882039729674,4883
+participation,internet,İnternet bankacılığı,4,111,2.273192709399959,4883
+participation,genel,Genel müdürlük,5,40,0.8191685439279132,4883
+private,sube,Şube,1,1467,14.934337778682684,9823
+private,musteri_hizmetleri,Müşteri hizmetleri,2,1014,10.322712002443245,9823
+private,mobil,Mobil bankacılık,3,895,9.111269469612134,9823
+private,telefon,Telefon,4,762,7.757304285859717,9823
+private,internet,İnternet bankacılığı,5,257,2.616308663341138,9823
+public,musteri_hizmetleri,Müşteri hizmetleri,1,4774,35.881247651258924,13305
+public,mobil,Mobil bankacılık,2,1728,12.987598647125141,13305
+public,telefon,Telefon,3,1171,8.80120255543029,13305
+public,sube,Şube,4,506,3.8030815482901166,13305
+public,atm,ATM,5,411,3.089064261555806,13305

@@ -1,0 +1,38 @@
+variable,meaning,participation,private,public
+Complaints,Rows dated 1 Jan–15 Dec 2026.,"5,371","10,324","14,566"
+Resolved,"Resolved: not removed, code 1.","10.6%
+(570 of 5,371)","3.6%
+(375 of 10,324)","16.6%
+(2,422 of 14,566)"
+Unresolved,"Unresolved: not removed, code 3. The customer says it was not resolved.","28.1%
+(1,508 of 5,371)","33.4%
+(3,446 of 10,324)","27.0%
+(3,932 of 14,566)"
+Pending,"Pending: not removed, code 4. Open case, not a failure.","50.8%
+(2,727 of 5,371)","57.7%
+(5,954 of 10,324)","46.6%
+(6,788 of 14,566)"
+Withdrawn,"Withdrawn: removed is true. Own state, not resolved.","9.0%
+(482 of 5,371)","4.8%
+(493 of 10,324)","8.6%
+(1,255 of 14,566)"
+Other,"Other: code 2, or not removed and no code.","1.6%
+(84 of 5,371)","0.5%
+(56 of 10,324)","1.2%
+(169 of 14,566)"
+Top product,Kredi Kartı share of complaints that name a product. Card brands and card operations are this one term.,"Kredi Kartı
+38.2% (947 of 2,479 named)","Kredi Kartı
+54.5% (3,526 of 6,472 named)","Kredi Kartı
+40.3% (5,236 of 13,001 named)"
+Top channel,"Most common service-channel tag, as a percentage of text complaints.","Müşteri hizmetleri
+22.7% (1,108 of 4,883 text)","Şube
+14.9% (1,467 of 9,823 text)","Müşteri hizmetleri
+35.9% (4,774 of 13,305 text)"
+Median hours,Median hours from the complaint to the first stored reply. Not the mean.,"16.6 h
+(n=4,124)","Omitted
+(1 stored reply)","0.003 h
+(n=13,119)"
+Template share,First stored reply equals that operator's own most common reply. Participation pools its operators.,"87.9%
+(3,626 of 4,124)","Omitted
+(1 stored reply)","64.5%
+(8,465 of 13,119)"

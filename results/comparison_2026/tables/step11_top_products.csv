@@ -1,0 +1,19 @@
+bank_type,topic,surface,rank,count,percentage,named_n,text_n
+participation,kredi kartı,Kredi Kartı,1,947,38.2008874546188,2479,4883
+participation,hesap,Hesap,2,288,11.617587736990721,2479,4883
+participation,kredi,Kredi,3,186,7.503025413473175,2479,4883
+participation,para yatırma,Para Yatırma,4,122,4.921339249697459,2479,4883
+participation,altın,Altın,5,98,3.953206938281565,2479,4883
+participation,para çekme,Para Çekme,6,73,2.9447357805566763,2479,4883
+private,kredi kartı,Kredi Kartı,1,3526,54.480840543881335,6472,9823
+private,kredi,Kredi,2,765,11.820148331273177,6472,9823
+private,hesap,Hesap,3,443,6.84487021013597,6472,9823
+private,para yatırma,Para Yatırma,4,208,3.2138442521631645,6472,9823
+private,maaş,Maaş,5,194,2.9975278121137205,6472,9823
+private,para çekme,Para Çekme,6,182,2.8121137206427687,6472,9823
+public,kredi kartı,Kredi Kartı,1,5236,40.27382509037766,13001,13305
+public,kredi,Kredi,2,2113,16.25259595415737,13001,13305
+public,kazandıran tarife,Kazandıran Tarife,3,1185,9.1146834858857,13001,13305
+public,hesap,Hesap,4,791,6.084147373278978,13001,13305
+public,para yatırma,Para Yatırma,5,651,5.007307130220752,13001,13305
+public,ek hesap,Ek Hesap,6,494,3.79970771479117,13001,13305

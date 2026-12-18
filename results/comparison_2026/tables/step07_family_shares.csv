@@ -1,0 +1,13 @@
+bank_type,family,count,percentage,text_n
+participation,card_and_fees,946,19.373336063895145,4883
+participation,loan,186,3.809133729264796,4883
+participation,service_channel,1674,34.28220356338316,4883
+participation,account_movement,709,14.51976244112226,4883
+private,card_and_fees,3943,40.140486613051,9823
+private,loan,802,8.164511859920594,9823
+private,service_channel,3646,37.11697037564899,9823
+private,account_movement,1416,14.415148121755065,9823
+public,card_and_fees,6421,48.26005261180008,13305
+public,loan,2607,19.594137542277338,13305
+public,service_channel,6449,48.47049981210071,13305
+public,account_movement,2213,16.63284479518978,13305

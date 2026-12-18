@@ -1,0 +1,2 @@
+test,llf_full,llf_reduced,lr_stat,df,p_value,full_method,reduced_method,reference_outcome_code,reference_bank,reference_month,month_coding,n,n_params_full,n_params_reduced
+likelihood-ratio test of bank_type x year_month in a multinomial logit,-34821.97690138662,-34874.688722545696,105.42364231815736,88,0.09939830444869721,lbfgs,lbfgs,0,participation,2026-01,"category indicators, not a numeric line",30261,144,56
