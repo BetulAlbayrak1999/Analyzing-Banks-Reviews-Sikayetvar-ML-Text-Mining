@@ -1,0 +1,2 @@
+test,chi2,df,p_value,n,min_expected
+chi-square test of outcome counts by bank type,1336.30513357916,8,3.3377536588575377e-283,30261,54.84415584415584

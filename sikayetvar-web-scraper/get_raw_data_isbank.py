@@ -66,7 +66,7 @@ OPERATOR   = "İş Bank"          # ← Banka adi (Excel'de gorunur)
 SLUG       = "is-bankasi"       # ← URL slug (sikayetvar.com/SLUG)
 BASE_URL   = "https://www.sikayetvar.com"
 DATE_START = date(2026, 1, 1)   # ← Baslangic tarihi
-DATE_END   = date(2026, 8, 31)  # ← Bitis tarihi
+DATE_END   = date(2026, 12, 15) # ← Bitis tarihi (15 Aralik 2026)
 
 # Cikti dosya adlari — SLUG degistirince bunlar da degisir
 OUTPUT_EXCEL = f"{SLUG}_{DATE_START.year}_new.xlsx"
@@ -87,6 +87,7 @@ DETAIL_DELAY_MIN = 1.0
 DETAIL_DELAY_MAX = 2.0
 MAX_RETRIES      = 4
 SAVE_EVERY_N     = 10      # Her N liste sayfasinda detay cek + kaydet
+WRITE_EXCEL      = False   # Ara kayit CSV. Excel tek seferde, calisma bitince.
 
 HEADERS = {
     "User-Agent": (
@@ -414,14 +415,81 @@ def _iso(ts: str) -> str:
     dt = parse_iso(ts)
     return dt.isoformat() if dt else _s(ts)
 
+def iter_keyed_objects(flight: str, key: str):
+    """Flight metninde '"key":' sonrasi JSON degerlerini sirayla cozer."""
+    token = f'"{key}":'
+    idx = 0
+    n = len(token)
+    while True:
+        j = flight.find(token, idx)
+        if j < 0:
+            return
+        try:
+            obj, end = json.JSONDecoder().raw_decode(flight, j + n)
+        except json.JSONDecodeError:
+            idx = j + n
+            continue
+        idx = end
+        yield obj
+
+
+def resolution_label(rs) -> str:
+    """1=Çözüldü, 4=Beklemede, diger kodlar=Çözülmedi."""
+    try:
+        code = int(rs)
+    except (TypeError, ValueError):
+        return ""
+    if code == RESOLVED_CODE:
+        return "Çözüldü"
+    if code == 4:
+        return "Beklemede"
+    return "Çözülmedi"
+
+
+def find_detail_record(flight: str, complaint_id: str):
+    """Eski pageDetail.complaints ya da guncel complaint govdesini bulur."""
+    pd_obj = extract_json_after(flight, "pageDetail")
+    if isinstance(pd_obj, dict):
+        comps = pd_obj.get("complaints") or []
+        data = next((x for x in comps if _s(x.get("id")) == _s(complaint_id)), None)
+        if data is None and comps:
+            data = comps[0]
+        if isinstance(data, dict) and isinstance(data.get("content"), dict):
+            return data
+
+    best = None
+    for obj in iter_keyed_objects(flight, "complaint"):
+        if not isinstance(obj, dict):
+            continue
+        content = obj.get("content")
+        if not isinstance(content, dict) or "body" not in content:
+            continue
+        if _s(obj.get("id")) == _s(complaint_id):
+            return obj
+        if best is None:
+            best = obj
+    return best
+
+
+def collect_full_messages(flight: str) -> list:
+    """Mesaj govdesi ayri duran {'id','message','from',...} kayitlarini toplar."""
+    out, seen = [], set()
+    for obj in iter_keyed_objects(flight, "message"):
+        if not isinstance(obj, dict):
+            continue
+        text = obj.get("message")
+        mid = obj.get("id")
+        if not isinstance(text, str) or not text.strip() or mid in seen:
+            continue
+        seen.add(mid)
+        out.append(obj)
+    return out
+
+
 def parse_detail(soup: BeautifulSoup, c: Complaint) -> bool:
     """Detay sayfasindan tum alanlari doldurur. Basariliysa True."""
     flight = next_flight(soup)
-    pd_obj = extract_json_after(flight, "pageDetail")
-    data = None
-    if isinstance(pd_obj, dict):
-        comps = pd_obj.get("complaints") or []
-        data = next((x for x in comps if _s(x.get("id")) == c.id), comps[0] if comps else None)
+    data = find_detail_record(flight, c.id)
 
     if data:
         content = data.get("content") or {}
@@ -444,17 +512,31 @@ def parse_detail(soup: BeautifulSoup, c: Complaint) -> bool:
 
         rs = data.get("resolveStatus")
         c.resolve_status_code = _s(rs)
-        c.is_resolved = "Çözüldü" if rs == RESOLVED_CODE else "Çözülmedi"
+        c.is_resolved = resolution_label(rs)
         c.stage = _s(data.get("stage"))
         star = data.get("star")
         c.star = _s(star)
-        c.satisfaction = star
+        c.satisfaction = _s(star)
         c.satisfaction_score = _s(data.get("satisfactionScore"))
-        c.resolution_type = _s((data.get("survey") or {}).get("resolutionType"))
+        survey = data.get("survey")
+        c.resolution_type = _s(survey.get("resolutionType")) if isinstance(survey, dict) else ""
         c.thanked  = _s(data.get("thanked"))
         c.answered = _s(data.get("answered"))
 
-        msgs = data.get("messages") or []
+        inline = [
+            m for m in (data.get("messages") or [])
+            if isinstance(m, dict) and isinstance(m.get("message"), str) and m["message"].strip()
+        ]
+        if inline:
+            msgs = inline
+        else:
+            stub_ids = {
+                _s(m.get("id")) for m in (data.get("messages") or [])
+                if isinstance(m, dict) and m.get("id") is not None
+            }
+            msgs = collect_full_messages(flight)
+            if stub_ids:
+                msgs = [m for m in msgs if _s(m.get("id")) in stub_ids]
         brand_msgs  = [m for m in msgs if m.get("from") != "member"]
         member_msgs = [m for m in msgs if m.get("from") == "member"]
         msg_text = lambda m: (resolve_ref(flight, m.get("message")) or "").strip()
@@ -470,13 +552,21 @@ def parse_detail(soup: BeautifulSoup, c: Complaint) -> bool:
             for x in comments if isinstance(x, dict))
 
         c.keywords = " | ".join(
-            h.get("name", "") for h in (data.get("hashtags") or []) if h.get("name"))
+            h.get("name", "") for h in (data.get("hashtags") or [])
+            if isinstance(h, dict) and h.get("name"))
         c.brand_tags = " | ".join(
-            t.get("name", "") for t in (data.get("brandTags") or []) if t.get("name"))
-        c.collection = _s((data.get("collection") or {}).get("name")) or c.collection
+            t.get("name", "") for t in (data.get("brandTags") or [])
+            if isinstance(t, dict) and t.get("name"))
+        coll = data.get("collection")
+        if isinstance(coll, dict):
+            c.collection = _s(coll.get("name")) or c.collection
+        elif isinstance(coll, str) and coll.strip():
+            c.collection = coll.strip()
         cat = data.get("category") or {}
-        c.category_main = _s((cat.get("main") or {}).get("name"))
-        c.category_sub  = _s((cat.get("sub") or {}).get("name"))
+        main = cat.get("main") if isinstance(cat, dict) else None
+        sub = cat.get("sub") if isinstance(cat, dict) else None
+        c.category_main = _s(main.get("name") if isinstance(main, dict) else main)
+        c.category_sub  = _s(sub.get("name") if isinstance(sub, dict) else sub)
 
         c.view_count        = _s(data.get("viewCount")) or c.view_count
         c.unique_view_count = _s(data.get("uniqueViewCount"))
@@ -527,8 +617,14 @@ def enrich_sequential(session: requests.Session, complaints: list[Complaint],
             r = fetch(session, comp.url, referer=list_url)
             if r is None or r.status_code == 404:
                 log.warning(f"    Detay alinamadi [{i}/{total}]: {comp.url}")
-            elif not parse_detail(BeautifulSoup(r.text, "html.parser"), comp):
-                log.warning(f"    Detay verisi bulunamadi [{i}/{total}]: {comp.url}")
+            else:
+                try:
+                    parsed = parse_detail(BeautifulSoup(r.text, "html.parser"), comp)
+                except Exception as e:
+                    log.warning(f"    Detay parse hatasi [{i}/{total}]: {type(e).__name__}: {e}")
+                    parsed = False
+                if not parsed:
+                    log.warning(f"    Detay verisi bulunamadi [{i}/{total}]: {comp.url}")
             time.sleep(random.uniform(DETAIL_DELAY_MIN, DETAIL_DELAY_MAX))
         if not comp.is_resolved:
             comp.is_resolved = "Çözülmedi"
@@ -571,11 +667,12 @@ def save(complaints: list[Complaint], label: str = "") -> int:
     combined.reset_index(drop=True, inplace=True)
 
     combined.to_csv(OUTPUT_CSV, index=False, encoding="utf-8-sig")
-    try:
-        combined.to_excel(OUTPUT_EXCEL, index=False, engine="openpyxl")
-    except Exception as e:
-        log.warning(f"    Excel yazilamadi ({e}) — CSV kaydedildi.")
-    log.info(f"    [Kaydet{label}] +{len(new_df)} satir → toplam {len(combined)} | CSV + Excel")
+    if WRITE_EXCEL:
+        try:
+            combined.to_excel(OUTPUT_EXCEL, index=False, engine="openpyxl")
+        except Exception as e:
+            log.warning(f"    Excel yazilamadi ({e}) — CSV kaydedildi.")
+    log.info(f"    [Kaydet{label}] +{len(new_df)} satir → toplam {len(combined)} | CSV")
     return len(new_df)
 
 def parse_date_iso(s: str) -> Optional[date]:
@@ -719,6 +816,12 @@ def report(grand_total: int) -> None:
             log.info(f"  {col:<22}: %{pct:>5.1f}")
 
     log.info(f"\n  TOPLAM: {len(df)}")
+    export = df.drop(columns=["ym"], errors="ignore")
+    try:
+        export.to_excel(OUTPUT_EXCEL, index=False, engine="openpyxl")
+        log.info(f"  Excel yazildi: {OUTPUT_EXCEL}")
+    except Exception as e:
+        log.warning(f"  Excel yazilamadi ({e}) — CSV duruyor.")
     log.info(f"  Cikti : {OUTPUT_CSV}  +  {OUTPUT_EXCEL}")
 
 # ─────────────────────────────────────────────────────────────────────────────

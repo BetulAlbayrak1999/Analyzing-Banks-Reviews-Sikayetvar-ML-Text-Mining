@@ -1,0 +1,16 @@
+bank_type,outcome,count
+participation,other,84
+participation,pending,2727
+participation,resolved,570
+participation,unresolved,1508
+participation,withdrawn,482
+private,other,56
+private,pending,5954
+private,resolved,375
+private,unresolved,3446
+private,withdrawn,493
+public,other,169
+public,pending,6788
+public,resolved,2422
+public,unresolved,3932
+public,withdrawn,1255

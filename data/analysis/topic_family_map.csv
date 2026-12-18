@@ -1,0 +1,108 @@
+name,surface,family,rule_note
+arı hesabı,Arı Hesabı,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+banka hesabı,Banka Hesabı,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+birikim hesabı,Birikim Hesabı,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+eft,EFT,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+emekli maaşı,Emekli Maaşı,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+fast,FAST,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+havale,Havale,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+hesap,Hesap,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+hesap açma,Hesap Açma,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+katılım hesabı,Katılım Hesabı,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+maaş,Maaş,account_movement,Salary category; coded under account movement.
+maaş hesabı,Maaş Hesabı,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+maaş müşterisi,Maaş Müşterisi,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+mevduat,Mevduat,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+mevduat hesabı,Mevduat Hesabı,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+moneygram,MoneyGram,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+para yatırma,Para Yatırma,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+para çekme,Para Çekme,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+swift,Swift,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+vadeli hesap,Vadeli Hesap,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+vadesiz hesap,Vadesiz Hesap,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+virman,Virman,account_movement,"Account product or money-movement category (deposit, withdrawal, transfer)."
+yatırım hesabı,Yatırım Hesabı,account_movement,Investment account; coded under account movement because it is an account.
+ace card,Ace Card,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+banka kartı,Banka Kartı,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+bankamatik kartı,Bankamatik Kartı,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+black kart,Black Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+business card,Business Card,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+business kart,Business Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+click kart,Click Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+debit kart,Debit Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+express card,Express Card,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+fenerbahçe kart,Fenerbahçe Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+galatasaray kart,Galatasaray Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+genç kart,Genç Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+gold kart,Gold Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+harcama itirazı,Harcama İtirazı,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+ihtiyaç kart,İhtiyaç Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+ilk imza kartı,İlk İmza Kartı,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+kampüs kart,Kampüs Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+kazandıran tarife,Kazandıran Tarife,card_and_fees,VakıfBank fee tariff; coded under card and fees.
+kredi kartı,Kredi Kartı,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+like card,Like Card,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+maximiles kart,Maximiles Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+maximum,Maximum,card_and_fees,Card-family listing name; coded under card and fees.
+maximum genç kart,Maximum Genç Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+maximum kart,Maximum Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+maxipuan,Maxipuan,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+milplus,Milplus,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+nakit avans,Nakit Avans,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+nakit kart,Nakit Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+nfc,NFC,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+platinum,Platinum,card_and_fees,Card tier; coded under card and fees.
+platinum kart,Platinum Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+pos,Pos,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+provizyon,Provizyon,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+sanal kart,Sanal Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+sağlam kart,Sağlam Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+sosyal destek kartı,Sosyal Destek Kartı,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+taksitli nakit avans,Taksitli Nakit Avans,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+tarım kart,Tarım Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+troy kart,Troy Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+world puan,World Puan,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+worldcard,Worldcard,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+ön ödemeli kart,Ön Ödemeli Kart,card_and_fees,"Card product, card fee, card points, cash advance, chargeback, POS, or NFC."
+anında kredi,Anında Kredi,loan,Loan product. Kredi Kartı is not in this family.
+araç kredisi,Araç Kredisi,loan,Loan product. Kredi Kartı is not in this family.
+bayram kredisi,Bayram Kredisi,loan,Loan product. Kredi Kartı is not in this family.
+bireysel kredi,Bireysel Kredi,loan,Loan product. Kredi Kartı is not in this family.
+borç kapatma kredisi,Borç Kapatma Kredisi,loan,Loan product. Kredi Kartı is not in this family.
+borç yapılandırma,Borç Yapılandırma,loan,Loan product. Kredi Kartı is not in this family.
+devlet destekli kredi,Devlet Destekli Kredi,loan,Loan product. Kredi Kartı is not in this family.
+dijital kredi,Dijital Kredi,loan,Loan product. Kredi Kartı is not in this family.
+ek hesap,Ek Hesap,loan,Overdraft limit; coded under loan.
+esnaf kredisi,Esnaf Kredisi,loan,Loan product. Kredi Kartı is not in this family.
+faizsiz kredi,Faizsiz Kredi,loan,Loan product. Kredi Kartı is not in this family.
+ihtiyaç kredisi,İhtiyaç Kredisi,loan,Loan product. Kredi Kartı is not in this family.
+konut kredisi,Konut Kredisi,loan,Loan product. Kredi Kartı is not in this family.
+kredi,Kredi,loan,Loan product. Kredi Kartı is not in this family.
+sarı panjur konut kredisi,Sarı Panjur Konut Kredisi,loan,Loan product. Kredi Kartı is not in this family.
+tarım kredisi,Tarım Kredisi,loan,Loan product. Kredi Kartı is not in this family.
+taşıt kredisi,Taşıt Kredisi,loan,Loan product. Kredi Kartı is not in this family.
+adres güncelleme,Adres Güncelleme,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+atm,atm,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+bankamatik,bankamatik,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+bilgi güncelleme,Bilgi Güncelleme,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+canlı destek,canlı destek,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+dijital bankacılık,dijital bankacılık,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+internet bankacılığı,internet bankacılığı,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+internet şubesi,internet şubesi,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+işcep,İşCep,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+kurye,Kurye,service_channel,Courier delivery; coded under service channel.
+mobil,mobil,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+mobil bankacılık,mobil bankacılık,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+mobil uygulama,mobil uygulama,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+mobil şube,mobil şube,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+müşteri hizmetleri,müşteri hizmetleri,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+müşteri temsilcisi,müşteri temsilcisi,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+numara güncelleme,Numara Güncelleme,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+operatör değişikliği,Operatör Değişikliği,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+sim kart bloke,Sim Kart Bloke,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+telefon,telefon,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+telefon numarası güncelleme,Telefon Numarası Güncelleme,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+çağrı merkezi,çağrı merkezi,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+şifre,Şifre,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+şifre alma,Şifre Alma,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."
+şube,şube,service_channel,"Branch, ATM, mobile, internet, phone, call center, courier, or access update."

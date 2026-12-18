@@ -1,0 +1,46 @@
+bank_type,topic,surface,rank,outcome,count,percentage,topic_n
+participation,kredi kartı,Kredi Kartı,1,resolved,128,13.51636747624076,947
+participation,kredi kartı,Kredi Kartı,1,unresolved,308,32.52375923970433,947
+participation,kredi kartı,Kredi Kartı,1,pending,493,52.05913410770855,947
+participation,kredi kartı,Kredi Kartı,1,withdrawn,0,0.0,947
+participation,kredi kartı,Kredi Kartı,1,other,18,1.9007391763463568,947
+participation,hesap,Hesap,2,resolved,29,10.069444444444445,288
+participation,hesap,Hesap,2,unresolved,88,30.555555555555557,288
+participation,hesap,Hesap,2,pending,167,57.986111111111114,288
+participation,hesap,Hesap,2,withdrawn,0,0.0,288
+participation,hesap,Hesap,2,other,4,1.3888888888888888,288
+participation,kredi,Kredi,3,resolved,10,5.376344086021505,186
+participation,kredi,Kredi,3,unresolved,56,30.107526881720432,186
+participation,kredi,Kredi,3,pending,115,61.82795698924731,186
+participation,kredi,Kredi,3,withdrawn,0,0.0,186
+participation,kredi,Kredi,3,other,5,2.6881720430107525,186
+private,kredi kartı,Kredi Kartı,1,resolved,124,3.516732841747022,3526
+private,kredi kartı,Kredi Kartı,1,unresolved,1407,39.903573454339195,3526
+private,kredi kartı,Kredi Kartı,1,pending,1979,56.12592172433352,3526
+private,kredi kartı,Kredi Kartı,1,withdrawn,0,0.0,3526
+private,kredi kartı,Kredi Kartı,1,other,16,0.45377197958026094,3526
+private,kredi,Kredi,2,resolved,35,4.57516339869281,765
+private,kredi,Kredi,2,unresolved,262,34.248366013071895,765
+private,kredi,Kredi,2,pending,464,60.65359477124183,765
+private,kredi,Kredi,2,withdrawn,0,0.0,765
+private,kredi,Kredi,2,other,4,0.5228758169934641,765
+private,hesap,Hesap,3,resolved,15,3.386004514672686,443
+private,hesap,Hesap,3,unresolved,143,32.27990970654628,443
+private,hesap,Hesap,3,pending,282,63.6568848758465,443
+private,hesap,Hesap,3,withdrawn,0,0.0,443
+private,hesap,Hesap,3,other,3,0.6772009029345373,443
+public,kredi kartı,Kredi Kartı,1,resolved,703,13.42627960275019,5236
+public,kredi kartı,Kredi Kartı,1,unresolved,1755,33.51795263559969,5236
+public,kredi kartı,Kredi Kartı,1,pending,2732,52.17723453017571,5236
+public,kredi kartı,Kredi Kartı,1,withdrawn,0,0.0,5236
+public,kredi kartı,Kredi Kartı,1,other,46,0.878533231474408,5236
+public,kredi,Kredi,2,resolved,402,19.025082820634168,2113
+public,kredi,Kredi,2,unresolved,637,30.146710837671556,2113
+public,kredi,Kredi,2,pending,1058,50.07098911500237,2113
+public,kredi,Kredi,2,withdrawn,0,0.0,2113
+public,kredi,Kredi,2,other,16,0.7572172266919073,2113
+public,kazandıran tarife,Kazandıran Tarife,3,resolved,524,44.219409282700425,1185
+public,kazandıran tarife,Kazandıran Tarife,3,unresolved,274,23.122362869198312,1185
+public,kazandıran tarife,Kazandıran Tarife,3,pending,372,31.39240506329114,1185
+public,kazandıran tarife,Kazandıran Tarife,3,withdrawn,0,0.0,1185
+public,kazandıran tarife,Kazandıran Tarife,3,other,15,1.2658227848101267,1185

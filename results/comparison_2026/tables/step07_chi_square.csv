@@ -1,0 +1,2 @@
+test,chi2,df,p_value,n_hits,min_expected
+chi-square test of family-hit counts by bank type,719.383310027334,6,3.991577561347398e-152,31012,407.4688830130272

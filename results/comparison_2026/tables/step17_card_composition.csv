@@ -1,0 +1,19 @@
+bank_type,component,surface,rank,count,percentage,card_n
+participation,kredi kartı,Kredi Kartı,1,362,38.2259767687434,947
+participation,sağlam kart,Sağlam Kart,2,295,31.151003167898626,947
+participation,banka kartı,Banka Kartı,3,130,13.727560718057022,947
+participation,pos,Pos,4,48,5.068637803590285,947
+participation,harcama itirazı,Harcama İtirazı,5,32,3.37909186906019,947
+participation,troy kart,Troy Kart,6,22,2.3231256599788805,947
+private,maximum kart,Maximum Kart,1,1469,41.6619398752127,3526
+private,kredi kartı,Kredi Kartı,2,1249,35.42257515598412,3526
+private,harcama itirazı,Harcama İtirazı,3,144,4.083947816222349,3526
+private,maxipuan,Maxipuan,4,133,3.771979580260919,3526
+private,black kart,Black Kart,5,119,3.3749290981281908,3526
+private,banka kartı,Banka Kartı,6,105,2.977878615995462,3526
+public,kredi kartı,Kredi Kartı,1,2442,46.63865546218487,5236
+public,worldcard,Worldcard,2,783,14.954163483575249,5236
+public,platinum,Platinum,3,576,11.000763941940413,5236
+public,gold kart,Gold Kart,4,365,6.970970206264324,5236
+public,banka kartı,Banka Kartı,5,256,4.889228418640183,5236
+public,pos,Pos,6,203,3.877005347593583,5236

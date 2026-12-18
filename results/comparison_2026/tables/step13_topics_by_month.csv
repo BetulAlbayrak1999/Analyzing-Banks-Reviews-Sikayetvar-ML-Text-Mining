@@ -1,0 +1,109 @@
+bank_type,year_month,topic,surface,rank,count,percentage,named_n,text_n,drawn,december_partial
+participation,2026-01,kredi kartı,Kredi Kartı,1,147,39.2,375,625,True,False
+participation,2026-01,hesap,Hesap,2,36,9.6,375,625,True,False
+participation,2026-01,kredi,Kredi,3,26,6.933333333333334,375,625,True,False
+participation,2026-02,kredi kartı,Kredi Kartı,1,136,35.416666666666664,384,572,True,False
+participation,2026-02,hesap,Hesap,2,46,11.979166666666666,384,572,True,False
+participation,2026-02,kredi,Kredi,3,20,5.208333333333333,384,572,True,False
+participation,2026-03,kredi kartı,Kredi Kartı,1,140,33.57314148681055,417,630,True,False
+participation,2026-03,hesap,Hesap,2,44,10.551558752997602,417,630,True,False
+participation,2026-03,kredi,Kredi,3,32,7.6738609112709835,417,630,True,False
+participation,2026-04,kredi kartı,Kredi Kartı,1,126,44.05594405594405,286,443,True,False
+participation,2026-04,hesap,Hesap,2,34,11.888111888111888,286,443,True,False
+participation,2026-04,kredi,Kredi,3,19,6.643356643356643,286,443,True,False
+participation,2026-05,kredi kartı,Kredi Kartı,1,134,46.206896551724135,290,439,True,False
+participation,2026-05,hesap,Hesap,2,41,14.137931034482758,290,439,True,False
+participation,2026-05,kredi,Kredi,3,27,9.310344827586206,290,439,True,False
+participation,2026-06,kredi kartı,Kredi Kartı,1,108,40.0,270,393,True,False
+participation,2026-06,hesap,Hesap,2,37,13.703703703703704,270,393,True,False
+participation,2026-06,kredi,Kredi,3,24,8.88888888888889,270,393,True,False
+participation,2026-07,kredi kartı,Kredi Kartı,1,80,33.755274261603375,237,352,True,False
+participation,2026-07,hesap,Hesap,2,23,9.70464135021097,237,352,True,False
+participation,2026-07,kredi,Kredi,3,10,4.219409282700422,237,352,True,False
+participation,2026-08,kredi kartı,Kredi Kartı,1,76,34.54545454545455,220,316,True,False
+participation,2026-08,hesap,Hesap,2,27,12.272727272727273,220,316,True,False
+participation,2026-08,kredi,Kredi,3,28,12.727272727272727,220,316,True,False
+participation,2026-09,kredi kartı,Kredi Kartı,1,0,,0,322,False,False
+participation,2026-09,hesap,Hesap,2,0,,0,322,False,False
+participation,2026-09,kredi,Kredi,3,0,,0,322,False,False
+participation,2026-10,kredi kartı,Kredi Kartı,1,0,,0,321,False,False
+participation,2026-10,hesap,Hesap,2,0,,0,321,False,False
+participation,2026-10,kredi,Kredi,3,0,,0,321,False,False
+participation,2026-11,kredi kartı,Kredi Kartı,1,0,,0,287,False,False
+participation,2026-11,hesap,Hesap,2,0,,0,287,False,False
+participation,2026-11,kredi,Kredi,3,0,,0,287,False,False
+participation,2026-12,kredi kartı,Kredi Kartı,1,0,,0,183,False,True
+participation,2026-12,hesap,Hesap,2,0,,0,183,False,True
+participation,2026-12,kredi,Kredi,3,0,,0,183,False,True
+private,2026-01,kredi kartı,Kredi Kartı,1,465,52.013422818791945,894,946,True,False
+private,2026-01,kredi,Kredi,2,105,11.74496644295302,894,946,True,False
+private,2026-01,hesap,Hesap,3,52,5.8165548098434,894,946,True,False
+private,2026-02,kredi kartı,Kredi Kartı,1,398,51.48771021992238,773,815,True,False
+private,2026-02,kredi,Kredi,2,99,12.807244501940492,773,815,True,False
+private,2026-02,hesap,Hesap,3,52,6.727037516170763,773,815,True,False
+private,2026-03,kredi kartı,Kredi Kartı,1,456,51.70068027210884,882,921,True,False
+private,2026-03,kredi,Kredi,2,117,13.26530612244898,882,921,True,False
+private,2026-03,hesap,Hesap,3,54,6.122448979591836,882,921,True,False
+private,2026-04,kredi kartı,Kredi Kartı,1,428,54.4529262086514,786,837,True,False
+private,2026-04,kredi,Kredi,2,89,11.323155216284988,786,837,True,False
+private,2026-04,hesap,Hesap,3,49,6.234096692111959,786,837,True,False
+private,2026-05,kredi kartı,Kredi Kartı,1,421,59.29577464788732,710,760,True,False
+private,2026-05,kredi,Kredi,2,76,10.704225352112676,710,760,True,False
+private,2026-05,hesap,Hesap,3,48,6.76056338028169,710,760,True,False
+private,2026-06,kredi kartı,Kredi Kartı,1,475,57.78588807785888,822,867,True,False
+private,2026-06,kredi,Kredi,2,92,11.19221411192214,822,867,True,False
+private,2026-06,hesap,Hesap,3,60,7.299270072992701,822,867,True,False
+private,2026-07,kredi kartı,Kredi Kartı,1,436,55.75447570332481,782,824,True,False
+private,2026-07,kredi,Kredi,2,92,11.764705882352942,782,824,True,False
+private,2026-07,hesap,Hesap,3,54,6.90537084398977,782,824,True,False
+private,2026-08,kredi kartı,Kredi Kartı,1,447,54.3134872417983,823,865,True,False
+private,2026-08,kredi,Kredi,2,95,11.543134872417983,823,865,True,False
+private,2026-08,hesap,Hesap,3,74,8.99149453219927,823,865,True,False
+private,2026-09,kredi kartı,Kredi Kartı,1,0,,0,658,False,False
+private,2026-09,kredi,Kredi,2,0,,0,658,False,False
+private,2026-09,hesap,Hesap,3,0,,0,658,False,False
+private,2026-10,kredi kartı,Kredi Kartı,1,0,,0,811,False,False
+private,2026-10,kredi,Kredi,2,0,,0,811,False,False
+private,2026-10,hesap,Hesap,3,0,,0,811,False,False
+private,2026-11,kredi kartı,Kredi Kartı,1,0,,0,790,False,False
+private,2026-11,kredi,Kredi,2,0,,0,790,False,False
+private,2026-11,hesap,Hesap,3,0,,0,790,False,False
+private,2026-12,kredi kartı,Kredi Kartı,1,0,,0,729,False,True
+private,2026-12,kredi,Kredi,2,0,,0,729,False,True
+private,2026-12,hesap,Hesap,3,0,,0,729,False,True
+public,2026-01,kredi kartı,Kredi Kartı,1,565,38.619275461380724,1463,1472,True,False
+public,2026-01,kredi,Kredi,2,235,16.062884483937115,1463,1472,True,False
+public,2026-01,kazandıran tarife,Kazandıran Tarife,3,68,4.6479835953520166,1463,1472,True,False
+public,2026-02,kredi kartı,Kredi Kartı,1,491,39.154704944178626,1254,1260,True,False
+public,2026-02,kredi,Kredi,2,204,16.267942583732058,1254,1260,True,False
+public,2026-02,kazandıran tarife,Kazandıran Tarife,3,71,5.6618819776714515,1254,1260,True,False
+public,2026-03,kredi kartı,Kredi Kartı,1,507,35.80508474576271,1416,1428,True,False
+public,2026-03,kredi,Kredi,2,225,15.889830508474576,1416,1428,True,False
+public,2026-03,kazandıran tarife,Kazandıran Tarife,3,180,12.711864406779661,1416,1428,True,False
+public,2026-04,kredi kartı,Kredi Kartı,1,423,41.429970617042116,1021,1035,True,False
+public,2026-04,kredi,Kredi,2,168,16.45445641527914,1021,1035,True,False
+public,2026-04,kazandıran tarife,Kazandıran Tarife,3,28,2.742409402546523,1021,1035,True,False
+public,2026-05,kredi kartı,Kredi Kartı,1,439,44.388270980788676,989,1005,True,False
+public,2026-05,kredi,Kredi,2,122,12.335692618806876,989,1005,True,False
+public,2026-05,kazandıran tarife,Kazandıran Tarife,3,88,8.897876643073811,989,1005,True,False
+public,2026-06,kredi kartı,Kredi Kartı,1,412,38.904627006610006,1059,1109,True,False
+public,2026-06,kredi,Kredi,2,167,15.769593956562796,1059,1109,True,False
+public,2026-06,kazandıran tarife,Kazandıran Tarife,3,152,14.353163361661945,1059,1109,True,False
+public,2026-07,kredi kartı,Kredi Kartı,1,415,37.89954337899543,1095,1137,True,False
+public,2026-07,kredi,Kredi,2,200,18.264840182648403,1095,1137,True,False
+public,2026-07,kazandıran tarife,Kazandıran Tarife,3,121,11.050228310502282,1095,1137,True,False
+public,2026-08,kredi kartı,Kredi Kartı,1,426,40.49429657794677,1052,1090,True,False
+public,2026-08,kredi,Kredi,2,204,19.39163498098859,1052,1090,True,False
+public,2026-08,kazandıran tarife,Kazandıran Tarife,3,83,7.889733840304182,1052,1090,True,False
+public,2026-09,kredi kartı,Kredi Kartı,1,451,37.77219430485762,1194,1199,True,False
+public,2026-09,kredi,Kredi,2,199,16.666666666666668,1194,1199,True,False
+public,2026-09,kazandıran tarife,Kazandıran Tarife,3,167,13.986599664991624,1194,1199,True,False
+public,2026-10,kredi kartı,Kredi Kartı,1,413,41.135458167330675,1004,1034,True,False
+public,2026-10,kredi,Kredi,2,186,18.52589641434263,1004,1034,True,False
+public,2026-10,kazandıran tarife,Kazandıran Tarife,3,121,12.05179282868526,1004,1034,True,False
+public,2026-11,kredi kartı,Kredi Kartı,1,421,44.83493077742279,939,989,True,False
+public,2026-11,kredi,Kredi,2,135,14.37699680511182,939,989,True,False
+public,2026-11,kazandıran tarife,Kazandıran Tarife,3,79,8.413205537806176,939,989,True,False
+public,2026-12,kredi kartı,Kredi Kartı,1,273,53.00970873786408,515,547,True,True
+public,2026-12,kredi,Kredi,2,68,13.20388349514563,515,547,True,True
+public,2026-12,kazandıran tarife,Kazandıran Tarife,3,27,5.242718446601942,515,547,True,True

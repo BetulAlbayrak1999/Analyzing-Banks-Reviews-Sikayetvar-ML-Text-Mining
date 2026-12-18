@@ -1,7 +1,0 @@
-﻿metric,how_calculated,how_to_read,limitation
-c_v Coherence,Gensim c_v; mean across seeds,Higher generally means more coherent top concepts,Not a universal quality cutoff
-Topic Stability,Optimal one-to-one Hungarian matching of top-10 Jaccard sets; mean across seed pairs,Higher means more reproducible topic vocabulary,Not proof of semantic usefulness
-Topic Diversity,Unique concepts across all top-N lists / number of top-concept positions,Higher means less repeated vocabulary,Not a direct semantic separation measure
-Topic Prevalence,Dominant-topic complaint count / all eligible complaints x 100,Shows share of eligible complaints per topic,Not share of all words
-Resolution within topic,Status count / known-status complaints in topic x 100,Red vs green in each topic,Unknown statuses excluded; no causal or significance claim
-Pareto screening,"Non-dominated across coherence, stability, diversity, minimum prevalence",Candidate K requires semantic review,Not automatic final K
